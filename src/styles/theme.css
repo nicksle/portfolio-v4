@@ -1,0 +1,43 @@
+/* ===============================================================
+   Dark theme: near-black and off-white, the colours of the V3 site.
+   Switched on by data-theme="dark" on <html> (useTheme; the picker
+   opens from the header's logo). It re-points the paper and ink
+   tokens, so everything drawn from them follows.
+   =============================================================== */
+
+html[data-theme='dark'][data-look='print'] {
+  --paper: #0e0e10;
+  --desk: #08080a;
+  --ink: #ffffe3;
+  --ink-2: #a9a897;
+  --rule: #ffffe3;
+  --paper-lit: #1e1e20;
+  --red: #ff5b4d;
+  color-scheme: dark;
+}
+/* The work history and case studies set their own paper and ink */
+html[data-theme='dark'] .work-history[data-variant='sheet'] {
+  --paper: #0e0e10;
+  --ink: #ffffe3;
+  --ink-2: #a9a897;
+  --rule: rgb(255 255 227 / 0.2);
+  --red: #ff5b4d;
+}
+html[data-theme='dark'][data-look='print'] :is(.intro-sequence, .showcase) {
+  --color-tertiary: #85847a;
+  --color-inactive: rgb(255 255 227 / 0.35);
+}
+/* Shades that were drawn in black ink */
+html[data-theme='dark'] [data-variant='sheet'] .wh-tab:hover { background: rgb(255 255 227 / 0.07); }
+html[data-theme='dark'] :is(.sh-thumb.sh-thumb-empty, .sh-plate.sh-plate-empty) {
+  background: repeating-linear-gradient(-45deg, transparent 0 7px, rgb(255 255 227 / 0.09) 7px 8px), var(--paper);
+}
+html[data-theme='dark'][data-look='print'] .showcase .sc-headline::before {
+  background: radial-gradient(110% 100% at 0% 100%, rgb(8 8 10 / 0.95) 0%, rgb(8 8 10 / 0.8) 38%, rgb(8 8 10 / 0) 72%);
+}
+html[data-theme='dark'][data-look='print'] .intro-sequence.glass .view-container {
+  box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.8);
+}
+/* Images keep their own colours; their white mats go dark */
+html[data-theme='dark'] :is(.sh-thumb, .sh-plate) { background: #19191b; }
+html[data-theme='dark'][data-look='print'] .showcase.glass .sc-tile { background: #19191b; }

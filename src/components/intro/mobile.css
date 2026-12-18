@@ -1,0 +1,363 @@
+/* ===============================================================
+   Intro on phones (under 760px wide)
+   The fixed 1200px grid is replaced by a 4-column portrait grid of
+   square rows that scrolls. One panel shows at a time, like the desktop
+   frame: ↓ at the end of panel 1 and ↑ at the start of panel 2 switch
+   between them. Work moves to a bar at the bottom. Hover effects are driven by
+   .is-lit, which useGlassFocus puts on the cell under the focus line
+   (or the one you tap).
+
+   --m-row (the row height, px) and --k1 / --k2 (how much the hand-drawn
+   art in 1x1 and 2x2 cells is scaled from its 150px original) are set
+   from the screen width in IntroSequence.
+   =============================================================== */
+
+.intro-sequence.glass.is-mobile {
+  display: block;
+  min-height: 100svh;
+  overflow: visible;
+  padding: 8px 8px calc(80px + env(safe-area-inset-bottom));
+}
+
+.intro-sequence.glass.is-mobile .view-container {
+  width: auto;
+  height: auto;
+  transition: none;
+}
+
+.intro-sequence.glass.is-mobile .intro-track { height: auto; }
+
+.intro-sequence.glass.is-mobile :is(.intro1-section, .intro2-section) {
+  height: auto;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: var(--m-row, 92px);
+}
+
+/* One panel at a time, exactly as on desktop: both panels sit stacked in a
+   window, and the track slides up by panel 1's height to show panel 2
+   (data-panel on .intro-track). Every cell is square: columns and rows are
+   all --m-col (set in IntroSequence to the largest square that fits 4
+   across and 7 down), and the frame hugs the grid. --h1 / --h2 are the
+   panels' measured heights. */
+.intro-sequence.glass.is-mobile {
+  --m-nav: 56px;                    /* the bottom bar, inside the frame under panel 2 */
+  --r2: var(--m-col, 90px);         /* one row */
+  /* One text size for every big text cell on both panels: set by the
+     tightest fit (nkle.design in two columns) and by the row height */
+  --font-size-title-xxl: min(6.6vw, calc(var(--r2) * 0.3));
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  /* The frame sits in the middle of the screen, as on desktop */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.intro-sequence.glass.is-mobile .view-container {
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  height: calc(var(--h1, 600px) + 2 * var(--frame-w, 1px));   /* panel 1; on panel 2 it grows to show the bar (Bottom bar, below) */
+  overflow: hidden;
+}
+.intro-sequence.glass.is-mobile :is(.intro1-section, .intro2-section) {
+  grid-template-columns: repeat(4, var(--m-col, 90px));
+}
+.intro-sequence.glass.is-mobile .intro-track {
+  transition: translate 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: translate;
+}
+.intro-sequence.glass.is-mobile .intro-track[data-panel='2'] { translate: 0 calc(-1 * var(--h1, 600px)); }
+@media (prefers-reduced-motion: reduce) {
+  .intro-sequence.glass.is-mobile .intro-track { transition: none; }
+}
+
+/* ---------- Panel 1 ---------- */
+
+/* Panel 1 fits one screen: 7 rows that share the screen's height (not
+   square), with the logo and nkle.design side by side and "Welcome to my
+   website" beside ↓ on one row. */
+.intro-sequence.glass.is-mobile .intro1-section {
+  height: auto;
+  grid-template-rows: repeat(7, var(--m-col, 90px));
+  grid-auto-rows: auto;
+}
+
+.is-mobile .intro1-section > .svg-cell     { grid-column: 1 / 3; grid-row: 1; padding: 10px; }
+.is-mobile .intro1-section > .text-r1      { grid-column: 3 / 5; grid-row: 1; }
+.is-mobile .intro1-section > .text-r2      { grid-column: 1 / 5; grid-row: 2; }
+.is-mobile .intro1-section > .image-cell   { grid-column: 1 / 4; grid-row: 3 / 6; }
+.is-mobile .intro1-section > .blank-r2-c5  { grid-column: 4;     grid-row: 3; }
+.is-mobile .intro1-section > .blank-r3-c1  { grid-column: 4;     grid-row: 4; }
+.is-mobile .intro1-section > .blank-r4-c7  { grid-column: 4;     grid-row: 5; }
+.is-mobile .intro1-section > .text-r3      { grid-column: 1 / 5; grid-row: 6; }
+.is-mobile .intro1-section > .text-r4      { grid-column: 1 / 4; grid-row: 7; }
+.is-mobile .intro1-section > .blank-r4-c8  { grid-column: 4;     grid-row: 7; }   /* ↓ : on to panel 2 */
+
+
+/* ---------- Panel 2 ---------- */
+
+/* Panel 2: 6 square rows, read top to bottom:
+     ↑ · I'm a product designer
+     image (2 x 2)  · triangle · palette
+                    · cat      · (empty)
+     queer creative · &
+     pop music enthusiast · the album (square, like the art)
+     bridge · in San Francisco
+   Six rows plus the bar makes panel 2 about panel 1's height. */
+.intro-sequence.glass.is-mobile .intro2-section {
+  height: auto;
+  grid-template-rows: repeat(6, var(--m-col, 90px));
+  grid-auto-rows: auto;
+}
+.is-mobile .intro2-section > .blank-r1-c6  { grid-column: 1;     grid-row: 1; }      /* ↑ : back to panel 1, first in the row as on desktop */
+.is-mobile .intro2-section > .text-r1      { grid-column: 2 / 5; grid-row: 1; }      /* I'm a product designer */
+.is-mobile .intro2-section > .image-r1r2   { grid-column: 1 / 3; grid-row: 2 / 4; }  /* image placeholder: a 2 x 2 square */
+.is-mobile .intro2-section > .blank-r2-c1  { grid-column: 3;     grid-row: 2; }      /* triangle */
+.is-mobile .intro2-section > .blank-r2-c2  { grid-column: 4;     grid-row: 2; }      /* palette */
+.is-mobile .intro2-section > .blank-r4-c1  { grid-column: 3;     grid-row: 3; }      /* cat */
+.is-mobile .intro2-section > .blank-r3-c8  { grid-column: 4;     grid-row: 3; }      /* empty */
+.is-mobile .intro2-section > .text-r2      { grid-column: 1 / 4; grid-row: 4; }      /* queer creative */
+.is-mobile .intro2-section > .blank-r3-c1  { grid-column: 4;     grid-row: 4; }      /* &, leading into pop music enthusiast */
+.is-mobile .intro2-section > .text-r3      { grid-column: 1 / 4; grid-row: 5; }      /* pop music enthusiast */
+.is-mobile .intro2-section > .blank-r3-c7  { grid-column: 4;     grid-row: 5; }      /* the album: square */
+.is-mobile .intro2-section > .blank-r4-c3  { grid-column: 1;     grid-row: 6; }      /* bridge, beside the city it shows */
+.is-mobile .intro2-section > .text-r4      { grid-column: 2 / 5; grid-row: 6; }      /* in San Francisco ("based" hidden on phones) */
+.is-mobile .intro2-section > .blank-r4-c2  { display: none; }
+.is-mobile .intro2-section > .text-r1 { line-height: 1.15; padding: 0 6px; }
+
+/* Hand-drawn art was laid out in px for a 150px cell; scale it to fit */
+.is-mobile #Circles > *,
+.is-mobile .intro1-section .blank-r3-c1 > *,
+.is-mobile .blank-r4-c7 > .laptop-icon      { zoom: var(--k1, 0.6); }
+.is-mobile #Album1 > *                       { zoom: var(--k1, 0.6); }   /* one square cell: the 1x1 scale */
+
+/* Headlines can wrap on a phone */
+.is-mobile .grid-cell { text-wrap: balance; }
+
+/* "queer creative": while lit, the letters ripple through Lyno Jean in turn,
+   since a finger can't hover each letter */
+.is-mobile .intro2-section .text-r2.is-lit .char {
+  animation: m-char-wave 2.4s steps(1) infinite;
+  animation-delay: calc(var(--ci, 0) * 90ms);
+}
+@keyframes m-char-wave {
+  0%   { font-family: 'Lyno Jean', var(--font-family-title); }
+  22%  { font-family: var(--font-family-title); }
+}
+
+/* ---------- Unfold: cells rise in as they come on screen ---------- */
+
+.intro-sequence.glass.is-mobile .grid-cell {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.5s ease var(--in-delay, 0s),
+    translate 0.6s var(--ease-stage) var(--in-delay, 0s),
+    --nx 160ms linear, --ny 160ms linear, --lit 300ms ease, color 0.3s ease;
+}
+.intro-sequence.glass.is-mobile .grid-cell.is-in { opacity: 1; translate: 0 0; }
+.intro-sequence.glass.is-mobile .grid-cell.is-lit {
+  transition:
+    opacity 0.5s ease var(--in-delay, 0s),
+    translate 0.6s var(--ease-stage) var(--in-delay, 0s),
+    --nx 160ms linear, --ny 160ms linear, --lit 250ms ease, color 0.3s ease;
+}
+
+/* ---------- Bottom bar ----------
+   Inside the frame, the last row of the track under panel 2 (as on
+   desktop). The frame is panel-tall on panel 1 and grows by the bar's
+   height on panel 2, while the track slides. */
+
+.intro-sequence.glass.is-mobile .intro-nav {
+  position: relative;
+  height: var(--m-nav);
+  padding: 0 0 0 16px;
+  border-top: 1px solid rgb(255 255 227 / 0.14);
+}
+.intro-sequence.glass.is-mobile .view-container {
+  transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.intro-sequence.glass.is-mobile .view-container:has(.intro-track[data-panel='2']) {
+  height: calc(var(--h2, 540px) + var(--m-nav) + 2 * var(--frame-w, 1px));
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-sequence.glass.is-mobile .view-container { transition: none; }
+}
+.intro-sequence.glass.is-mobile .intro-nav-links button {
+  min-width: 0;
+  padding: 0 14px;
+  border-left-color: rgb(255 255 227 / 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-sequence.glass.is-mobile .grid-cell { opacity: 1; translate: none; }
+}
+
+/* ---------- Cells whose desktop layout was fixed-width ---------- */
+
+/* "Welcome to my website / island": the line stacks, and the flipping word
+   gets the full width */
+.is-mobile .intro1-section .text-r4-main { flex-direction: column; }
+.is-mobile .intro1-section .text-prefix { width: auto; height: auto; }
+/* Three columns wide (↓ takes the fourth): a size that keeps
+   "Welcome to my" on one line */
+.is-mobile .intro1-section > .text-r4 { padding: 0 8px; }
+/* The flipping word's holder: one full line, so "website" isn't clipped */
+.is-mobile .intro1-section .text-island-container { height: 1.3em; }
+.is-mobile .intro1-section .text-island-container,
+.is-mobile .intro1-section .text-r4:is(:hover, .is-lit) .text-island-container {
+  width: 100%;
+  height: 1.3em;
+  padding: 0;
+}
+
+/* "based in San Francisco": two lines, centred; the lit state still drops
+   "based in" and sets San Francisco heavy */
+.is-mobile .intro2-section .text-r4 {
+  padding-left: 0;
+  white-space: normal;
+}
+.is-mobile .intro2-section .text-r4 .text {
+  flex-direction: row;          /* "based in San Francisco": one line if it fits in three columns, else two */
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  justify-content: center;
+  gap: 0 0.3em;
+  line-height: 1.15;
+}
+/* Phones say just "in San Francisco" */
+.is-mobile .intro2-section .text-r4 .text-based { display: none; }
+.is-mobile .intro2-section .text-r4 .text-location {
+  white-space: nowrap;
+}
+
+/* ---------- Docked: the bar becomes the header (phones) ----------
+   After Work, panel 2 slides up and away, the frame closes to the bar,
+   and the bar glides to the top of the screen (IntroSequence animates the
+   move) and stays there over the showcase and the work history. */
+.intro-sequence.glass.is-mobile.is-docked {
+  justify-content: flex-start;
+  padding-top: 8px;
+}
+.intro-sequence.glass.is-mobile .intro-track[data-panel='docked'] {
+  translate: 0 calc(-1 * (var(--h1, 600px) + var(--h2, 540px)));
+}
+.intro-sequence.glass.is-mobile .view-container:has(.intro-track[data-panel='docked']) {
+  height: calc(var(--m-nav) + 2 * var(--frame-w, 1px));
+}
+html[data-look] .intro-sequence.glass.is-mobile.is-docked .intro-nav {
+  height: var(--m-nav);
+  border-top: 0;
+}
+
+/* ---------- Opening (phones) ----------
+   As on desktop: the frame starts as the logo cell alone (data-mopen
+   'logo'), opens sideways to show nkle.design ('x'), then down to the
+   whole of panel 1 ('open'). --w1, --w-logo and --h-row1 are measured in
+   IntroSequence. Cells hidden by the frame wait unprinted, and print in as
+   it opens over them. */
+.intro-sequence.glass.is-mobile .view-container {
+  width: calc(var(--w1, 100%) + 2 * var(--frame-w, 1px));
+  transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1), width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.intro-sequence.glass.is-mobile[data-mopen='logo'] .view-container {
+  width: calc(var(--w-logo, 50%) + 2 * var(--frame-w, 1px));
+  height: calc(var(--h-row1, 25%) + 2 * var(--frame-w, 1px));
+  cursor: pointer;
+}
+.intro-sequence.glass.is-mobile[data-mopen='x'] .view-container {
+  height: calc(var(--h-row1, 25%) + 2 * var(--frame-w, 1px));
+}
+html[data-look] .intro-sequence.glass.is-mobile[data-mopen='logo'] .intro1-section > .grid-cell:not(.svg-cell),
+html[data-look] .intro-sequence.glass.is-mobile[data-mopen='x'] .intro1-section > .grid-cell:not(.svg-cell, .text-r1) {
+  opacity: 0;
+  clip-path: inset(calc(-1 * var(--rule-w, 1px)) calc(-1 * var(--rule-w, 1px)) 100% calc(-1 * var(--rule-w, 1px)));
+}
+html[data-look='print'] .intro-sequence.glass.is-mobile[data-mopen='logo'] .intro1-section > .grid-cell:not(.svg-cell),
+html[data-look='print'] .intro-sequence.glass.is-mobile[data-mopen='x'] .intro1-section > .grid-cell:not(.svg-cell, .text-r1) { opacity: 1; clip-path: none; }
+/* Print: the rules stay; only the contents wait */
+html[data-look='print'] .intro-sequence.glass.is-mobile[data-mopen='logo'] .intro1-section > .grid-cell:not(.svg-cell) > *,
+html[data-look='print'] .intro-sequence.glass.is-mobile[data-mopen='x'] .intro1-section > .grid-cell:not(.svg-cell, .text-r1) > * {
+  clip-path: inset(-4px -4px 100% -4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-sequence.glass.is-mobile .view-container { transition: none; }
+}
+/* The grid keeps its own width (four --m-col columns) whatever the frame's
+   width, so the frame can open over it instead of squeezing it */
+.intro-sequence.glass.is-mobile .intro-track { width: max-content; }
+.intro-sequence.glass.is-mobile :is(.intro1-section, .intro2-section) { width: max-content; }
+.intro-sequence.glass.is-mobile .intro-nav { width: auto; }
+/* No sliding or opening until the first measure has settled */
+.intro-sequence.glass.is-mobile:not([data-ready]) :is(.view-container, .intro-track) { transition: none; }
+
+/* ---------- Header menu (phones, docked) ----------
+   The bar keeps the logo on the left and a hamburger on the right, in a
+   square cell ruled off like the nav buttons. The hamburger opens Work /
+   About / Contact as full-width rows under the bar, inside the frame,
+   which grows down to hold them; the three lines turn into an X. */
+.intro-sequence.glass.is-mobile { --m-menu-row: 52px; }
+.intro-nav-burger {
+  position: relative;
+  align-self: stretch;
+  width: var(--m-nav);
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--color-inactive);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.intro-nav-burger span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 2px;
+  margin: -1px 0 0 -10px;
+  background: currentColor;
+  transition: translate 0.3s cubic-bezier(0.4, 0, 0.2, 1), rotate 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+}
+.intro-nav-burger span:nth-child(1) { translate: 0 -6px; }
+.intro-nav-burger span:nth-child(3) { translate: 0 6px; }
+.is-menu-open .intro-nav-burger span:nth-child(1) { translate: 0 0; rotate: 45deg; }
+.is-menu-open .intro-nav-burger span:nth-child(2) { opacity: 0; }
+.is-menu-open .intro-nav-burger span:nth-child(3) { translate: 0 0; rotate: -45deg; }
+.intro-nav-burger:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+
+.intro-menu {
+  display: flex;
+  flex-direction: column;
+}
+.intro-menu button {
+  height: var(--m-menu-row);
+  padding: 0 16px;
+  border: 0;
+  border-top: 1px solid var(--color-inactive);
+  border-radius: 0;
+  background: none;
+  color: var(--color-primary);
+  font-family: var(--font-family-subtitle);
+  font-size: var(--font-size-subtitle);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.intro-menu button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+
+/* Open: the frame grows by the menu's three rows */
+.intro-sequence.glass.is-mobile.is-menu-open .view-container:has(.intro-track[data-panel='docked']) {
+  height: calc(var(--m-nav) + 3 * var(--m-menu-row) + 2 * var(--frame-w, 1px));
+}
+
+html[data-look='print'] .intro-sequence.glass.is-mobile .intro-nav-burger { border-left: var(--rule-w) solid var(--ink); color: var(--ink); }
+html[data-look='print'] .intro-sequence.glass.is-mobile .intro-menu { background: var(--paper); }
+html[data-look='print'] .intro-sequence.glass.is-mobile .intro-menu button { border-top: var(--rule-w) solid var(--ink); color: var(--ink); }
+html[data-look='print'] .intro-sequence.glass.is-mobile :is(.intro-nav-burger, .intro-menu button):hover,
+html[data-look='print'] .intro-sequence.glass.is-mobile.is-menu-open .intro-nav-burger { background: var(--paper-lit); }

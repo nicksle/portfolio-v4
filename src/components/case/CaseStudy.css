@@ -1,0 +1,251 @@
+/* ---------- Case study: the cover ----------
+   The case study's lead-in, in the headline's place: on the left the back
+   link, the index row (index · "Case study · company · years"), the title
+   (the page's H1), its tag, a line about it and "Read the case study ↓";
+   on the right its image. It fades and shrinks on the scroll into the
+   chapters (--handoff), like the headline. */
+.cs-cover {
+  --edge: var(--site-edge, max(16px, (100vw - 1200px) / 2));
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding: calc(var(--dock-bottom, 80px) + 24px) var(--edge) 40px;
+  color: var(--ink, var(--color-primary));
+  transform-origin: 50% 0;
+  opacity: calc(1 - min(1, var(--handoff, 0) * 1.6));
+  scale: calc(1 - 0.08 * var(--handoff, 0));
+  animation: cs-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s backwards;
+}
+@keyframes cs-in {
+  from { opacity: 0; translate: 0 16px; }
+}
+.cs-cover-text { display: flex; flex-direction: column; min-width: 0; --sh-indent: 20px; }
+.cs-back {
+  align-self: flex-start;
+  margin-bottom: clamp(20px, 5vh, 48px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cs-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cs-kicker { padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
+.cs-title {
+  margin: 0;
+  padding: 10px 0 4px var(--sh-indent);
+  font-family: var(--font-family-title);
+  font-size: clamp(32px, min(3.75vw, 6vh), 48px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.cs-tag {
+  margin: 0 0 14px var(--sh-indent);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.cs-summary {
+  margin: 0 0 0 var(--sh-indent);
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.cs-cue { color: var(--ink); }
+.cs-cover-media .sh-plate { aspect-ratio: 16 / 11; }
+
+/* ---------- Case study: chapters ----------
+   The pinned frame from the work history (PinnedTabs), one tab per
+   chapter. Its content: the chapter's images, then its paragraphs. */
+.cs-text { display: flex; flex-direction: column; gap: 14px; max-width: 62ch; }
+.cs-text p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+
+@media (max-width: 760px) {
+  .cs-cover {
+    grid-template-columns: 1fr;
+    align-content: start;
+    align-items: start;
+    gap: 20px;
+    padding: calc(var(--dock-bottom, 68px) + 8px) 16px 32px;
+  }
+  .cs-cover-media { order: -1; }
+  .cs-back { margin-bottom: 16px; }
+  .cs-summary { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-cover { animation: none; }
+}
+
+/* ---------- Cover: long titles and the Impact row ---------- */
+.cs-title.is-long { font-size: clamp(26px, min(2.8vw, 4.6vh), 38px); line-height: 1.08; }
+.cs-impact { margin: 18px 0 0 var(--sh-indent); display: flex; flex-direction: column; gap: 8px; }
+.cs-impact-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--ink); }
+.cs-impact-item { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; font-family: var(--mono); font-size: 11px; }
+.cs-impact-item + .cs-impact-item { border-left: 1px solid var(--ink); }
+.cs-impact-figure { font-family: var(--font-family-title); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: var(--ink); }
+.cs-impact-label { text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+
+/* ---------- Chapter blocks (CaseBlocks) ---------- */
+.cb { display: flex; flex-direction: column; gap: 32px; }
+.cb p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+.cb-label { margin-bottom: 10px; }
+.cb-text { display: flex; flex-direction: column; gap: 12px; max-width: 62ch; }
+.cb-text .cb-label { margin-bottom: 0; }
+.cb-rule { width: 100%; height: 0; margin: 0; border: 0; border-top: 1px solid var(--ink); }
+
+.cb-figure { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.cb-figure-plate { margin: 0; aspect-ratio: auto; }
+.cb-figure-plate img { height: auto; object-fit: contain; }
+
+.cb-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cb-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.cb-column { display: flex; flex-direction: column; gap: 12px; }
+.cb-column .cb-label { margin-bottom: 0; }
+
+.cb-tile { display: flex; flex-direction: column; padding: 12px; border: 1px solid var(--ink); }
+.cb-tile-top { padding-bottom: 6px; }
+.cb-tile-title { margin: 0; padding: 4px 0 8px var(--sh-indent, 20px); font-size: 19px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); }
+.cb-tile-body { display: flex; flex-direction: column; gap: 8px; }
+.cb-tile-body p { font-size: 14px; line-height: 1.5; }
+.cb-tile .sh-period { text-align: right; }
+
+/* Research studies */
+.cb-study { display: flex; flex-direction: column; border: 1px solid var(--ink); padding: 14px; gap: 6px; }
+.cb-study-title { margin: 0; padding: 4px 0 4px var(--sh-indent, 20px); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.cb-study-intro { padding-left: var(--sh-indent, 20px); display: flex; flex-direction: column; gap: 6px; }
+.cb-study-intro ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+.cb-study-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.cb-study-tab {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--ink); border-radius: 0;
+  background: transparent; color: var(--ink);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; text-align: left;
+  cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease;
+}
+.cb-study-tab:hover { background: var(--paper-lit, #f3efe6); }
+.cb-study-tab[aria-selected='true'] { background: var(--ink); color: var(--paper); }
+.cb-study-tab-no { color: var(--red); }
+.cb-study-tab[aria-selected='true'] .cb-study-tab-no { color: inherit; opacity: 0.7; }
+.cb-study-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.cb-study-item { margin-top: 12px; display: flex; flex-direction: column; gap: 16px; animation: cb-in 0.35s ease both; }
+@keyframes cb-in { from { opacity: 0; translate: 0 6px; } }
+.cb-study-screens { display: flex; gap: 12px; overflow-x: auto; padding: 12px; background: #fff; border: 1px solid var(--ink); scrollbar-width: thin; }
+.cb-study-screens img { height: clamp(240px, 46vh, 420px); width: auto; flex: none; }
+.cb-study-screens.is-single img { height: auto; max-height: 60vh; max-width: 100%; margin: 0 auto; }
+.cb-notes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; }
+.cb-notes li { display: grid; grid-template-columns: 2.6ch minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.cb-note-no { font-family: var(--mono); font-size: 11px; color: var(--red); }
+.cb-notes h5 { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.cb-notes p { font-size: 14px; line-height: 1.5; }
+html[data-theme='dark'] .cb-study-screens { background: #19191b; }
+
+@media (max-width: 760px) {
+  .cb-figure, .cb-tiles, .cb-columns, .cb-notes { grid-template-columns: 1fr; }
+  .cs-impact { margin-left: 0; }
+  .cs-impact-figure { font-size: 24px; }
+  .cb-study-screens img { height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) { .cb-study-item { animation: none; } }
+.cs-cover .sh-section-label {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ---------- Cover, V2 composition ----------
+   Two even columns, as in the previous portfolio's case study: on the left
+   the title block (index · year / title / "Case study · company" · focus),
+   a rule and the summary in large light type; on the right the image, a
+   rule and the Impact squares. "Read the case study" sits under the left
+   column, level with the bottom of the right. */
+.cs-cover {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: 'text media' 'cue media';
+  grid-template-rows: auto 1fr;
+  align-content: center;
+  align-items: start;
+  column-gap: 24px;
+  row-gap: 24px;
+}
+.cs-cover-text { grid-area: text; gap: 0; --sh-indent: 12px; }
+.cs-cover-media { grid-area: media; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.cs-cue { grid-area: cue; align-self: end; }
+.cs-titleblock { display: flex; flex-direction: column; gap: 8px; }
+.cs-title-top .sh-period, .cs-title-bottom { color: var(--ink-2); }
+.cs-title-bottom {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cs-titleblock .cs-title { padding: 0 0 0 var(--sh-indent); }
+.cs-titleblock .cs-title.is-long { font-size: clamp(28px, min(3vw, 4.8vh), 40px); }
+.cs-rule { width: 100%; height: 0; margin: 24px 0; border: 0; border-top: 1px solid var(--ink); }
+.cs-cover-media .cs-rule { margin: 0; }
+.cs-cover .cs-summary {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(17px, 1.6vw, 22px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.cs-cover-media .sh-plate { aspect-ratio: 16 / 10; }
+.cs-cover .cs-impact { margin: 0; gap: 12px; }
+.cs-cover .cs-impact-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 156px));
+  gap: 12px;
+  border: 0;
+}
+.cs-cover .cs-impact-item {
+  aspect-ratio: 1;
+  justify-content: space-between;
+  padding: 14px;
+  border: 1px solid var(--ink);
+}
+.cs-cover .cs-impact-item + .cs-impact-item { border-left: 1px solid var(--ink); }
+.cs-cover .cs-impact-figure { align-self: center; font-size: clamp(32px, 3.2vw, 44px); }
+
+@media (max-width: 760px) {
+  .cs-cover {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'text' 'media' 'cue';
+    grid-template-rows: auto;
+    row-gap: 24px;
+  }
+  .cs-cover-media { order: 0; }
+  .cs-rule { margin: 16px 0; }
+  .cs-cover .cs-summary { font-size: 17px; }
+  .cs-cover .cs-impact-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .cs-cover .cs-impact-item { aspect-ratio: auto; gap: 10px; padding: 10px; }
+  .cs-cover .cs-impact-figure { align-self: start; font-size: 26px; }
+}
+.cs-cover .cs-impact-figure { flex: 1; display: flex; align-items: center; justify-content: center; }
+@media (max-width: 760px) { .cs-cover .cs-impact-figure { flex: none; justify-content: flex-start; } }
+
+/* ---------- Chapters: no head column ----------
+   Unlike the work history, a chapter has no head beside it: the tabs name
+   it, so the chapter body takes the frame's full width. */
+.case-body.work-history .wh-inner,
+.case-body .wh-inner { margin-left: 0; }
+.case-body .sh-entry { display: block; }

@@ -1,0 +1,409 @@
+/* ===============================================================
+   Print look: paper, black ink, ruled cells. No glass, no glow.
+   Switched on by data-look="print" on <html> (see useLook in App).
+
+   How it works:
+   - The colour tokens flip to paper and ink, so every V3 rule that
+     reads them (most text, the logo, the laptop) recolours itself.
+   - A lit or hovered cell flips them back the other way: the cell
+     inverts to black with paper type, and its own hover effect plays
+     as before. A few cells flood with a spot colour instead.
+   - The grid's rules are the panel showing through 1px gaps, so every
+     line is exactly 1px, inside and around.
+   - Photos sit as grey plates and print in colour when lit.
+   =============================================================== */
+
+html[data-look='print'] {
+  --paper: #ece9e1;
+  --desk: #dcd8ce;
+  --ink: #141414;
+  --ink-2: #5f5b52;
+  --rule: #141414;
+  --paper-lit: #f8f6f1;   /* a lit cell: off-white, a shade brighter than --paper */
+  --red: #d52d29;
+  --mono: 'IBM Plex Mono', 'SF Mono', Menlo, monospace;
+  /* Line weights: the rules between the intro's cells, and its outer frame */
+  --rule-w: 2px;
+  --frame-w: var(--rule-w);   /* same weight as the cell lines */
+}
+
+html[data-look='print'] body { background: var(--desk); }
+
+/* Tokens on paper */
+html[data-look='print'] :is(.intro-sequence, .showcase) {
+  --color-primary: var(--ink);
+  --color-active: var(--ink);
+  --color-secondary: var(--ink-2);
+  --color-tertiary: #7a766c;
+  --color-base: var(--paper);
+  --color-inactive: rgb(20 20 20 / 0.35);
+  --color-hover: var(--paper);
+}
+
+/* ---------- Intro: page, frame, ruled grid ---------- */
+
+html[data-look='print'] .intro-sequence.glass { background: var(--desk); }
+
+html[data-look='print'] .intro-sequence.glass .view-container {
+  background: var(--paper);
+  border: var(--frame-w) solid var(--ink);
+  border-radius: 0;
+  box-shadow: 0 30px 80px -40px rgb(20 20 20 / 0.45);
+}
+
+html[data-look='print'] .glass-wall,
+html[data-look='print'] .glow-lab { display: none; }
+
+/* Each cell draws its own rule (an outline over the gap it shares with its
+   neighbour, both --rule-w wide), so the rules print in with their cells
+   and an unprinted area is blank paper. */
+html[data-look='print'] .intro-sequence.glass :is(.intro1-section, .intro2-section) {
+  gap: var(--rule-w);
+  padding: 0;
+  background: var(--paper);
+}
+
+html[data-look='print'] .intro-sequence.glass .grid-cell {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: none;
+  outline: var(--rule-w) solid var(--rule);
+  outline-offset: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html[data-look='print'] .intro-sequence.glass .grid-cell::after { display: none; }
+
+/* Phones keep their rise-in as cells reach the screen */
+html[data-look='print'] .intro-sequence.glass.is-mobile .grid-cell {
+  transition:
+    opacity 0.5s ease var(--in-delay, 0s),
+    translate 0.6s var(--ease-stage) var(--in-delay, 0s),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Lit or hovered: the cell lifts to an off-white sheet, a shade brighter
+   than the paper; contents stay in ink. (Was a flip to solid ink.) */
+html[data-look='print'] .intro-sequence.glass .grid-cell:is(:hover, .is-lit) {
+  background: var(--paper-lit);
+  color: var(--ink);
+}
+
+/* Spot colours: these cells flood with their colour instead of ink */
+html[data-look='print'] .intro-sequence.glass :is(.blank-r2-c5):is(:hover, .is-lit) { background: #e97451; }
+html[data-look='print'] .intro-sequence.glass .intro1-section .blank-r3-c1:is(:hover, .is-lit) { background: #0077ff; }
+html[data-look='print'] .intro-sequence.glass .blank-r4-c7:is(:hover, .is-lit) { background: #ff69b4; }
+html[data-look='print'] .intro-sequence.glass #Location:is(:hover, .is-lit) {
+  --color-active: var(--ink);
+  background: #0077ff;
+  color: var(--ink);
+}
+
+/* The logo cell and the next button: solid ink at rest, paper when lit */
+html[data-look='print'] .intro-sequence.glass :is(.svg-cell, .blank-r4-c8.clickable, .intro2-section .blank-r1-c6.clickable) {
+  --color-primary: var(--paper);
+  --color-active: var(--paper);
+  --color-base: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-look='print'] .intro-sequence.glass :is(.svg-cell, .blank-r4-c8.clickable, .intro2-section .blank-r1-c6.clickable):is(:hover, .is-lit) {
+  --color-primary: var(--ink);
+  --color-active: var(--ink);
+  --color-base: var(--paper);
+  background: var(--paper-lit);
+  color: var(--ink);
+}
+
+/* Icons drawn in currentColor with black details read better in mid grey */
+html[data-look='print'] .intro-sequence .swap-icon { color: var(--ink); }   /* the cell icons in ink, in either theme */
+
+/* "&" reads in ink */
+html[data-look='print'] .intro-sequence.glass .intro2-section .blank-r3-c1 { color: var(--ink); }
+
+/* Nav bar under panel two */
+html[data-look='print'] .intro-sequence.glass .intro-nav {
+  background: var(--paper);
+  border-top: var(--rule-w) solid var(--ink);
+  color: var(--ink);
+}
+html[data-look='print'] .intro-sequence .intro-nav-links button {
+  border-left: var(--rule-w) solid var(--ink);
+  color: var(--ink);
+}
+html[data-look='print'] .intro-sequence .intro-nav-links button:hover { background: var(--paper-lit); color: var(--ink); }
+
+/* Phones: the bottom bar on paper */
+html[data-look='print'] .intro-sequence.glass.is-mobile { background: var(--desk); }
+/* Docked as the header, the intro is only the bar: the page shows through */
+html[data-look='print'] .intro-sequence.glass.is-mobile.is-docked { background: transparent; }
+html[data-look='print'] .intro-sequence.glass.is-mobile .intro-nav {
+  background: var(--paper);
+  border-top: var(--rule-w) solid var(--ink);
+}
+html[data-look='print'] .intro-sequence.glass.is-mobile .intro-nav-links button { border-left: var(--rule-w) solid var(--ink); }
+html[data-look='print'] .intro-sequence.glass.is-mobile .intro2-section { border-top: 0; }
+
+/* ---------- Showcase ---------- */
+
+html[data-look='print'] .showcase { background: var(--desk); color: var(--ink); }
+html[data-look='print'] .showcase .sc-headline h1 { color: var(--ink); }
+html[data-look='print'] .showcase .sc-headline p { color: var(--ink-2); }
+html[data-look='print'] .showcase .sc-headline::before {
+  background: radial-gradient(110% 100% at 0% 100%, rgb(220 216 206 / 0.95) 0%, rgb(220 216 206 / 0.8) 38%, rgb(220 216 206 / 0) 72%);
+}
+
+html[data-look='print'] .showcase.glass .sc-tile {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+html[data-look='print'] .showcase.glass .sc-tile::after { display: none; }
+/* Captions sit on a paper strip, ruled off from the picture */
+html[data-look='print'] .showcase .sc-has-media figcaption,
+html[data-look='print'] .showcase .sc-right .sc-has-media figcaption {
+  top: auto;
+  bottom: 0;
+  padding: 10px 14px 12px;
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+}
+html[data-look='print'] .showcase .sc-title { color: var(--ink); }
+html[data-look='print'] .showcase .sc-tag { color: var(--ink-2); }
+
+html[data-look='print'] .showcase :is(.sc-lab) {
+  background: var(--paper);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+html[data-look='print'] .showcase .sc-lab button.on { background: var(--ink); color: var(--paper); }
+
+/* ---------- Work history: the sheet on the desk ---------- */
+
+html[data-look='print'] .work-history { background: var(--desk); }
+
+/* ---------- The look switch (lab) ---------- */
+
+.look-lab {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 200;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  font-family: var(--font-family-subtitle);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgb(16 16 19 / 0.85);
+  color: #ccccb6;
+  border: 1px solid rgb(255 255 227 / 0.2);
+}
+.look-lab button { padding: 5px 10px; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.look-lab button.on { background: #ffffe3; color: #0e0e10; }
+html[data-look='print'] .look-lab { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+html[data-look='print'] .look-lab button.on { background: var(--ink); color: var(--paper); }
+.look-lab .look-lab-sep { width: 1px; margin: 2px 4px; background: currentColor; opacity: 0.35; }
+
+@media (max-width: 760px) {
+  /* Phones: float just above the intro's bottom bar, clear of the tabs */
+  .look-lab { bottom: calc(72px + env(safe-area-inset-bottom)); right: 8px; transition: bottom 0.4s ease; }
+  /* Panel 1 has no bar under it yet: down to the bottom-left corner, clear
+     of the ↓ cell */
+  html:has(.is-mobile .intro-nav:not(.is-shown)) .look-lab { bottom: calc(12px + env(safe-area-inset-bottom)); right: auto; left: 12px; }
+  /* Lift / Deboss only change hover, which phones don't have */
+  .look-lab .look-lab-sep,
+  .look-lab button[title='Hover press'] { display: none; }
+  /* Past the intro there's no bottom bar: back down to the corner */
+  html[data-page='site'] .look-lab { bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+
+/* ===============================================================
+   Pushing the print: surface, marks, motion
+   =============================================================== */
+
+
+/* ---------- Surface: paper grain over everything, ink roughness on the frame ---------- */
+
+html[data-look='print'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2  0 0 0 0 .18  0 0 0 0 .15  0 0 0 1.6 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Spot cells flood with solid colour (set above; the Ben-Day dots are gone) */
+/* On the spot colours the line art reads in ink */
+html[data-look='print'] .intro-sequence.glass :is(.blank-r2-c5, .intro1-section .blank-r3-c1, .blank-r4-c7):is(:hover, .is-lit) {
+  --color-primary: var(--ink);
+  --color-active: var(--ink);
+  --color-inactive: var(--ink);
+}
+html[data-look='print'] .intro-sequence .blank-r2-c5:is(:hover, .is-lit) #Circles .circle,
+html[data-look='print'] .intro-sequence .intro1-section .blank-r3-c1:is(:hover, .is-lit) .rectangle { border-color: var(--ink); }
+
+/* ---------- Marks: crop marks and a slug line round the intro frame ---------- */
+
+html[data-look='print'] .intro-sequence .intro-stage::before {
+  content: '';
+  position: absolute;
+  inset: -30px;
+  pointer-events: none;
+  --m: var(--ink);
+  background:
+    linear-gradient(var(--m), var(--m)) left 30px top 0 / 1px 18px no-repeat,
+    linear-gradient(var(--m), var(--m)) left 0 top 30px / 18px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) right 30px top 0 / 1px 18px no-repeat,
+    linear-gradient(var(--m), var(--m)) right 0 top 30px / 18px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) left 30px bottom 0 / 1px 18px no-repeat,
+    linear-gradient(var(--m), var(--m)) left 0 bottom 30px / 18px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) right 30px bottom 0 / 1px 18px no-repeat,
+    linear-gradient(var(--m), var(--m)) right 0 bottom 30px / 18px 1px no-repeat;
+}
+
+
+html[data-look='print'] .showcase::after {
+  content: '⊕  nkle.design — Portfolio V4 — Showcase';
+  position: absolute;
+  right: var(--edge);
+  bottom: 12px;
+  z-index: 25;
+  pointer-events: none;
+  font-family: 'IBM Plex Mono', var(--font-family-subtitle);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+html[data-look='print'][data-look] .showcase[data-layout='column']::after { right: auto; left: var(--edge); bottom: 12px; }
+
+/* ---------- Motion: a stamp when a cell inks, a roller pass as the grid prints ---------- */
+
+/* Two ways a cell answers a hover, while we choose (?press=, or the
+   switch in the look lab). Neither moves the cell itself, so its rule
+   never pulls away from the grid's lines.
+     lift    (default) only what's inside the cell dips and springs back
+     deboss  nothing moves: the cell's inside edges shade for a beat, as
+             if a block pressed into the paper */
+/* Lift: the cell runs the dip on --press and its direct contents scale by
+   it, so their own hover animations keep running underneath */
+@property --press { syntax: '<number>'; inherits: true; initial-value: 1; }
+@keyframes p-press {
+  0% { --press: 1; }
+  35% { --press: 0.965; }
+  100% { --press: 1; }
+}
+html[data-look='print']:not([data-press='deboss']) .intro-sequence.glass .grid-cell:is(:hover, .is-lit) {
+  animation: p-press 0.24s cubic-bezier(0.3, 0, 0.3, 1);
+}
+html[data-look='print']:not([data-press='deboss']) .intro-sequence.glass .grid-cell > * {
+  scale: var(--press);
+}
+
+@keyframes p-deboss {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+html[data-look='print'][data-press='deboss'] .intro-sequence.glass .grid-cell::after {
+  display: block;
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  /* clear what the glass look puts on this layer (its edge refraction) */
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  filter: none;
+  -webkit-mask: none;
+  mask: none;
+  mix-blend-mode: normal;
+  box-shadow:
+    inset 0 3px 8px rgb(20 20 20 / 0.28),
+    inset 0 0 0 1px rgb(20 20 20 / 0.12);
+  opacity: 0;
+}
+html[data-look='print'][data-press='deboss'] .intro-sequence.glass .grid-cell:is(:hover, .is-lit)::after {
+  animation: p-deboss 0.45s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+/* Desktop: until the frame has opened, only the logo is printed. Then each
+   panel prints top to bottom, a cell at a time, as it comes in. */
+html[data-look='print'] .view-container :is(.intro1-section, .intro2-section) > .grid-cell {
+  clip-path: inset(calc(-1 * var(--rule-w)));
+  transition: clip-path 0.5s cubic-bezier(0.6, 0, 0.2, 1) calc(var(--pi, 0) * 55ms), background-color 0.2s ease, color 0.2s ease;
+}
+html[data-look='print'] .view-container:is([data-phase='initial'], [data-phase='expandX'], [data-phase='expandY']) .intro1-section > .grid-cell:not(.svg-cell),
+html[data-look='print'] .view-container:is([data-phase='initial'], [data-phase='expandX'], [data-phase='expandY'], [data-phase='intro1']) .intro2-section > .grid-cell {
+  clip-path: inset(calc(-1 * var(--rule-w)) calc(-1 * var(--rule-w)) 100% calc(-1 * var(--rule-w)));
+}
+html[data-look='print'] :is(.intro1-section, .intro2-section) > .grid-cell:nth-child(2)  { --pi: 1; }
+html[data-look='print'] :is(.intro1-section, .intro2-section) > .grid-cell:nth-child(3)  { --pi: 2; }
+html[data-look='print'] :is(.intro1-section, .intro2-section) > .grid-cell:nth-child(4)  { --pi: 3; }
+html[data-look='print'] :is(.intro1-section, .intro2-section) > .grid-cell:nth-child(5)  { --pi: 4; }
+html[data-look='print'] :is(.intro1-section, .intro2-section) > .grid-cell:nth-child(6)  { --pi: 5; }
+html[data-look='print'] :is(.intro1-section, .intro2-section) > .grid-cell:nth-child(7)  { --pi: 6; }
+html[data-look='print'] :is(.intro1-section, .intro2-section) > .grid-cell:nth-child(8)  { --pi: 7; }
+html[data-look='print'] :is(.intro1-section, .intro2-section) > .grid-cell:nth-child(9)  { --pi: 8; }
+html[data-look='print'] :is(.intro1-section, .intro2-section) > .grid-cell:nth-child(10) { --pi: 9; }
+html[data-look='print'] :is(.intro1-section, .intro2-section) > .grid-cell:nth-child(11) { --pi: 10; }
+html[data-look='print'] :is(.intro1-section, .intro2-section) > .grid-cell:nth-child(12) { --pi: 11; }
+html[data-look='print'] :is(.intro1-section, .intro2-section) > .grid-cell:nth-child(13) { --pi: 12; }
+html[data-look='print'] :is(.intro1-section, .intro2-section) > .grid-cell:nth-child(n+14) { --pi: 13; }
+
+/* Phones: cells print in with the same pass as they reach the screen,
+   instead of rising in */
+html[data-look='print'] .intro-sequence.glass.is-mobile .grid-cell {
+  opacity: 1;
+  translate: none;
+  clip-path: inset(calc(-1 * var(--rule-w)) calc(-1 * var(--rule-w)) 100% calc(-1 * var(--rule-w)));
+  transition: clip-path 0.55s cubic-bezier(0.6, 0, 0.2, 1) var(--in-delay, 0s), background-color 0.2s ease, color 0.2s ease;
+}
+html[data-look='print'] .intro-sequence.glass.is-mobile .grid-cell.is-in { clip-path: inset(calc(-1 * var(--rule-w))); }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-look='print'] .intro-sequence .grid-cell,
+  html[data-look='print'] .intro-sequence .grid-cell > *,
+  html[data-look='print'] .intro-sequence .grid-cell::after { animation: none !important; clip-path: none !important; }
+}
+
+/* Docked as the header: no crop marks around the bar */
+html[data-look='print'] .intro-sequence.is-docked .intro-stage::before { display: none; }
+
+/* ---------- Rules first, then content ----------
+   The grid's rules (each cell's outline) and its paper are there from the
+   start; only what's inside a cell prints in. So the wipes above apply to
+   a cell's contents, not to the cell. */
+html[data-look='print'] .intro-sequence.glass :is(.intro1-section, .intro2-section) > .grid-cell,
+html[data-look='print'] .intro-sequence.glass.is-mobile :is(.intro1-section, .intro2-section) > .grid-cell,
+html[data-look='print'] .intro-sequence.glass.is-mobile :is(.intro1-section, .intro2-section) > .grid-cell.is-in {
+  clip-path: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+html[data-look='print'] .view-container :is(.intro1-section, .intro2-section) > .grid-cell > * {
+  clip-path: inset(-4px);
+  transition: clip-path 0.5s cubic-bezier(0.6, 0, 0.2, 1) calc(var(--pi, 0) * 55ms);
+}
+html[data-look='print'] .view-container:is([data-phase='initial'], [data-phase='expandX'], [data-phase='expandY']) .intro1-section > .grid-cell:not(.svg-cell) > *,
+html[data-look='print'] .view-container:is([data-phase='initial'], [data-phase='expandX'], [data-phase='expandY'], [data-phase='intro1']) .intro2-section > .grid-cell > * {
+  clip-path: inset(-4px -4px 100% -4px);
+}
+/* Phones: the same, as cells reach the screen */
+html[data-look='print'] .intro-sequence.glass.is-mobile :is(.intro1-section, .intro2-section) > .grid-cell > * {
+  clip-path: inset(-4px -4px 100% -4px);
+  transition: clip-path 0.55s cubic-bezier(0.6, 0, 0.2, 1) var(--in-delay, 0s);
+}
+html[data-look='print'] .intro-sequence.glass.is-mobile :is(.intro1-section, .intro2-section) > .grid-cell.is-in > * {
+  clip-path: inset(-4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-look='print'] .intro-sequence .grid-cell > * { clip-path: none !important; transition: none !important; }
+}

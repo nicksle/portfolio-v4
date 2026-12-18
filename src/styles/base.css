@@ -1,0 +1,74 @@
+@import './tokens.css';
+
+@font-face {
+  font-family: 'Lyno Jean';
+  src: url('../assets/fonts/LynoJean.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; padding: 0; }
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100svh;
+  background-color: var(--color-base);
+  color: var(--color-primary);
+  font-family: var(--font-family-body);
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* clip, not hidden: hidden creates a scroll container and breaks sticky */
+  overflow-x: clip;
+}
+
+img, svg, video { display: block; max-width: 100%; }
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.15;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-primary);
+  text-wrap: balance;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* No scroll anchoring: the pinned frames move their content themselves, and
+   the browser's anchoring would shift the page when content changes height
+   (opening a research study, a carousel settling) */
+html { overflow-anchor: none; }

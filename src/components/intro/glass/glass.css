@@ -1,0 +1,336 @@
+/* ===============================================================
+   Intro glass — V4, pass 4
+   Three flat layers per cell, nothing faked:
+
+     back    a radial glow in the cell's colour, on hover (variants below)
+     middle  the cell's own contents, untouched
+     front   a square pane of glass whose edge refracts the two
+             layers behind it (see refraction.ts)
+
+   At rest a cell is a plain dark square. The pointer only moves the
+   light in the gradient and the reflection on the glass.
+
+   Shared by the intro grid, the showcase tiles and the work history
+   tabs (the :is(.intro-sequence, .showcase, .work-history) scope keeps the specificity high
+   enough to beat V3's per-cell hover rules).
+
+   Inputs from useGlassPointer, on the hovered cell:
+   --nx, --ny, --lit, --refract.
+   =============================================================== */
+
+@property --nx  { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --ny  { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --lit { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+:is(.intro-sequence, .showcase, .work-history).glass {
+  /* Tuning knobs */
+  --glass-gap: 8px;            /* space between cells, and between cells and the frame */
+  --glass-ease-in: 120ms;      /* how closely the light follows the pointer */
+  --glass-ease-out: 700ms;     /* how slowly it settles after */
+
+  background: #08080a;
+}
+
+/* ---------- The frame ---------- */
+
+:is(.intro-sequence, .showcase, .work-history).glass .view-container {
+  background: #060608;
+  border: 1px solid rgb(255 255 227 / 0.12);
+  border-radius: 0;
+  box-shadow: 0 40px 120px -40px rgb(0 0 0 / 0.9);
+}
+
+:is(.intro-sequence, .showcase, .work-history).glass .intro-track { z-index: 1; }
+
+/* Uniform spacing: each cell has half the gap on every side, and each panel
+   has half the gap as padding, so cell-to-cell and cell-to-frame are both
+   exactly --glass-gap. The tracks flex so the padding fits inside the
+   panel instead of pushing the grid past it. */
+:is(.intro-sequence, .showcase, .work-history).glass .intro1-section,
+:is(.intro-sequence, .showcase, .work-history).glass .intro2-section {
+  box-sizing: border-box;
+  /* The panels keep their full width (the inside of the 1200px frame) in
+     every phase, so while the frame is still small it only uncovers the
+     cells it has reached: the logo alone at first. 100% would squeeze all
+     eight columns into the small frame. */
+  width: calc(var(--intro-width, 1200px) - 2 * var(--frame-w, 1px));
+  flex: none;
+  padding: calc(var(--glass-gap) / 2);
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+
+.glass-wall {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gw-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- The cell: back layer ---------- */
+
+:is(.intro-sequence, .showcase, .work-history).glass .grid-cell {
+  --tint: 16 16 19;            /* the cell at rest */
+  --glow: 163 102 255;         /* the colour it floods with */
+  --glow-a: 1;
+
+  /* Glow colours, faded in by --lit. --g2 is the same colour turned
+     55° round the hue wheel, for variants that use two. */
+  --g-a: calc(var(--lit) * var(--glow-a) * 100%);
+  --g1: color-mix(in oklab, rgb(var(--glow)) var(--g-a), transparent);
+  --g1-half: color-mix(in oklab, rgb(var(--glow)) calc(var(--g-a) * 0.45), transparent);
+  --g2: color-mix(in oklab, oklch(from rgb(var(--glow)) l c calc(h + 55)) var(--g-a), transparent);
+  --g2-half: color-mix(in oklab, oklch(from rgb(var(--glow)) l c calc(h + 55)) calc(var(--g-a) * 0.45), transparent);
+  /* --g3 is the opposite side of the wheel, for warm/cool splits */
+  --g3: color-mix(in oklab, oklch(from rgb(var(--glow)) l c calc(h + 180)) var(--g-a), transparent);
+  --g3-half: color-mix(in oklab, oklch(from rgb(var(--glow)) l c calc(h + 180)) calc(var(--g-a) * 0.45), transparent);
+  /* A soft white, for edges that should read as light rather than colour */
+  --gw: rgb(255 255 240 / calc(var(--lit) * 0.55));
+  /* Where the pointer is, in the cell */
+  --at-x: calc(50% + var(--nx) * 50%);
+  --at-y: calc(50% + var(--ny) * 50%);
+
+  position: relative;
+  margin: calc(var(--glass-gap) / 2);
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  isolation: isolate;
+  transform: none;
+
+  /* The glow layer comes from the variant below; this is the cell at rest */
+  background: var(--glow-layer, none), rgb(var(--tint));
+
+  box-shadow: inset 0 0 0 1px rgb(255 255 227 / 0.05);
+
+  transition:
+    --nx var(--glass-ease-out) cubic-bezier(0.2, 0.8, 0.2, 1),
+    --ny var(--glass-ease-out) cubic-bezier(0.2, 0.8, 0.2, 1),
+    --lit 450ms ease,
+    color 0.3s ease;
+}
+
+:is(.intro-sequence, .showcase, .work-history).glass .grid-cell.is-lit {
+  z-index: auto;
+  transition:
+    --nx var(--glass-ease-in) linear,
+    --ny var(--glass-ease-in) linear,
+    --lit 250ms ease,
+    color 0.3s ease;
+}
+
+/* ---------- Front layer: the glass pane ---------- */
+
+:is(.intro-sequence, .showcase, .work-history).glass .grid-cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: var(--lit);
+
+  /* The edge refracts the gradient and the contents (Chromium; ignored elsewhere) */
+  -webkit-backdrop-filter: var(--refract, none);
+  backdrop-filter: var(--refract, none);
+
+  /* A broad, faint reflection on the face of the pane */
+  background:
+    radial-gradient(60% 80% at calc(50% + var(--nx) * 50%) calc(50% + var(--ny) * 50%),
+      rgb(255 255 255 / 0.07), transparent 70%),
+    linear-gradient(118deg, rgb(255 255 255 / 0.06), transparent 40%);
+
+  /* The pane's edge: a clean bright line and a little haze just inside it */
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.4),
+    inset 0 0 12px rgb(255 255 255 / 0.12);
+}
+
+/* ---------- Glow variants ----------
+   Picked with data-glow on .intro-sequence (the GlowLab switcher).
+   Every variant is built from two parts, both clipped to their own cell
+   and both behind the contents:
+
+     bloom   light rising from the bottom edge, sliding with the pointer
+             (the background, --glow-layer)
+     edge    light pooled just inside the glass edge, heaviest on the side
+             nearest the pointer (an inset shadow, coloured by --edge-c)
+
+   Variants differ only in which colours go where. */
+
+:is(.intro-sequence, .showcase, .work-history)[data-glow] .grid-cell {
+  --bloom-x: calc(50% + var(--nx) * 35%);
+  --bloom-1: var(--g1);
+  --bloom-2: var(--g1-half);
+  --edge-c: var(--g1);
+  --edge-soft: transparent;
+  --edge-on: 1;
+  --bloom-on: 1;
+
+  --bloom-layer: radial-gradient(130% 95% at var(--bloom-x) 118%,
+    var(--bloom-1), var(--bloom-2) 45%, transparent 78%);
+  --glow-layer: var(--bloom-layer);
+
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 227 / 0.05),
+    inset calc(var(--nx) * -36px * var(--edge-on)) calc(var(--ny) * -36px * var(--edge-on))
+      calc(44px * var(--edge-on)) calc(-8px * var(--edge-on)) var(--edge-c),
+    inset 0 0 calc(22px * var(--edge-on)) calc(-2px * var(--edge-on)) var(--edge-soft);
+}
+
+/* References: each half on its own */
+:is(.intro-sequence, .showcase, .work-history)[data-glow='bloom'] .grid-cell { --edge-c: transparent; }
+:is(.intro-sequence, .showcase, .work-history)[data-glow='edge'] .grid-cell {
+  --glow-layer: radial-gradient(farthest-side at var(--at-x) var(--at-y), transparent 55%, var(--g1-half) 85%, var(--g1));
+}
+
+/* Rim: bloom and edge together, one colour */
+:is(.intro-sequence, .showcase, .work-history)[data-glow='rim'] .grid-cell {
+  --edge-soft: var(--g1-half);
+}
+
+/* Duo: the cell's colour rises from the bottom, a neighbouring hue
+   lights the edge (violet → pink, coral → amber, blue → violet) */
+:is(.intro-sequence, .showcase, .work-history)[data-glow='duo'] .grid-cell {
+  --edge-c: var(--g2);
+  --edge-soft: var(--g2-half);
+}
+
+/* Split: warm/cool. The cell's colour from below, its opposite on the
+   edge (violet ↔ lime, coral ↔ teal, blue ↔ amber) */
+:is(.intro-sequence, .showcase, .work-history)[data-glow='split'] .grid-cell {
+  --edge-c: var(--g3);
+  --edge-soft: var(--g3-half);
+}
+
+/* Sunset: the bloom itself is three bands, the cell's colour at the
+   bottom turning through its neighbour into its opposite as it rises,
+   with a white edge */
+:is(.intro-sequence, .showcase, .work-history)[data-glow='sunset'] .grid-cell {
+  --glow-layer: radial-gradient(150% 130% at var(--bloom-x) 125%,
+    var(--g1) 0%, var(--g2) 32%, var(--g3-half) 58%, transparent 82%);
+  --edge-c: var(--gw);
+}
+
+/* Palette: three blooms along the bottom (violet, coral, blue) that
+   slide past each other with the pointer, with a white edge. Same in
+   every cell, ignoring the cell's own colour. */
+:is(.intro-sequence, .showcase, .work-history)[data-glow='palette'] .grid-cell {
+  --p-a: calc(var(--lit) * 95%);
+  --glow-layer:
+    radial-gradient(70% 90% at calc(18% + var(--nx) * 22%) 115%,
+      color-mix(in oklab, rgb(163 102 255) var(--p-a), transparent), transparent 75%),
+    radial-gradient(70% 90% at calc(52% - var(--nx) * 18%) 120%,
+      color-mix(in oklab, rgb(233 116 81) var(--p-a), transparent), transparent 75%),
+    radial-gradient(70% 90% at calc(86% + var(--nx) * 14%) 115%,
+      color-mix(in oklab, rgb(0 119 255) var(--p-a), transparent), transparent 75%);
+  --edge-c: var(--gw);
+}
+
+/* Prism: bloom in the cell's colour; the edge splits into the
+   neighbour on the pointer side and the opposite on the far side */
+:is(.intro-sequence, .showcase, .work-history)[data-glow='prism'] .grid-cell {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 227 / 0.05),
+    inset calc(var(--nx) * -36px) calc(var(--ny) * -36px) 44px -8px var(--g2),
+    inset calc(var(--nx) * 30px) calc(var(--ny) * 30px) 40px -8px var(--g3);
+}
+
+/* ---------- Colours ----------
+   --glow is the colour a cell floods with, --glow-a how strongly. */
+
+/* Cream cells: the logo and the next button brighten toward white */
+:is(.intro-sequence, .showcase, .work-history).glass .svg-cell,
+:is(.intro-sequence, .showcase, .work-history).glass .blank-r4-c8.clickable,
+:is(.intro-sequence, .showcase, .work-history).glass .intro2-section .blank-r1-c6.clickable.clickable {
+  --tint: 255 255 227;
+  --glow: 255 255 240;
+  --glow-a: 1;
+  color: var(--color-base);
+}
+:is(.intro-sequence, .showcase, .work-history).glass :is(.blank-r4-c8, .intro2-section .blank-r1-c6.clickable).clickable:active { --tint: 230 230 205; }
+
+/* Coral */
+:is(.intro-sequence, .showcase, .work-history).glass :is(.blank-r2-c5, .intro2-section .blank-r4-c2) {
+  --glow: 233 116 81;
+}
+/* Blue */
+:is(.intro-sequence, .showcase, .work-history).glass :is(.blank-r3-c1, #Location, .intro2-section .image-r1r2) {
+  --glow: 0 119 255;
+}
+/* Pink, from the triangle */
+:is(.intro-sequence, .showcase, .work-history).glass :is(.blank-r4-c7, .intro2-section .blank-r3-c8, .intro2-section .blank-r2-c1) {
+  --glow: 255 105 180;
+}
+/* Cream, for the record */
+:is(.intro-sequence, .showcase, .work-history).glass #Album1 {
+  --glow: 255 255 227;
+}
+
+/* The "&" was dark type on a cream cell in V3; the cell is dark glass now */
+:is(.intro-sequence, .showcase, .work-history).glass .intro2-section .blank-r3-c1 {
+  color: var(--color-primary);
+}
+
+/* Grey captions need to hold up on a colour */
+:is(.intro-sequence, .showcase, .work-history).glass .grid-cell.is-lit .music-now-playing {
+  color: rgb(255 255 227 / 0.85);
+}
+
+/* ---------- Nav ---------- */
+
+:is(.intro-sequence, .showcase, .work-history).glass .intro-nav {
+  border-top-color: rgb(255 255 227 / 0.08);
+}
+
+/* ---------- Lab switcher (delete with GlowLab.tsx) ---------- */
+
+.glow-lab {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgb(16 16 19 / 0.85);
+  border: 1px solid rgb(255 255 227 / 0.12);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-family-subtitle);
+  font-size: 12px;
+  color: var(--color-secondary);
+}
+
+.glow-lab button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  color: inherit;
+  border: 1px solid transparent;
+}
+
+.glow-lab button:hover { color: var(--color-primary); }
+
+.glow-lab button.on {
+  color: var(--color-base);
+  background: var(--color-primary);
+}
+
+.glow-lab .k { opacity: 0.5; }
+
+.glow-lab .note {
+  padding: 0 10px 0 8px;
+  color: var(--color-tertiary);
+  white-space: nowrap;
+}

@@ -1,0 +1,85 @@
+/* ---------------------------------------------------------------
+   Design tokens — ported from V2 (Figma Variables export, Json/).
+   Single source of truth for color, spacing, type and motion.
+   --------------------------------------------------------------- */
+:root {
+  /* Color */
+  --color-primary:   #ffffe3;
+  --color-secondary: #ccccb6;
+  --color-tertiary:  #999988;
+  --color-base:      #0e0e10;
+  --color-body:      #1d1d21;
+  --color-hover:     #1e1e1e;
+  --color-inactive:  #30302a;
+  --color-active:    #ffffe3;
+
+  /* Base surface as HSL parts, so scroll effects can animate lightness */
+  --base-h: 240;
+  --base-s: 7%;
+  --base-l: 6%;
+
+  /* Accent — the dither wave color, rgb(163,102,255) */
+  --color-accent: #a366ff;
+
+  /* Spacing */
+  --spacing-none: 0px;
+  --spacing-xs:   4px;
+  --spacing-sm:   8px;
+  --spacing-md:   12px;
+  --spacing-lg:   16px;
+  --spacing-xl:   24px;
+  --spacing-xxl:  32px;
+  --spacing-xxxl: 64px;
+
+  /* Sizing */
+  --header-height:    64px;
+  --header-max-width: 1200px;
+  --nav-link-width:   124px;
+  --icon-size-default: 72px;
+  --icon-size-small:   24px;
+  /* Row heights the head and tab rail lock to — without these the SVGs in
+     them fall back to auto and fill their container. */
+  --icon-height-small:  16px;
+  --head-row-height:    16px;
+  --head-title-height:  48px;
+  --button-height:      64px;
+  --border-radius-default: 8px;
+  --border-radius-large:   16px;
+
+  /* Content panel — space between the framed panel and the viewport edges */
+  --panel-gutter-top:    48px;
+  --panel-gutter-bottom: 24px;
+
+  /* Intro stage — the fixed grid the intro is drawn on */
+  --intro-width:  1200px;
+  --intro-panel-height: 600px;
+  --intro-logo-width:  450px;
+  --intro-row-height:  150px;
+
+  /* Typography */
+  --font-family-title:    "Satoshi", Helvetica, Arial, sans-serif;
+  --font-family-body:     "Satoshi", Helvetica, Arial, sans-serif;
+  --font-family-subtitle: "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+  --font-size-title-xxl:  64px;
+  --font-size-title-xl:   48px;
+  --font-size-title-lg:   32px;
+  --font-size-title-base: 24px;
+  --font-size-title-sm:   20px;
+  --font-size-subtitle:   14px;
+  --font-size-body:       32px;
+  --font-size-body-sm:    20px;
+  --font-size-caption:    12px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium:  500;
+  --font-weight-bold:    700;
+
+  /* Motion */
+  --transition-fast:   all 0.3s ease;
+  --transition-medium: all 0.5s ease;
+  --transition-slow:   all 0.8s ease;
+
+  --ease-stage: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-phase: 600ms;
+}

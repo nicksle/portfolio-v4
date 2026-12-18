@@ -1,0 +1,227 @@
+.intro-sequence {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: var(--color-base);
+  overflow: hidden;
+}
+
+/* The intro is authored on a fixed 1200 x 664 grid. Rather than reflowing that
+   layout at every breakpoint, the whole stage is scaled to fit the viewport. */
+.intro-stage {
+  --intro-scale: 1;
+  /* Centred on the screen before it's scaled. (As a plain grid item, a stage
+     wider than the screen was laid out from the left edge and then shrunk
+     about its own middle, which pushed it off to the right on any screen
+     narrower than the 1200px grid.) */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--intro-scale));
+  transform-origin: center center;
+  display: grid;
+  place-items: center;
+}
+
+.view-container {
+  border: 2px solid var(--color-active);
+  background: var(--color-base);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.8s var(--ease-stage);
+}
+
+/* ---------- Docked: the bottom bar becomes the site's header ----------
+   After Work, the track slides panel 2 up and away and the frame closes
+   down to the bar, which moves to the top of the screen and stays there
+   over the showcase and the work history. */
+/* html-qualified so it outranks the looks' backgrounds on .intro-sequence */
+html[data-look] .intro-sequence.glass.is-docked {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  min-height: 0;
+  background: transparent;
+  overflow: visible;
+  pointer-events: none;
+}
+.intro-sequence .intro-stage {
+  transition: top 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.intro-sequence.is-docked .intro-stage {
+  /* The stage is centred on its middle, so its middle sits half the
+     (scaled) bar below the gap: the bar's top lands --dock-top down */
+  top: calc(var(--dock-top, 16px) + 33px * var(--intro-scale));
+}
+.intro-sequence.is-docked .view-container { pointer-events: auto; }
+/* As the header, the bar's own top line (which divided it from panel 2)
+   would double the frame's edge, and its 64px would overhang the frame's
+   inside by the frame's border: drop the line, fit the height. */
+html[data-look] .intro-sequence.glass.is-docked .intro-nav {
+  /* above the panels, so Print's grid lines (drawn just outside each cell)
+     on panel 2's bottom row can't show along the header's top edge */
+  position: relative;
+  z-index: 6;
+  border-top: 0;
+  height: calc(64px - 2 * var(--frame-w, 1px));
+}
+.intro-nav-home { display: flex; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.intro-nav .intro-nav-home,
+.intro-nav .intro-nav-home:hover { padding: 0; border: 0; background: none; }
+
+.intro-track {
+  width: 100%;
+  position: relative;
+  will-change: transform;
+}
+
+.intro-nav {
+  height: 64px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-xl);
+  border-top: 1px solid var(--color-inactive);
+  color: var(--color-primary);
+}
+
+.intro-nav {
+  padding-right: 0;           /* the buttons run to the bar's right edge */
+}
+
+/* Buttons fill the bar's height, ruled off from each other and the bar */
+.intro-nav-links {
+  display: flex;
+  align-self: stretch;
+}
+.intro-nav-links button {
+  height: 100%;
+  min-width: 116px;
+  padding: 0 var(--spacing-xl);
+  border: 0;
+  border-left: 1px solid var(--color-inactive);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-family-subtitle);
+  font-size: var(--font-size-subtitle);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.intro-nav-links button:hover { background-color: var(--color-hover); }
+.intro-nav-links button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -4px; }
+
+/* In the work history the header slides up out of view; it comes back
+   down when you leave for the headline (WorkHistory sets data-in-work) */
+html[data-look] .intro-sequence.glass.is-docked {
+  transition: translate 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+html[data-look][data-in-work] .intro-sequence.glass.is-docked {
+  translate: 0 calc(-1 * (var(--dock-bottom, 80px) + 24px));
+}
+html[data-in-work] .intro-sequence.is-docked .view-container { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-look] .intro-sequence.glass.is-docked { transition: none; }
+}
+
+/* ---------- Docked header: logo + theme picker · ↑/← · Work About Contact ----------
+   The logo is a cell at the bar's left end: it lights on hover and inverts
+   while open, and opens the theme picker beside it (Light / Dark, cells
+   like the nav buttons, each with a swatch). At the right end, before
+   Work, a square button: ↑ back to the intro, or ← back from a case study. */
+.intro-nav-end { display: flex; align-self: stretch; }
+.intro-nav-start { display: flex; align-self: stretch; margin-left: calc(-1 * var(--spacing-xl)); }
+html[data-look] .intro-sequence .intro-nav .intro-nav-start .intro-nav-home {
+  height: 100%;
+  padding: 0 var(--spacing-xl);
+  border: 0;
+  border-right: var(--rule-w, 1px) solid var(--ink, var(--color-primary));
+  background: none;
+  color: var(--ink, var(--color-primary));
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+html[data-look] .intro-sequence .intro-nav .intro-nav-start .intro-nav-home:hover { background: var(--paper-lit, var(--color-hover)); }
+html[data-look] .intro-sequence .intro-nav .intro-nav-start.is-open .intro-nav-home { background: var(--ink); color: var(--paper); }
+.intro-nav-home:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.theme-picker {
+  display: flex;
+  max-width: 0;
+  overflow: hidden;
+  transition: max-width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.intro-nav-start.is-open .theme-picker { max-width: 420px; }
+.theme-option {
+  height: 100%;
+  min-width: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 var(--spacing-xl);
+  border: 0;
+  border-right: var(--rule-w, 1px) solid var(--ink, var(--color-primary));
+  border-radius: 0;
+  background: none;
+  color: var(--ink, var(--color-primary));
+  font-family: var(--font-family-subtitle);
+  font-size: var(--font-size-subtitle);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.theme-option:hover { background: var(--paper-lit, var(--color-hover)); }
+.theme-option[aria-checked='true'] { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.theme-option:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.theme-swatch { width: 12px; height: 12px; border: 1px solid currentColor; flex: none; }
+[data-theme-option='light'] .theme-swatch { background: #ece9e1; }
+[data-theme-option='dark'] .theme-swatch { background: #0e0e10; }
+
+.intro-nav-up {
+  height: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-left: var(--rule-w, 1px) solid var(--ink, var(--color-primary));
+  border-radius: 0;
+  background: none;
+  color: var(--ink, var(--color-primary));
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.intro-nav-up:hover { background: var(--paper-lit, var(--color-hover)); }
+.intro-nav-up:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .theme-picker { transition: none; } }
+
+/* Phones: logo + picker on the left; ↑/← and the hamburger on the right */
+.intro-nav-spacer { flex: 1 1 0; min-width: 0; }
+.intro-sequence.is-mobile .intro-nav-start { margin-left: -16px; }
+.intro-sequence.is-mobile .intro-nav-start .intro-nav-home { padding: 0 14px !important; }
+.intro-sequence.is-mobile .theme-option { min-width: 0; padding: 0 10px; gap: 6px; font-size: 11px; }
+.intro-sequence.is-mobile .intro-nav-up { width: var(--m-nav); aspect-ratio: auto; flex: none; }
+
+/* The square ↑/← button sits at the bar's left end, before the logo, filled
+   in ink (paper arrow) */
+.intro-nav-left { display: flex; align-self: stretch; align-items: center; }
+.intro-nav-left:has(.intro-nav-up) { margin-left: calc(-1 * var(--spacing-xl)); }
+.intro-nav-left:has(.intro-nav-up) .intro-nav-start { margin-left: 0; }
+.intro-nav .intro-nav-up {
+  border-left: 0;
+  /* a paper-coloured edge: unseen against the logo cell, and it keeps the
+     two apart when the open logo turns ink too */
+  border-right: var(--rule-w, 1px) solid var(--paper, var(--color-base));
+  background: var(--ink, var(--color-primary));
+  color: var(--paper, var(--color-base));
+}
+.intro-nav .intro-nav-up:hover { background: var(--ink, var(--color-primary)); opacity: 0.85; }
+.intro-nav .intro-nav-up:focus-visible { outline-color: var(--paper, var(--color-base)); }
+.intro-sequence.is-mobile .intro-nav-up { margin-left: -16px; }
+.intro-sequence.is-mobile .intro-nav-up + .intro-nav-start { margin-left: 0; }
