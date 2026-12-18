@@ -293,6 +293,11 @@
     flex-direction: column;
     justify-content: space-between;
     padding: 72px 0 32px;   /* under the logo */
+    /* Room under the headline so the work history never peeks in. The
+       headline fills the small viewport (browser bars showing); once the
+       bars slide away the screen grows by (lvh - svh), so that much space,
+       plus a margin, keeps the next section out of sight until you scroll */
+    margin-bottom: calc(100lvh - 100svh + 32px);
   }
   .showcase[data-layout='column'] .sc-col {
     position: relative;
