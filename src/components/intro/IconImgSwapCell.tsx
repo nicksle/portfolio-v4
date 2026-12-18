@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import './IconImgSwapCell.css'
 
 export interface IconImgSwapCellProps {
   /** Shown at rest. */
   icon: ReactNode
-  /** Revealed on hover; scales up after a beat. */
+  /** Revealed on hover, whole at first, then grown to fill the cell. */
   image: string
   imageAlt?: string
   cellId?: string
@@ -14,8 +14,19 @@ export interface IconImgSwapCellProps {
   onHover?: () => void
 }
 
-const SCALE_DELAY_MS = 1000
+/* How long the whole photo shows before it grows to fill the cell */
+const SCALE_DELAY_MS = 220
+/* The photo's margin inside the cell: whole, then grown */
+const PAD_SHOWN = 12
+const PAD_GROWN = 2
 
+/**
+ * Hover (or a tap, which lights the cell): the icon lifts away and the
+ * photo comes up whole, at its own shape; a beat later it grows to fill
+ * the cell. The photo sits in a frame that changes size, and fills that
+ * frame by cropping (cover), so the growth is one smooth move: no jump
+ * from showing the whole photo to cropping it.
+ */
 export function IconImgSwapCell({
   icon,
   image,
@@ -26,6 +37,8 @@ export function IconImgSwapCell({
 }: IconImgSwapCellProps) {
   const [isHovered, setIsHovered] = useState(false)
   const [isScaled, setIsScaled] = useState(false)
+  const [cell, setCell] = useState({ w: 0, h: 0 })
+  const [ratio, setRatio] = useState(1)
   const rootRef = useRef<HTMLDivElement>(null)
   const onHoverRef = useRef(onHover)
   onHoverRef.current = onHover
@@ -33,18 +46,29 @@ export function IconImgSwapCell({
   /* Also follow the cell's lit state, which is how touch screens "hover":
      the focus line or a tap puts .is-lit on the cell. */
   useEffect(() => {
-    const cell = rootRef.current?.closest('.grid-cell')
-    if (!cell) return
-    let lit = cell.classList.contains('is-lit')
+    const gridCell = rootRef.current?.closest('.grid-cell')
+    if (!gridCell) return
+    let lit = gridCell.classList.contains('is-lit')
     const observer = new MutationObserver(() => {
-      const now = cell.classList.contains('is-lit')
+      const now = gridCell.classList.contains('is-lit')
       if (now === lit) return
       lit = now
       setIsHovered(now)
       if (now) onHoverRef.current?.()
     })
-    observer.observe(cell, { attributes: true, attributeFilter: ['class'] })
+    observer.observe(gridCell, { attributes: true, attributeFilter: ['class'] })
     return () => observer.disconnect()
+  }, [])
+
+  /* The cell's size, for the frame's two sizes */
+  useLayoutEffect(() => {
+    const el = rootRef.current
+    if (!el) return
+    const measure = () => setCell({ w: el.clientWidth, h: el.clientHeight })
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
   }, [])
 
   useEffect(() => {
@@ -61,6 +85,18 @@ export function IconImgSwapCell({
     onHover?.()
   }
 
+  /* The frame: the photo's own shape fitted inside the cell, or the cell */
+  let frame: CSSProperties = {}
+  if (cell.w && cell.h) {
+    if (isScaled) {
+      frame = { width: cell.w - PAD_GROWN * 2, height: cell.h - PAD_GROWN * 2 }
+    } else {
+      const aw = cell.w - PAD_SHOWN * 2, ah = cell.h - PAD_SHOWN * 2
+      const w = Math.min(aw, ah * ratio)
+      frame = { width: w, height: w / ratio }
+    }
+  }
+
   return (
     <div
       ref={rootRef}
@@ -73,13 +109,18 @@ export function IconImgSwapCell({
       tabIndex={0}
     >
       <div className={`swap-icon ${isHovered ? 'hidden' : ''}`}>{icon}</div>
-      <img
-        src={image}
-        alt={imageAlt}
-        loading="lazy"
-        decoding="async"
-        className={`swap-image ${isHovered ? 'visible' : ''} ${isScaled ? 'scaled' : ''}`}
-      />
+      <div className={`swap-frame ${isHovered ? 'visible' : ''} ${isScaled ? 'scaled' : ''}`} style={frame}>
+        <img
+          src={image}
+          alt={imageAlt}
+          decoding="async"
+          className="swap-image"
+          onLoad={(e) => {
+            const im = e.currentTarget
+            if (im.naturalWidth && im.naturalHeight) setRatio(im.naturalWidth / im.naturalHeight)
+          }}
+        />
+      </div>
     </div>
   )
 }

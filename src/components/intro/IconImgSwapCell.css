@@ -9,42 +9,50 @@
 }
 
 .swap-icon {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
   opacity: 1;
   transform: translateY(0);
 }
 
 .swap-icon.hidden {
   opacity: 0;
-  transform: translateY(-20px);
+  transform: translateY(-16px);
 }
 
-.swap-image {
+/* The frame the photo fills: sized in the component (the photo's own
+   shape at first, then the cell), centred, and growing in one quick move */
+.swap-frame {
   position: absolute;
-  top: 24px;
-  left: 24px;
-  right: 24px;
-  bottom: 24px;
-  width: calc(100% - 48px);
-  height: calc(100% - 48px);
-  object-fit: contain;
+  top: 50%;
+  left: 50%;
+  overflow: hidden;
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.3s ease, transform 0.3s ease, top 0.4s ease, left 0.4s ease, right 0.4s ease, bottom 0.4s ease, width 0.4s ease, height 0.4s ease;
+  transform: translate(-50%, calc(-50% + 14px));
+  transition:
+    opacity 0.18s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
-.swap-image.visible {
+.swap-frame.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate(-50%, -50%);
 }
 
-.swap-image.scaled {
-  top: 4px;
-  left: 4px;
-  right: 4px;
-  bottom: 4px;
-  width: calc(100% - 8px);
-  height: calc(100% - 8px);
+/* leaving: straight out, no shrinking back first */
+.swap-frame:not(.visible) {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.swap-image {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swap-frame { transition: opacity 0.15s ease; }
 }
