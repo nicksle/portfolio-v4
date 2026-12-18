@@ -3,23 +3,22 @@ import type { RefObject } from 'react'
 import { createRefraction } from './refraction'
 
 /**
- * Touch screens have no hover, so on mobile the "pointer" is a focus line
- * across the screen: whichever .grid-cell crosses it is lit, exactly as if
- * hovered (.is-lit, --lit, --nx/--ny, --refract — the same inputs
- * useGlassPointer sets on desktop, so glass.css and the V3 hover styles
- * need nothing extra).
+ * Touch screens have no hover, so on mobile the cells light themselves: a
+ * cascade runs through the panel on screen, one cell after another in
+ * reading order (row by row, left to right), each lit for a beat exactly
+ * as if hovered (.is-lit, --lit, --refract: the same inputs
+ * useGlassPointer sets on desktop, so the hover styles need nothing extra),
+ * then round again. Buttons (↓, ↑, sound) and empty cells are skipped.
  *
- * As the cell slides past the line, --ny runs from -1 to 1, so the light in
- * its glow sweeps through it with the scroll.
- *
- * Tapping a cell lights it straight away and holds it until the page has
- * scrolled on by `releaseAfter` px. Tapping the lit cell again re-lights it,
- * which reshuffles cells like the cat and SF photos.
+ * Tapping a cell lights it straight away and holds it for a while; the
+ * cascade then carries on from the cell after it. Tapping the lit cell
+ * again re-lights it, which reshuffles cells like the cat and SF photos.
+ * The cascade only runs while some of the panel is on screen.
  */
 export function useGlassFocus(
   root: RefObject<HTMLElement | null>,
   enabled: boolean,
-  { line = 0.46, releaseAfter = 80 } = {},
+  { dwell = 1700, hold = 4000, delay = 2200 } = {},
 ) {
   useEffect(() => {
     const el = root.current
@@ -27,8 +26,6 @@ export function useGlassFocus(
 
     const refraction = createRefraction({ radius: 0, band: 28, strength: 10, fringe: 0.25 })
     let active: HTMLElement | null = null
-    let held: { cell: HTMLElement; y: number } | null = null
-    let frame = 0
 
     const release = (cell: HTMLElement | null) => {
       if (!cell) return
@@ -51,42 +48,39 @@ export function useGlassFocus(
       if (cell) light(cell)
     }
 
-    const cells = () => Array.from(el.querySelectorAll<HTMLElement>('.grid-cell'))
-
-    const update = () => {
-      frame = 0
-      if (held && Math.abs(window.scrollY - held.y) > releaseAfter) held = null
-
-      const y = window.innerHeight * line
-      if (!held) {
-        // The cell under the line, else the nearest one to it
-        let best: HTMLElement | null = null
-        let bestD = Infinity
-        for (const c of cells()) {
+    /* The cells of the panel on screen that have something to show */
+    const cascadeCells = () => {
+      const vh = window.innerHeight
+      if (el.classList.contains('is-docked')) return []      // it's the header now
+      return Array.from(el.querySelectorAll<HTMLElement>('.grid-cell'))
+        .filter((c) => {
+          if (c.matches('.clickable, .sound-cell, .svg-cell, button') || c.childElementCount === 0) return false
+          if (c.closest('[inert]')) return false             // the panel that isn't showing
           const r = c.getBoundingClientRect()
-          if (r.bottom < 0 || r.top > window.innerHeight) continue
-          const d = y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0
-          // Among cells on the line, prefer the one whose middle is closest
-          const score = d === 0 ? Math.abs(r.left + r.width / 2 - window.innerWidth / 2) / 1e4 : d
-          if (score < bestD) { bestD = score; best = c }
-        }
-        setActive(bestD < 24 ? best : null)
-      }
-
-      if (active) {
-        const r = active.getBoundingClientRect()
-        const ny = Math.max(-1, Math.min(1, ((y - r.top) / r.height) * 2 - 1))
-        active.style.setProperty('--ny', ny.toFixed(3))
-        active.style.setProperty('--nx', (ny * -0.35).toFixed(3))
-      }
+          return r.width > 0 && r.bottom > vh * 0.08 && r.top < vh * 0.92
+        })
+        .map((c) => ({ c, r: c.getBoundingClientRect() }))
+        .sort((p, q) => (Math.abs(p.r.top - q.r.top) > 8 ? p.r.top - q.r.top : p.r.left - q.r.left))
+        .map((x) => x.c)
     }
 
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    let timer = 0
+    let holdUntil = 0
+    const step = () => {
+      timer = window.setTimeout(step, dwell)
+      if (performance.now() < holdUntil) return
+      const list = cascadeCells()
+      if (!list.length) { setActive(null); return }
+      const i = active ? list.indexOf(active) : -1
+      setActive(list[(i + 1) % list.length])
+    }
 
     const onTap = (event: MouseEvent) => {
       const cell = (event.target as Element | null)?.closest<HTMLElement>('.grid-cell')
-      if (!cell || !el.contains(cell)) return
-      held = { cell, y: window.scrollY }
+      if (!cell || !el.contains(cell) || cell.matches('.clickable, .sound-cell, button')) return
+      holdUntil = performance.now() + hold
+      window.clearTimeout(timer)
+      timer = window.setTimeout(step, hold)
       if (cell === active) {
         // Re-light: off, then on next frame, so cells that shuffle do so
         release(cell)
@@ -94,21 +88,17 @@ export function useGlassFocus(
       } else {
         setActive(cell)
       }
-      schedule()
     }
 
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
     el.addEventListener('click', onTap)
-    schedule()
+    // a beat first, so the panel's own entrance plays before the cascade
+    timer = window.setTimeout(step, delay)
 
     return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
+      window.clearTimeout(timer)
       el.removeEventListener('click', onTap)
       release(active)
       refraction.destroy()
     }
-  }, [root, enabled, line, releaseAfter])
+  }, [root, enabled, dwell, hold, delay])
 }
