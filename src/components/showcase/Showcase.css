@@ -293,11 +293,16 @@
     flex-direction: column;
     justify-content: space-between;
     padding: 72px 0 32px;   /* under the logo */
-    /* Room under the headline so the work history never peeks in. The
-       headline fills the small viewport (browser bars showing); once the
-       bars slide away the screen grows by (lvh - svh), so that much space,
-       plus a margin, keeps the next section out of sight until you scroll */
-    margin-bottom: calc(100lvh - 100svh + 32px);
+    /* The headline spans the whole screen, so the work history only comes
+       into view once you scroll. "Whole screen" is the tallest the browser
+       can show: the large viewport (bars hidden), or the phone's full
+       screen height where a browser reports less (--screen-h, set from
+       screen.height in index.html; nothing can show more than that). The
+       carousel and headline still lay out in the small viewport (bars
+       showing), so nothing sits behind the toolbar: the rest is padding. */
+    --full-h: max(100lvh, var(--screen-h, 0px));
+    min-height: max(100svh, var(--full-h));
+    padding-bottom: calc(var(--full-h) - 100svh + 32px);
   }
   .showcase[data-layout='column'] .sc-col {
     position: relative;

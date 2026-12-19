@@ -10,6 +10,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+    <script>
+      /* The phone's full screen height, for sections that must fill the
+         screen whatever the browser bars are doing (see Showcase.css) */
+      (function () {
+        var set = function () {
+          var a = screen.width, b = screen.height
+          var h = window.innerWidth > window.innerHeight ? Math.min(a, b) : Math.max(a, b)
+          document.documentElement.style.setProperty('--screen-h', h + 'px')
+        }
+        set()
+        window.addEventListener('resize', set)
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
