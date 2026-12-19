@@ -1138,3 +1138,20 @@ html .intro-sequence.glass .intro2-section .sound-cell.is-on.is-on:is(:hover, .i
 @media (prefers-reduced-motion: reduce) {
   #Location .cloud-track { animation: none; }
 }
+
+/* The iTunes window's shadow, uncut. Two things clipped it: the print-in
+   wipe leaves each cell's contents clipped 4px outside their box (8px
+   inside the cell's edge, past the cell's padding), and the cell itself
+   hides overflow at its edge. Once the panel has printed in, this cell's
+   contents may spill down to the cell's edge, and the shadow is sized to
+   end just inside it. */
+html[data-look='print'] .view-container:not(:is([data-phase='initial'], [data-phase='expandX'], [data-phase='expandY'], [data-phase='intro1'])) .intro2-section > .text-r3 > .text-r3-content,
+html[data-look='print'] .intro-sequence.glass.is-mobile .intro2-section > .text-r3.is-in > .text-r3-content {
+  clip-path: inset(-4px -4px -12px -4px);
+}
+.intro2-section .np-window {
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.26), 0 2px 4px rgb(0 0 0 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+.is-mobile .intro2-section .np-window {
+  box-shadow: 0 3px 7px rgb(0 0 0 / 0.26), 0 1px 2px rgb(0 0 0 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
