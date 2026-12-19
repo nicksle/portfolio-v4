@@ -326,7 +326,6 @@ html[data-look='print'] .view-container :is(.intro1-section, .intro2-section) > 
   clip-path: inset(calc(-1 * var(--rule-w)));
   transition: clip-path 0.5s cubic-bezier(0.6, 0, 0.2, 1) calc(var(--pi, 0) * 55ms), background-color 0.2s ease, color 0.2s ease;
 }
-html[data-look='print'] .view-container:is([data-phase='initial'], [data-phase='expandX'], [data-phase='expandY']) .intro1-section > .grid-cell:not(.svg-cell),
 html[data-look='print'] .view-container:is([data-phase='initial'], [data-phase='expandX'], [data-phase='expandY'], [data-phase='intro1']) .intro2-section > .grid-cell {
   clip-path: inset(calc(-1 * var(--rule-w)) calc(-1 * var(--rule-w)) 100% calc(-1 * var(--rule-w)));
 }
@@ -377,7 +376,6 @@ html[data-look='print'] .view-container :is(.intro1-section, .intro2-section) > 
   clip-path: inset(-4px);
   transition: clip-path 0.5s cubic-bezier(0.6, 0, 0.2, 1) calc(var(--pi, 0) * 55ms);
 }
-html[data-look='print'] .view-container:is([data-phase='initial'], [data-phase='expandX'], [data-phase='expandY']) .intro1-section > .grid-cell:not(.svg-cell) > *,
 html[data-look='print'] .view-container:is([data-phase='initial'], [data-phase='expandX'], [data-phase='expandY'], [data-phase='intro1']) .intro2-section > .grid-cell > * {
   clip-path: inset(-4px -4px 100% -4px);
 }
@@ -388,6 +386,14 @@ html[data-look='print'] .intro-sequence.glass.is-mobile :is(.intro1-section, .in
 }
 html[data-look='print'] .intro-sequence.glass.is-mobile :is(.intro1-section, .intro2-section) > .grid-cell.is-in > * {
   clip-path: inset(-4px);
+}
+/* Panel one is already printed: as the frame opens from the logo cell, its
+   cells' contents are all there (the opening frame reveals them), with no
+   wipe after. Only panel two prints in as it arrives. */
+html[data-look='print'] .view-container .intro1-section > .grid-cell > *,
+html[data-look='print'] .intro-sequence.glass.is-mobile .intro1-section > .grid-cell > * {
+  clip-path: inset(-4px);
+  transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-look='print'] .intro-sequence .grid-cell > * { clip-path: none !important; transition: none !important; }

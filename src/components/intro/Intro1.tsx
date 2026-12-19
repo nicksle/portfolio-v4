@@ -57,7 +57,7 @@ export function Intro1({ onNext, onLogoHover }: Intro1Props) {
       {/* Both photos are always there; CSS shows the second while the cell is
           hovered or lit, so touch screens get the swap too. */}
       <div className="grid-cell image-cell">
-        <img src={Nick01} alt="Nick" className="nick-image" decoding="async" />
+        <img src={Nick01} alt="Nick" className="nick-image" fetchPriority="high" />
         <img src={Nick02} alt="" aria-hidden="true" className="nick-image nick-image-alt" decoding="async" />
       </div>
 
