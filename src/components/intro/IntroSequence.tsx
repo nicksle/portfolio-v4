@@ -143,10 +143,12 @@ function useMobileGrid(root: React.RefObject<HTMLElement | null>, enabled: boole
  * neighbour. About and Contact have nowhere to go yet: wire them up once
  * those pages (or a mailto link) exist.
  */
-function NavLinks({ onWork }: { onWork: () => void }) {
+function NavLinks({ onWork, workActive = false }: { onWork: () => void; workActive?: boolean }) {
   return (
     <div className="intro-nav-links">
-      <button type="button" onClick={onWork}>Work</button>
+      {/* Work is the page you're on once the bar is the header: the
+          headline, the work history and the case studies all sit in it */}
+      <button type="button" onClick={onWork} aria-current={workActive ? 'page' : undefined}>Work</button>
       <button type="button" data-todo="about">About</button>
       <button type="button" data-todo="contact">Contact</button>
     </div>
@@ -509,14 +511,14 @@ export function IntroSequence({ onEnter, onBack, onWork, inCase = false, onCaseB
                   <span /><span /><span />
                 </button>
               ) : (
-                <NavLinks onWork={dock} />
+                <NavLinks onWork={dock} workActive={mobileDocked} />
               )}
             </nav>
             {/* The header's menu: under the bar, inside the frame, which
                 grows to show it */}
             {mobileDocked && (
               <div id="m-menu" className="intro-menu" inert={!menuOpen || undefined}>
-                <button type="button" onClick={() => { setMenuOpen(false); toWorkHistory() }}>Work</button>
+                <button type="button" onClick={() => { setMenuOpen(false); toWorkHistory() }} aria-current={mobileDocked ? 'page' : undefined}>Work</button>
                 <button type="button" data-todo="about" onClick={() => setMenuOpen(false)}>About</button>
                 <button type="button" data-todo="contact" onClick={() => setMenuOpen(false)}>Contact</button>
               </div>
@@ -557,7 +559,7 @@ export function IntroSequence({ onEnter, onBack, onWork, inCase = false, onCaseB
                 <HeaderStart docked={docked} />
               </div>
               <div className="intro-nav-end">
-                <NavLinks onWork={docked ? toWork : enter} />
+                <NavLinks onWork={docked ? toWork : enter} workActive={docked} />
               </div>
             </nav>
           </motion.div>

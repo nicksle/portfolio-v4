@@ -392,3 +392,16 @@ html[data-look='print'] .intro-sequence.glass.is-mobile :is(.intro1-section, .in
 @media (prefers-reduced-motion: reduce) {
   html[data-look='print'] .intro-sequence .grid-cell > * { clip-path: none !important; transition: none !important; }
 }
+
+/* The page you're on (Work, once the intro is the header): an active item,
+   solid ink, and on hover the softer ink */
+html[data-look] .intro-sequence .intro-nav-links button[aria-current='page'],
+html[data-look] .intro-sequence.glass.is-mobile .intro-menu button[aria-current='page'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-look] .intro-sequence .intro-nav-links button[aria-current='page']:hover,
+html[data-look] .intro-sequence.glass.is-mobile .intro-menu button[aria-current='page']:hover {
+  background: var(--ink-hover, var(--ink));
+  color: var(--paper);
+}
