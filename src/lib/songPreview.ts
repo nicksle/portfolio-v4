@@ -44,10 +44,12 @@ export function previewFor(song: PreviewSong): Promise<string | null> {
   const key = `${song.artist}|${song.title}`
   let p = cache.get(key)
   if (!p) {
-    const term = encodeURIComponent(`${song.artist} ${song.title}`.slice(0, 80))
+    const lead = song.artist.split(/,|&| feat/i)[0].trim()
+    const term = encodeURIComponent(`${lead} ${song.title}`.slice(0, 80))
     p = jsonp(`https://itunes.apple.com/search?term=${term}&media=music&entity=song&limit=10&country=us`).then((data) => {
       const results = (data?.results ?? []).filter((r) => r.previewUrl)
-      const t = norm(song.title), a = norm(song.artist)
+      // match on the lead artist ("Zach Bryan, Lana Del Rey" → zach bryan)
+      const t = norm(song.title), a = norm(song.artist.split(/,|&| feat/i)[0])
       const best =
         results.find((r) => norm(r.trackName ?? '') === t && norm(r.artistName ?? '').includes(a)) ??
         results.find((r) => norm(r.trackName ?? '').startsWith(t.slice(0, 18)) && norm(r.artistName ?? '').includes(a)) ??

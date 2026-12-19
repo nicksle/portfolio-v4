@@ -32,6 +32,9 @@ interface Song extends PreviewSong {
   albumArt: string
 }
 
+/** A Spotify album cover, 640 × 640, by its image id */
+const scdn = (id: string) => `https://i.scdn.co/image/ab67616d0000b273${id}`
+
 const SONGS: Song[] = [
   { title: 'party 4 u', artist: 'Charli XCX', album: 'how i’m feeling now', albumArt: HowImFeelingNow },
   {
@@ -43,6 +46,22 @@ const SONGS: Song[] = [
   { title: '360', artist: 'Charli XCX', album: 'BRAT', albumArt: Brat },
   { title: 'cowboy like me', artist: 'Taylor Swift', album: 'evermore', albumArt: Evermore },
   { title: 'II HANDS II HEAVEN', artist: 'Beyoncé', album: 'COWBOY CARTER', albumArt: CowboyCarter },
+  /* From Nick's Spotify (2026 Top Songs and Liked Songs). Their covers come
+     straight from Spotify's image CDN (i.scdn.co, 640px) */
+  { title: 'Rock Music', artist: 'Charli xcx', album: 'Rock Music', albumArt: scdn('b7bc469a85354ff1ae7a1386') },
+  { title: '2007', artist: 'Charli xcx', album: 'Music, Fashion, Film', albumArt: scdn('238e2ff91714a8db91b8a64d') },
+  { title: 'Sucker For Love', artist: 'Robyn', album: 'Sexistential', albumArt: scdn('95462e3fa8aca9db0fdd8c19') },
+  { title: 'Too Easy', artist: 'Tinashe', album: 'Popstar', albumArt: scdn('f8dc54881b35310061266cdf') },
+  { title: 'Melatonin', artist: 'Tinashe', album: 'Melatonin', albumArt: scdn('51a09fe2151501375959f883') },
+  { title: 'Check It', artist: 'Kim Petras', album: 'Detour', albumArt: scdn('889023c7c97a27ed5ab070df') },
+  { title: 'OLD TECHNOLOGY', artist: 'Slayyyter', album: 'WOR$T GIRL IN AMERICA', albumArt: scdn('4c6a0c9499470002aa8ba96f') },
+  { title: 'Speakerphone', artist: 'Rebecca Black', album: 'Speakerphone', albumArt: scdn('9cbce7d08cde3fbd9fa4f8da') },
+  { title: 'Eurosummer - Girls Trip', artist: 'Zara Larsson, Shakira', album: 'Midnight Sun: Girls Trip', albumArt: scdn('6466c2a6a595633aecdf4cc7') },
+  { title: 'All Again', artist: 'Rose Gray', album: 'All Again (from GTAVI: The Album)', albumArt: scdn('3ec151f71291972a49784abf') },
+  { title: 'the swirl ahead', artist: 'Oklou, Rob', album: 'the swirl ahead', albumArt: scdn('5f918d2f015a45ac97af11b3') },
+  { title: 'Pretty girls', artist: 'Rachel Chinouriri', album: 'I think I spoke too soon', albumArt: scdn('b68a7b6622190ee15c0b7873') },
+  { title: 'Crazy For You', artist: 'Lana Del Rey', album: 'Grand Theft Auto VI: The Album', albumArt: scdn('6c5ca989e992f812b88c964d') },
+  { title: 'Lies', artist: 'Zach Bryan, Lana Del Rey', album: 'Lies (feat. Lana Del Rey)', albumArt: scdn('6c6962d2073c0378348cac37') },
 ]
 
 /* Where each letter of "pop music enthusiast" drifts as it breaks up (em) */
@@ -305,7 +324,15 @@ export function Intro2({ onPrev, active = true }: Intro2Props = {}) {
             <div className="record-shine" />
           </div>
           <div className="album-image">
-            <img src={song.albumArt} alt={`${song.title} by ${song.artist}`} decoding="async" />
+            {/* a cover that can't load (offline, or a host that blocks the
+                CDN) leaves the sleeve's own colour rather than a broken image */}
+            <img
+              key={song.albumArt}
+              src={song.albumArt}
+              alt={`${song.title} by ${song.artist}`}
+              decoding="async"
+              onError={(e) => { e.currentTarget.style.visibility = 'hidden' }}
+            />
           </div>
         </div>
         {/* Sound: plays the album's song, and pulls the record out */}
