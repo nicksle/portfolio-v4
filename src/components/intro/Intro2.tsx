@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { previewFor, type PreviewSong } from '@/lib/songPreview'
+import { artFor, previewFor, type PreviewSong } from '@/lib/songPreview'
 import { IconImgSwapCell } from './IconImgSwapCell'
 import SF01 from '@/assets/intro/sf/sf-01.webp'
 import SF02 from '@/assets/intro/sf/sf-02.webp'
@@ -21,6 +21,18 @@ import CloudFront2 from '@/assets/intro/clouds/front-2.svg'
 import CloudFront3 from '@/assets/intro/clouds/front-3.svg'
 import CloudBack1 from '@/assets/intro/clouds/back-1.svg'
 import CloudBack2 from '@/assets/intro/clouds/back-2.svg'
+import RockMusic from '@/assets/intro/albums/rock-music.webp'
+import MusicFashionFilm from '@/assets/intro/albums/mff.webp'
+import Sexistential from '@/assets/intro/albums/sexistential.webp'
+import Popstar from '@/assets/intro/albums/popstar.webp'
+import Detour from '@/assets/intro/albums/detour.webp'
+import WorstGirl from '@/assets/intro/albums/worst-girl.webp'
+import Speakerphone from '@/assets/intro/albums/speakerphone.webp'
+import MidnightSun from '@/assets/intro/albums/midnight-sun.webp'
+import Gta6 from '@/assets/intro/albums/gta6.webp'
+import SwirlAhead from '@/assets/intro/albums/swirl-ahead.webp'
+import SpokeTooSoon from '@/assets/intro/albums/spoke-too-soon.webp'
+import Lies from '@/assets/intro/albums/lies.webp'
 import GGPeek from '@/assets/intro/sf/gg-peek.svg'
 import './Intro2.css'
 
@@ -29,11 +41,9 @@ const CAT_IMAGES = [CAT01, CAT02, CAT03, CAT04, CAT05]
 
 interface Song extends PreviewSong {
   album: string
-  albumArt: string
+  /** Saved with the site; without one, the store's cover is looked up */
+  albumArt?: string
 }
-
-/** A Spotify album cover, 640 × 640, by its image id */
-const scdn = (id: string) => `https://i.scdn.co/image/ab67616d0000b273${id}`
 
 const SONGS: Song[] = [
   { title: 'party 4 u', artist: 'Charli XCX', album: 'how i’m feeling now', albumArt: HowImFeelingNow },
@@ -46,22 +56,27 @@ const SONGS: Song[] = [
   { title: '360', artist: 'Charli XCX', album: 'BRAT', albumArt: Brat },
   { title: 'cowboy like me', artist: 'Taylor Swift', album: 'evermore', albumArt: Evermore },
   { title: 'II HANDS II HEAVEN', artist: 'Beyoncé', album: 'COWBOY CARTER', albumArt: CowboyCarter },
-  /* From Nick's Spotify (2026 Top Songs and Liked Songs). Their covers come
-     straight from Spotify's image CDN (i.scdn.co, 640px) */
-  { title: 'Rock Music', artist: 'Charli xcx', album: 'Rock Music', albumArt: scdn('b7bc469a85354ff1ae7a1386') },
-  { title: '2007', artist: 'Charli xcx', album: 'Music, Fashion, Film', albumArt: scdn('238e2ff91714a8db91b8a64d') },
-  { title: 'Sucker For Love', artist: 'Robyn', album: 'Sexistential', albumArt: scdn('95462e3fa8aca9db0fdd8c19') },
-  { title: 'Too Easy', artist: 'Tinashe', album: 'Popstar', albumArt: scdn('f8dc54881b35310061266cdf') },
-  { title: 'Melatonin', artist: 'Tinashe', album: 'Melatonin', albumArt: scdn('51a09fe2151501375959f883') },
-  { title: 'Check It', artist: 'Kim Petras', album: 'Detour', albumArt: scdn('889023c7c97a27ed5ab070df') },
-  { title: 'OLD TECHNOLOGY', artist: 'Slayyyter', album: 'WOR$T GIRL IN AMERICA', albumArt: scdn('4c6a0c9499470002aa8ba96f') },
-  { title: 'Speakerphone', artist: 'Rebecca Black', album: 'Speakerphone', albumArt: scdn('9cbce7d08cde3fbd9fa4f8da') },
-  { title: 'Eurosummer - Girls Trip', artist: 'Zara Larsson, Shakira', album: 'Midnight Sun: Girls Trip', albumArt: scdn('6466c2a6a595633aecdf4cc7') },
-  { title: 'All Again', artist: 'Rose Gray', album: 'All Again (from GTAVI: The Album)', albumArt: scdn('3ec151f71291972a49784abf') },
-  { title: 'the swirl ahead', artist: 'Oklou, Rob', album: 'the swirl ahead', albumArt: scdn('5f918d2f015a45ac97af11b3') },
-  { title: 'Pretty girls', artist: 'Rachel Chinouriri', album: 'I think I spoke too soon', albumArt: scdn('b68a7b6622190ee15c0b7873') },
-  { title: 'Crazy For You', artist: 'Lana Del Rey', album: 'Grand Theft Auto VI: The Album', albumArt: scdn('6c5ca989e992f812b88c964d') },
-  { title: 'Lies', artist: 'Zach Bryan, Lana Del Rey', album: 'Lies (feat. Lana Del Rey)', albumArt: scdn('6c6962d2073c0378348cac37') },
+  /* From Nick's Spotify (2026 Top Songs and Liked Songs); covers saved
+     from Spotify into assets/intro/albums */
+  { title: 'Rock Music', artist: 'Charli xcx', album: 'Rock Music', albumArt: RockMusic },
+  { title: '2007', artist: 'Charli xcx', album: 'Music, Fashion, Film', albumArt: MusicFashionFilm },
+  { title: 'Sucker For Love', artist: 'Robyn', album: 'Sexistential', albumArt: Sexistential },
+  { title: 'Too Easy', artist: 'Tinashe', album: 'Popstar', albumArt: Popstar },
+  { title: 'Melatonin', artist: 'Tinashe', album: 'Melatonin', albumArt: Popstar },
+  { title: 'Check It', artist: 'Kim Petras', album: 'Detour', albumArt: Detour },
+  { title: 'OLD TECHNOLOGY', artist: 'Slayyyter', album: 'WOR$T GIRL IN AMERICA', albumArt: WorstGirl },
+  { title: 'Speakerphone', artist: 'Rebecca Black', album: 'Speakerphone', albumArt: Speakerphone },
+  { title: 'Eurosummer - Girls Trip', artist: 'Zara Larsson, Shakira', album: 'Midnight Sun: Girls Trip', albumArt: MidnightSun },
+  { title: 'All Again', artist: 'Rose Gray', album: 'All Again (from GTAVI: The Album)', albumArt: Gta6 },
+  { title: 'the swirl ahead', artist: 'Oklou, Rob', album: 'the swirl ahead', albumArt: SwirlAhead },
+  { title: 'Pretty girls', artist: 'Rachel Chinouriri', album: 'I think I spoke too soon', albumArt: SpokeTooSoon },
+  /* Lana */
+  { title: 'Crazy For You', artist: 'Lana Del Rey', album: 'Grand Theft Auto VI: The Album', albumArt: Gta6 },
+  { title: 'Lies', artist: 'Zach Bryan, Lana Del Rey', album: 'Lies (feat. Lana Del Rey)', albumArt: Lies },
+  { title: 'Mariners Apartment Complex', artist: 'Lana Del Rey', album: 'Norman F***ing Rockwell!', albumArt: NFR },
+  /* Spotify won't list this album to the connector, so its cover comes
+     from the iTunes lookup that also finds the preview */
+  { title: 'A&W', artist: 'Lana Del Rey', album: 'Did you know that there’s a tunnel under Ocean Blvd' },
 ]
 
 /* Where each letter of "pop music enthusiast" drifts as it breaks up (em) */
@@ -185,6 +200,15 @@ export function Intro2({ onPrev, active = true }: Intro2Props = {}) {
   const [catImage, setCatImage] = useState(() => pick(CAT_IMAGES))
   const [songIndex, setSongIndex] = useState(() => Math.floor(Math.random() * SONGS.length))
   const song = SONGS[songIndex]
+  /* A song without a saved cover takes the store's, once looked up */
+  const [lookedUp, setLookedUp] = useState<Record<string, string>>({})
+  useEffect(() => {
+    if (song.albumArt || lookedUp[song.title]) return
+    let live = true
+    artFor(song).then((u) => { if (live && u) setLookedUp((m) => ({ ...m, [song.title]: u })) })
+    return () => { live = false }
+  }, [song, lookedUp])
+  const art = song.albumArt ?? lookedUp[song.title]
   const sound = useSongPlayer(SONGS, songIndex, setSongIndex)
   /* The cells' state classes go on by hand: the intro adds its own classes
      to the cells (is-in, is-lit), which a className from React would wipe */
@@ -319,20 +343,20 @@ export function Intro2({ onPrev, active = true }: Intro2Props = {}) {
         <div className="grid-cell blank-r3-c7" id="Album1">
           <div className="record" aria-hidden="true">
             <div className="record-disc">
-              <div className="record-label" style={{ backgroundImage: `url(${song.albumArt})` }} />
+              <div className="record-label" style={art ? { backgroundImage: `url(${art})` } : undefined} />
             </div>
             <div className="record-shine" />
           </div>
           <div className="album-image">
             {/* a cover that can't load (offline, or a host that blocks the
                 CDN) leaves the sleeve's own colour rather than a broken image */}
-            <img
-              key={song.albumArt}
-              src={song.albumArt}
+            {art && <img
+              key={art}
+              src={art}
               alt={`${song.title} by ${song.artist}`}
               decoding="async"
               onError={(e) => { e.currentTarget.style.visibility = 'hidden' }}
-            />
+            />}
           </div>
         </div>
         {/* Sound: plays the album's song, and pulls the record out */}
