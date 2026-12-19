@@ -540,3 +540,14 @@ html[data-docked] .showcase[data-layout='column'] .sc-col { top: calc(var(--dock
     will-change: translate, rotate;
   }
 }
+
+/* Phones: the carousel and the headline sit together as one group, centred
+   in the screen between the header and the bottom (rather than carousel at
+   the top and headline at the bottom, with the slack under them) */
+@media (max-width: 760px) {
+  .showcase[data-layout='column'] {
+    justify-content: center;
+    padding-bottom: calc(var(--full-h) - 100svh + 16px);
+  }
+  html[data-docked] .showcase[data-layout='column'] { padding-top: calc(var(--dock-bottom) + 16px); }
+}
