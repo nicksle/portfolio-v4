@@ -20,6 +20,9 @@ html[data-look='print'] {
   --ink-2: #5f5b52;
   --rule: #141414;
   --paper-lit: #f8f6f1;   /* a lit cell: off-white, a shade brighter than --paper */
+  /* An ink (active) item on hover: still ink, eased a step toward the paper,
+     so it answers the pointer without turning into a paper cell */
+  --ink-hover: color-mix(in srgb, var(--ink) 82%, var(--paper));
   --red: #d52d29;
   --mono: 'IBM Plex Mono', 'SF Mono', Menlo, monospace;
   /* Line weights: the rules between the intro's cells, and its outer frame */
@@ -101,7 +104,8 @@ html[data-look='print'] .intro-sequence.glass #Location:is(:hover, .is-lit) {
   color: var(--ink);
 }
 
-/* The logo cell and the next button: solid ink at rest, paper when lit */
+/* The logo cell and the ↓ / ↑ buttons: solid ink, and on hover a softer ink
+   (an active item keeps its own look; only paper cells light to paper) */
 html[data-look='print'] .intro-sequence.glass :is(.svg-cell, .blank-r4-c8.clickable, .intro2-section .blank-r1-c6.clickable) {
   --color-primary: var(--paper);
   --color-active: var(--paper);
@@ -110,11 +114,7 @@ html[data-look='print'] .intro-sequence.glass :is(.svg-cell, .blank-r4-c8.clicka
   color: var(--paper);
 }
 html[data-look='print'] .intro-sequence.glass :is(.svg-cell, .blank-r4-c8.clickable, .intro2-section .blank-r1-c6.clickable):is(:hover, .is-lit) {
-  --color-primary: var(--ink);
-  --color-active: var(--ink);
-  --color-base: var(--paper);
-  background: var(--paper-lit);
-  color: var(--ink);
+  background: var(--ink-hover);
 }
 
 /* Icons drawn in currentColor with black details read better in mid grey */

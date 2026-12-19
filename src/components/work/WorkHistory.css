@@ -243,6 +243,7 @@
 [data-variant='sheet'] .wh-tab:last-child { border-right: 0; }
 [data-variant='sheet'] .wh-tab:hover { background: rgb(20 20 20 / 0.06); }
 [data-variant='sheet'] .wh-tab[aria-selected='true'] { background: var(--ink); color: var(--paper); }
+[data-variant='sheet'] .wh-tab[aria-selected='true']:hover { background: var(--ink-hover, var(--ink)); }
 [data-variant='sheet'] .wh-tab-no {
   display: block;
   grid-column: 1;

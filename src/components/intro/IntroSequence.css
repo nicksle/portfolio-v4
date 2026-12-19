@@ -147,6 +147,7 @@ html[data-look] .intro-sequence .intro-nav .intro-nav-start .intro-nav-home {
 }
 html[data-look] .intro-sequence .intro-nav .intro-nav-start .intro-nav-home:hover { background: var(--paper-lit, var(--color-hover)); }
 html[data-look] .intro-sequence .intro-nav .intro-nav-start.is-open .intro-nav-home { background: var(--ink); color: var(--paper); }
+html[data-look] .intro-sequence .intro-nav .intro-nav-start.is-open .intro-nav-home:hover { background: var(--ink-hover, var(--ink)); }
 .intro-nav-home:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 .theme-picker {
   display: flex;
@@ -221,7 +222,7 @@ html[data-look] .intro-sequence .intro-nav .intro-nav-start.is-open .intro-nav-h
   background: var(--ink, var(--color-primary));
   color: var(--paper, var(--color-base));
 }
-.intro-nav .intro-nav-up:hover { background: var(--ink, var(--color-primary)); opacity: 0.85; }
+.intro-nav .intro-nav-up:hover { background: var(--ink-hover, var(--ink)); }
 .intro-nav .intro-nav-up:focus-visible { outline-color: var(--paper, var(--color-base)); }
 .intro-sequence.is-mobile .intro-nav-up { margin-left: -16px; }
 .intro-sequence.is-mobile .intro-nav-up + .intro-nav-start { margin-left: 0; }

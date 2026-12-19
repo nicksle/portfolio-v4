@@ -755,7 +755,7 @@ html .intro-sequence.glass .intro2-section .sound-cell.is-on.is-on {
   color: var(--color-base, #1a1a1a);
 }
 html .intro-sequence.glass .intro2-section .sound-cell.is-on.is-on:is(:hover, .is-lit) {
-  background: var(--color-secondary, #ccccb6);
+  background: var(--ink-hover, var(--color-active));
 }
 .intro2-section .sound-cell:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
 
