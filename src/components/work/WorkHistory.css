@@ -444,6 +444,7 @@
 }
 .sh-plate { aspect-ratio: 16 / 8; padding: 8px; }
 .sh-plate img,
+.sh-plate video,
 .sh-thumb img {
   width: 100%;
   height: 100%;
@@ -725,3 +726,6 @@ html[data-docked] .wh-frame { width: var(--site-w); max-width: none; }
 @media (prefers-reduced-motion: reduce) {
   .fw-thumb img, .fw-more-arrow { transition: none; }
 }
+
+/* Screen recordings: keep the app's top bar in frame when the plate crops */
+.sh-plate video { object-position: top; }

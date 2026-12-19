@@ -48,7 +48,7 @@ function Tile({ item }: { item: ShowcaseItem }) {
     <figure className={`grid-cell sc-tile sc-${item.shape}${item.src ? ' sc-has-media' : ''}`} style={style}>
       {item.src ? (
         item.kind === 'video' ? (
-          <video src={item.src} autoPlay muted loop playsInline aria-label={item.alt ?? item.title} />
+          <video src={item.src} poster={item.poster} autoPlay muted loop playsInline preload="metadata" aria-label={item.alt ?? item.title} />
         ) : (
           <img src={item.src} alt={item.alt ?? item.title} loading="lazy" decoding="async" />
         )

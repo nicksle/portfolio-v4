@@ -1,5 +1,6 @@
 // Dummy screenshots (drawn placeholders). Replace each with the real thing.
-import shotMise from '@/assets/showcase/mise.svg'
+import miseLineup from '@/assets/showcase/mise/lineup.mp4'
+import miseLineupPoster from '@/assets/showcase/mise/lineup-poster.webp'
 import shotTandaNux from '@/assets/showcase/tanda-nux.svg'
 import shotPlug from '@/assets/showcase/plug.svg'
 import shotHiviz from '@/assets/showcase/hiviz.svg'
@@ -33,11 +34,13 @@ export interface ShowcaseItem {
   shape: 'wide' | 'square' | 'tall'
   src?: string
   kind?: 'image' | 'video'
+  /** A video's first frame, shown until it plays */
+  poster?: string
   alt?: string
 }
 
 export const TOP_ROW: ShowcaseItem[] = [
-  { id: 'mise',      title: 'Mise',            tag: 'Restaurant ops · 0→1',        color: '233 116 81',  shape: 'wide', src: shotMise },
+  { id: 'mise',      title: 'Mise',            tag: 'Restaurant ops · 0→1',        color: '233 116 81',  shape: 'wide', src: miseLineup, kind: 'video', poster: miseLineupPoster, alt: 'Mise line-up screen' },
   { id: 'tanda-nux', title: 'TANDA',           tag: 'Fintech onboarding',          color: '0 119 255',   shape: 'tall', src: shotTandaNux },
   { id: 'plug',      title: 'Plug Marketplace', tag: 'Creator marketplace',        color: '255 105 180', shape: 'wide', src: shotPlug },
   { id: 'hiviz',     title: 'hiViz',           tag: 'Live visuals',                color: '64 224 190',  shape: 'square', src: shotHiviz },

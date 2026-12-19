@@ -5,7 +5,17 @@
  * be written. Each entry's projects reuse the showcase's media so a project
  * lives in one place; `featured` marks the one that leads the entry.
  */
-import shotMise from '@/assets/showcase/mise.svg'
+import shotMise from '@/assets/showcase/mise/still-lineup.webp'
+import miseLineup from '@/assets/showcase/mise/lineup.mp4'
+import miseLineupPoster from '@/assets/showcase/mise/lineup-poster.webp'
+import mise86 from '@/assets/showcase/mise/eighty-six.mp4'
+import mise86Poster from '@/assets/showcase/mise/eighty-six-poster.webp'
+import miseMenus from '@/assets/showcase/mise/menus.mp4'
+import miseMenusPoster from '@/assets/showcase/mise/menus-poster.webp'
+import miseEvents from '@/assets/showcase/mise/events.mp4'
+import miseEventsPoster from '@/assets/showcase/mise/events-poster.webp'
+import miseStaff from '@/assets/showcase/mise/staff.mp4'
+import miseStaffPoster from '@/assets/showcase/mise/staff-poster.webp'
 import shotHiviz from '@/assets/showcase/hiviz.svg'
 import shotSummers from '@/assets/showcase/summers.svg'
 import shotDmn from '@/assets/showcase/dmn.svg'
@@ -42,8 +52,9 @@ export interface WorkEntry {
   /** "r g b": the tab's glow */
   color: string
   /** Images for the entry's carousel (the top of its content). When left
-      out, the carousel shows the projects' images */
-  gallery?: { src?: string; caption: string }[]
+      out, the carousel shows the projects' images. A .mp4 src plays as a
+      muted loop; `poster` is its first frame */
+  gallery?: { src?: string; poster?: string; caption: string }[]
   projects: WorkProject[]
 }
 
@@ -60,6 +71,18 @@ export const WORK: WorkEntry[] = [
       { figure: 'XX', text: 'Live visual sets run on hiViz at Hard Reset' },
     ],
     color: '163 102 255',
+    gallery: [
+      { src: miseLineup, poster: miseLineupPoster, caption: 'Mise · Line-up: the day on one screen' },
+      { src: mise86, poster: mise86Poster, caption: "Mise · Specials, sell focus and 86'd items" },
+      { src: miseMenus, poster: miseMenusPoster, caption: 'Mise · Menus synced from Square' },
+      { src: miseEvents, poster: miseEventsPoster, caption: 'Mise · Private events pipeline' },
+      { src: miseStaff, poster: miseStaffPoster, caption: 'Mise · Staff board on the phone' },
+      { src: shotHiviz, caption: 'hiViz' },
+      { src: shotSummers, caption: 'SUMMERS' },
+      { src: shotDmn, caption: 'DMN TWINK' },
+      { src: shotDepth, caption: 'Depth Charge' },
+      { src: shotIching, caption: 'I Ching' },
+    ],
     projects: [
       { id: 'mise', title: 'Mise', tag: 'Restaurant ops · 0→1', media: shotMise, featured: true },
       { id: 'hiviz', title: 'hiViz', tag: 'Live visuals for Hard Reset', media: shotHiviz },

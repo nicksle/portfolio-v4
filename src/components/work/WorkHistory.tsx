@@ -649,7 +649,7 @@ function SheetEntry({ entry, index, active, onOpen }: { entry: WorkEntry; index:
  */
 const GALLERY_MS = 4000   // how long each image shows before the carousel moves on
 
-export function EntryGallery({ slides, playing }: { slides: { src?: string; caption: string }[]; playing: boolean }) {
+export function EntryGallery({ slides, playing }: { slides: { src?: string; poster?: string; caption: string }[]; playing: boolean }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const n = slides.length
   const loop = n > 1
@@ -743,7 +743,11 @@ export function EntryGallery({ slides, playing }: { slides: { src?: string; capt
           return (
             <figure className="sh-gallery-slide" key={i} aria-label={`${k + 1} of ${n}`} aria-hidden={copy || undefined}>
               <div className={`sh-plate${sl.src ? '' : ' sh-plate-empty'}`}>
-                {sl.src ? <img src={sl.src} alt="" /> : <span>Image TBD</span>}
+                {sl.src
+                  ? /\.(mp4|webm)$/i.test(sl.src)
+                    ? <video src={sl.src} poster={sl.poster} autoPlay muted loop playsInline preload="metadata" />
+                    : <img src={sl.src} alt="" />
+                  : <span>Image TBD</span>}
               </div>
               <figcaption>
                 <span className="sh-gallery-no">{pad2(k + 1)}/{pad2(n)}</span>
