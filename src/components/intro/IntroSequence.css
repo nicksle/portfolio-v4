@@ -226,3 +226,11 @@ html[data-look] .intro-sequence .intro-nav .intro-nav-start.is-open .intro-nav-h
 .intro-nav .intro-nav-up:focus-visible { outline-color: var(--paper, var(--color-base)); }
 .intro-sequence.is-mobile .intro-nav-up { margin-left: -16px; }
 .intro-sequence.is-mobile .intro-nav-up + .intro-nav-start { margin-left: 0; }
+
+/* Docked as the header, the intro is a bar, not a page: a drag on it moves
+   nothing (no pulling it around, no rubber-band), taps still work */
+.intro-sequence.is-docked,
+.intro-sequence.is-docked .view-container {
+  overscroll-behavior: none;
+}
+.intro-sequence.is-mobile.is-docked .view-container { touch-action: none; }

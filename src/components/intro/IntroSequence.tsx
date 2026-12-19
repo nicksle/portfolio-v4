@@ -240,6 +240,25 @@ export interface IntroSequenceProps {
   onCaseBack?: () => void
 }
 
+/**
+ * The intro never scrolls inside itself. Its frame clips the panels, and
+ * the panels move by transforms, but a browser will still scroll a clipped
+ * box to bring something into view (a tapped or focused button, a find-in-
+ * page), which shifts what the frame shows, most visibly in the docked
+ * header. Any such scroll inside the intro is put straight back.
+ */
+function useNoInnerScroll() {
+  useEffect(() => {
+    const pin = (e: Event) => {
+      const el = e.target
+      if (!(el instanceof HTMLElement) || !el.closest('.intro-sequence')) return
+      if (el.scrollTop || el.scrollLeft) { el.scrollTop = 0; el.scrollLeft = 0 }
+    }
+    document.addEventListener('scroll', pin, true)
+    return () => document.removeEventListener('scroll', pin, true)
+  }, [])
+}
+
 export function IntroSequence({ onEnter, onBack, onWork, inCase = false, onCaseBack }: IntroSequenceProps) {
   const reduceMotion = usePrefersReducedMotion()
   const [phase, setPhase] = useState<Phase>(reduceMotion ? 'intro1' : 'initial')
@@ -250,6 +269,7 @@ export function IntroSequence({ onEnter, onBack, onWork, inCase = false, onCaseB
   useGlassPointer(frameRef, !reduceMotion && !isMobile)
   useGlassFocus(mobileRef, isMobile)
   useMobileGrid(mobileRef, isMobile, reduceMotion)
+  useNoInnerScroll()
   const [glow, setGlow] = useGlowVariant()
   /* Phones: which panel shows, and whether it has switched yet (so the
      first panel doesn't slide in on load) */
