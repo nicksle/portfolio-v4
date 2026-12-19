@@ -3,12 +3,12 @@ import type { RefObject } from 'react'
 import { createRefraction } from './refraction'
 
 /**
- * Touch screens have no hover, so on mobile the cells light themselves: a
- * cascade runs through the panel on screen, one cell after another in
- * reading order (row by row, left to right), each lit for a beat exactly
+ * Touch screens have no hover, so on mobile the cells light themselves:
+ * one cell of the panel on screen after another, in a random order (every
+ * cell once a round, reshuffled each round), each lit for a beat exactly
  * as if hovered (.is-lit, --lit, --refract: the same inputs
  * useGlassPointer sets on desktop, so the hover styles need nothing extra),
- * then round again. Buttons (↓, ↑, sound) and empty cells are skipped.
+ * Buttons (↓, ↑, sound, the logo) and empty cells are never lit.
  *
  * Tapping a cell lights it straight away and holds it for a while; the
  * cascade then carries on from the cell after it. Tapping the lit cell
@@ -64,21 +64,38 @@ export function useGlassFocus(
         .map((x) => x.c)
     }
 
+    /* Random order, without repeats: each round lights every cell once,
+       shuffled (a fresh shuffle each round, never starting on the cell
+       that just ended the last) */
+    let queue: HTMLElement[] = []
+    const shuffle = <T,>(a: T[]) => {
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[a[i], a[j]] = [a[j], a[i]]
+      }
+      return a
+    }
+
     let timer = 0
     let holdUntil = 0
     const step = () => {
       timer = window.setTimeout(step, dwell)
       if (performance.now() < holdUntil) return
       const list = cascadeCells()
-      if (!list.length) { setActive(null); return }
-      const i = active ? list.indexOf(active) : -1
-      setActive(list[(i + 1) % list.length])
+      if (!list.length) { setActive(null); queue = []; return }
+      queue = queue.filter((c) => list.includes(c))   // the panel may have changed
+      if (!queue.length) {
+        queue = shuffle(list.filter((c) => c !== active))
+        if (!queue.length) queue = list
+      }
+      setActive(queue.shift() ?? null)
     }
 
     const onTap = (event: MouseEvent) => {
       const cell = (event.target as Element | null)?.closest<HTMLElement>('.grid-cell')
       if (!cell || !el.contains(cell) || cell.matches('.clickable, .sound-cell, button')) return
       holdUntil = performance.now() + hold
+      queue = queue.filter((c) => c !== cell)
       window.clearTimeout(timer)
       timer = window.setTimeout(step, hold)
       if (cell === active) {
