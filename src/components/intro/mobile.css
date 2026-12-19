@@ -368,3 +368,17 @@ html[data-look='print'] .intro-sequence.glass.is-mobile.is-menu-open .intro-nav-
 .is-mobile .intro1-section > .svg-cell .layered-logo {
   transform: scale(0.52);
 }
+
+/* ---------- No scrolling inside the frame (Safari) ----------
+   Safari lets a finger scroll a box that merely hides its overflow: a drag
+   on the docked header scrolled the frame and showed the menu rows hidden
+   under the bar. "clip" makes the frame not a scroll box at all, so there
+   is nothing to drag; the closed menu also leaves the layout. And no
+   rubber-band or pull-to-refresh at the page's ends, which dragged the
+   fixed header with it. */
+.intro-sequence.glass.is-mobile .view-container { overflow: clip; }
+.intro-sequence.glass.is-mobile:not(.is-menu-open) .intro-menu { visibility: hidden; }
+html:has(.intro-sequence.is-mobile),
+html:has(.intro-sequence.is-mobile) body { overscroll-behavior-y: none; }
+.intro-sequence.glass.is-mobile .intro-menu { transition: visibility 0s linear 0.45s; }
+.intro-sequence.glass.is-mobile.is-menu-open .intro-menu { transition-delay: 0s; }
