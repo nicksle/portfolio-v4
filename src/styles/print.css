@@ -268,21 +268,6 @@ html[data-look='print'] .intro-sequence .intro-stage::before {
 }
 
 
-html[data-look='print'] .showcase::after {
-  content: '⊕  nkle.design — Portfolio V4 — Showcase';
-  position: absolute;
-  right: var(--edge);
-  bottom: 12px;
-  z-index: 25;
-  pointer-events: none;
-  font-family: 'IBM Plex Mono', var(--font-family-subtitle);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-html[data-look='print'][data-look] .showcase[data-layout='column']::after { right: auto; left: var(--edge); bottom: 12px; }
-
 /* ---------- Motion: a stamp when a cell inks, a roller pass as the grid prints ---------- */
 
 /* Two ways a cell answers a hover, while we choose (?press=, or the
