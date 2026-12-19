@@ -798,7 +798,9 @@ html .intro-sequence.glass .intro2-section .sound-cell.is-on.is-on:is(:hover, .i
   background: radial-gradient(closest-side, rgb(0 0 0 / 0.38) 82%, transparent);
 }
 #Album1:is(:hover, .is-lit, .is-playing) .record {
-  transform: translateX(-50%) translateY(12px);
+  /* held where it sits, its bottom ≈ 6% (9px) clear of the cell's edge;
+     the rising sleeve is what reveals it */
+  transform: translateX(-50%) translateY(0);
   transition-delay: 0.3s;
 }
 #Album1.is-playing .record { background: none; animation: none; }
