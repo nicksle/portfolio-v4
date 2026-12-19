@@ -250,3 +250,61 @@ html[data-theme='dark'] .cb-study-screens { background: #19191b; }
 .case-body.work-history .wh-inner,
 .case-body .wh-inner { margin-left: 0; }
 .case-body .sh-entry { display: block; }
+
+/* ---------- Cover reel (phones) ----------
+   On phones the cover reads top to bottom: a reel of the case study's
+   images, the title block, the summary, the impact, then "Read the case
+   study". The reel is a plain strip that keeps drifting left (two copies
+   end to end, sliding one copy's width and round again), no controls, its
+   ends only lightly faded. Desktop keeps the single cover image. */
+.cs-reel { display: none; }
+
+@media (max-width: 760px) {
+  .cs-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .cs-cover-text,
+  .cs-cover-media { display: contents; }
+  .cs-cover .cs-reel,
+  .cs-cover .cs-cover-media .sh-plate { order: 0; margin-bottom: 20px; }
+  .cs-cover .cs-cover-media.has-reel .sh-plate { display: none; }
+  .cs-cover .cs-titleblock { order: 1; }
+  .cs-cover .cs-cover-text .cs-rule { order: 2; margin: 16px 0; }
+  .cs-cover .cs-summary { order: 3; }
+  .cs-cover .cs-cover-media .cs-rule { order: 4; margin: 20px 0 16px; }
+  .cs-cover .cs-impact { order: 5; }
+  .cs-cover .cs-cue { order: 6; margin-top: 24px; align-self: stretch; }
+
+  .cs-reel {
+    display: block;
+    overflow: hidden;
+    margin-left: -16px;
+    margin-right: -16px;
+    /* a light fade at each end: the edge images dim, they don't vanish */
+    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.55), #000 28px, #000 calc(100% - 28px), rgb(0 0 0 / 0.55));
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.55), #000 28px, #000 calc(100% - 28px), rgb(0 0 0 / 0.55));
+  }
+  .cs-reel-track {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+    padding-right: 12px;   /* the gap between the two copies, so the loop is seamless */
+    animation: cs-reel calc(var(--reel-n, 6) * 4s) linear infinite;
+  }
+  .cs-reel-img {
+    flex: none;
+    height: 210px;
+    width: auto;
+    max-width: 82vw;
+    object-fit: cover;
+    border: 1px solid var(--ink);
+    background: var(--paper-lit, #f3efe6);
+  }
+}
+@keyframes cs-reel { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .cs-reel-track { animation: none; }
+}

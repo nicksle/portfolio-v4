@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import type React from 'react'
 import { scrollSlow } from '@/lib/scrollSlow'
 import { WORK } from '@/data/work'
 import { caseStudyFor } from '@/data/cases'
@@ -35,6 +36,15 @@ export function CaseStudy({
      the focus bottom right. cs.meta reads "2023 · User growth". */
   const [year, ...rest] = (cs.meta ?? years).split(' · ')
   const focus = rest.join(' · ') || project.tag
+  /* The cover reel (phones): the cover, then images from the chapters */
+  const reel = Array.from(new Set([
+    cs.cover,
+    ...cs.chapters.flatMap((c) => [
+      ...c.images.map((im) => im.src),
+      ...(c.blocks ?? []).flatMap((b) =>
+        b.kind === 'figure' ? [b.src] : b.kind === 'study' ? (b.items ?? []).flatMap((it) => it.images.map((im) => im.src)) : []),
+    ]),
+  ].filter((x): x is string => !!x))).slice(0, 10)
 
   useEffect(() => { document.title = `${project.title} · Nick Le` }, [project.title])
 
@@ -65,7 +75,17 @@ export function CaseStudy({
           <hr className="cs-rule" />
           <p className="cs-summary">{cs.summary}</p>
         </div>
-        <div className="cs-cover-media">
+        {/* Phones: a reel of the case study's images runs across the top */}
+        {reel.length > 1 && (
+          <div className="cs-reel" aria-hidden="true" style={{ '--reel-n': reel.length } as React.CSSProperties}>
+            <div className="cs-reel-track">
+              {[0, 1].map((k) => reel.map((src, i) => (
+                <img key={`${k}-${i}`} src={src} alt="" className="cs-reel-img" decoding="async" />
+              )))}
+            </div>
+          </div>
+        )}
+        <div className={`cs-cover-media${reel.length > 1 ? ' has-reel' : ''}`}>
           <div className={`sh-plate${cs.cover ? '' : ' sh-plate-empty'}`}>
             {cs.cover ? <img src={cs.cover} alt="" /> : <span>Image TBD</span>}
           </div>
