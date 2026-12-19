@@ -361,3 +361,10 @@ html[data-look='print'] .intro-sequence.glass.is-mobile .intro-menu { background
 html[data-look='print'] .intro-sequence.glass.is-mobile .intro-menu button { border-top: var(--rule-w) solid var(--ink); color: var(--ink); }
 html[data-look='print'] .intro-sequence.glass.is-mobile :is(.intro-nav-burger, .intro-menu button):hover,
 html[data-look='print'] .intro-sequence.glass.is-mobile.is-menu-open .intro-nav-burger { background: var(--paper-lit); }
+
+/* The logo in panel one's first cell, sized to the words around it: about
+   1.7× the title text (≈44px tall on a 390px phone) instead of its desktop
+   132 × 84. Its layers are placed in px, so the whole logo scales. */
+.is-mobile .intro1-section > .svg-cell .layered-logo {
+  transform: scale(0.52);
+}
