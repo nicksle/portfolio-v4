@@ -1,54 +1,24 @@
-import { useEffect, useState } from 'react'
-
 import { LayeredLogo } from '@/components/intro/LayeredLogo'
 import { CASES } from '@/data/cases'
 import { WORK } from '@/data/work'
 import './SiteFooter.css'
 
-/** The local time in San Francisco, ticking over each minute */
-function useSfTime() {
-  const fmt = () =>
-    new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' }).format(new Date())
-  const [time, setTime] = useState(fmt)
-  useEffect(() => {
-    const id = window.setInterval(() => setTime(fmt()), 15_000)
-    return () => window.clearInterval(id)
-  }, [])
-  return time
-}
-
 /**
- * The footer: a bound box like the header, closing every page the way the
- * intro grid opens it. The logo in an ink cell, a line, where and when, and
- * an ink ↑ back to the top.
+ * The footer: a slim bound bar like the header. The logo small on the left,
+ * a mono line in the middle, and back to top on the right.
  */
 export function SiteFooter() {
-  const time = useSfTime()
   return (
     <footer className="site-footer" aria-label="Footer">
       <div className="sf-box">
         <div className="sf-cell sf-logo" aria-hidden="true">
-          <LayeredLogo size="large" />
+          <LayeredLogo size="small" />
         </div>
-        <div className="sf-cell sf-line">
-          <p>Thanks for stopping by.</p>
-        </div>
+        <div className="sf-cell sf-mid">© {new Date().getFullYear()} Nick Le</div>
         <button type="button" className="sf-cell sf-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-          <span aria-hidden="true">↑</span>
           <span className="sf-top-label">Back to top</span>
+          <span className="sf-top-arrow" aria-hidden="true">↑</span>
         </button>
-        <div className="sf-cell sf-meta sf-where">
-          <span className="sf-k">San Francisco</span>
-          <span className="sf-v">{time}</span>
-        </div>
-        <div className="sf-cell sf-meta sf-who">
-          <span className="sf-k">© {new Date().getFullYear()}</span>
-          <span className="sf-v">Nick Le</span>
-        </div>
-        <div className="sf-cell sf-meta sf-what">
-          <span className="sf-k">nkle.design</span>
-          <span className="sf-v">Designed and built by me</span>
-        </div>
       </div>
     </footer>
   )
