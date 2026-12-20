@@ -726,3 +726,56 @@ html[data-docked] .wh-frame { width: var(--site-w); max-width: none; }
 @media (prefers-reduced-motion: reduce) {
   .fw-thumb img, .fw-more-arrow { transition: none; }
 }
+
+/* ---------- Next button ----------
+   Sits under the frame's bottom edge, clipped by it, and rises into view
+   once the open tab's content has run out (data-at-end, set on scroll).
+   On the sheet (desktop) it centres under the scrolling column. */
+.wh-frame { position: sticky; }
+.wh-next-wrap {
+  position: absolute;
+  z-index: 3;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px 20px;
+  pointer-events: none;
+}
+[data-variant='sheet'] .wh-next-wrap { left: 33.3333%; }
+.wh-next {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  padding: 0 20px 0 22px;
+  border: 1px solid var(--ink, #f4f1e8);
+  border-radius: 0;
+  background: var(--ink, #f4f1e8);
+  color: var(--paper, #0b0b0e);
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.45);
+  translate: 0 calc(100% + 28px);
+  transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+}
+.wh-frame[data-at-end] .wh-next { translate: 0 0; }
+.wh-next:hover { background: var(--ink-hover, #dcd8cd); }
+.wh-next:focus-visible { outline: 2px solid var(--red, #e5484d); outline-offset: 3px; translate: 0 0; }
+.wh-next-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60vw; }
+.wh-next-arrow { font-size: 15px; transition: translate 0.25s ease; }
+.wh-next:hover .wh-next-arrow { translate: 3px 0; }
+/* room under the content so its end clears the button */
+.wh-inner { padding-bottom: 84px; }
+
+@media (max-width: 760px) {
+  [data-variant='sheet'] .wh-next-wrap { left: 0; }
+  .wh-next-wrap { padding-bottom: 16px; }
+  .wh-next { height: 44px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wh-next { transition: none; }
+}

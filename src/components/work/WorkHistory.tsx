@@ -59,6 +59,9 @@ interface PinnedTabsProps {
   /** the tab's content, which scrolls */
   renderPanel: (n: number, active: boolean) => ReactNode
   className?: string
+  /** what the "next" button does on the last tab; without it, the last
+      tab has no button */
+  lastAction?: { label: string; onClick: () => void }
 }
 
 /**
@@ -76,6 +79,7 @@ export function PinnedTabs({
   renderFixed,
   renderPanel,
   className = '',
+  lastAction,
 }: PinnedTabsProps) {
   const tabsRef = useRef(tabs)
   tabsRef.current = tabs
@@ -143,6 +147,9 @@ export function PinnedTabs({
       const line = n !== i ? 0 : max ? Math.max(0, Math.min(1, p / max)) : p >= 0 ? 1 : 0
       tabRefs.current[n]?.style.setProperty('--line', line.toFixed(4))
     })
+    /* At the end of the open tab's content: the next button rises into view */
+    const max = overflow.current[i] ?? 0
+    frameRef.current?.toggleAttribute('data-at-end', p >= -2 && p >= max - 2)
   }, [])
 
   useEffect(() => () => document.documentElement.removeAttribute('data-in-work'), [])
@@ -412,6 +419,24 @@ export function PinnedTabs({
             </button>
           ))}
         </div>
+
+        {/* Next: tucked under the frame's bottom edge (clipped by it) until
+            the open tab's content runs out, then it rises into view */}
+        {(() => {
+          const next = active + 1 < tabs.length ? tabs[active + 1] : null
+          const action = next
+            ? { label: `Next · ${next.name}`, onClick: () => go(active + 1) }
+            : lastAction
+          if (!action) return null
+          return (
+            <div className="wh-next-wrap">
+              <button key={`${active}`} type="button" className="wh-next" onClick={action.onClick}>
+                <span className="wh-next-label">{action.label}</span>
+                <span className="wh-next-arrow" aria-hidden="true">{next ? '→' : '↓'}</span>
+              </button>
+            </div>
+          )
+        })()}
 
         <div ref={bodyRef} className="wh-body">
           {tabs.map((t, n) => (
