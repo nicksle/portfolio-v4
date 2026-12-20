@@ -27,7 +27,6 @@ import Sexistential from '@/assets/intro/albums/sexistential.webp'
 import Popstar from '@/assets/intro/albums/popstar.webp'
 import Detour from '@/assets/intro/albums/detour.webp'
 import WorstGirl from '@/assets/intro/albums/worst-girl.webp'
-import Speakerphone from '@/assets/intro/albums/speakerphone.webp'
 import Gta6 from '@/assets/intro/albums/gta6.webp'
 import SpokeTooSoon from '@/assets/intro/albums/spoke-too-soon.webp'
 import GGPeek from '@/assets/intro/sf/gg-peek.svg'
@@ -62,7 +61,7 @@ const SONGS: Song[] = [
   { title: 'Melatonin', itunesId: 6789739143, artist: 'Tinashe', album: 'Popstar', albumArt: Popstar },
   { title: 'Check It', itunesId: 6771896366, artist: 'Kim Petras', album: 'Detour', albumArt: Detour },
   { title: 'OLD TECHNOLOGY', itunesId: 1867531318, artist: 'Slayyyter', album: 'WOR$T GIRL IN AMERICA', albumArt: WorstGirl },
-  { title: 'Speakerphone', itunesId: 6783570228, artist: 'Rebecca Black', album: 'Speakerphone', albumArt: Speakerphone },
+  { title: 'Speakerphone', itunesId: 6783570228, artist: 'Rebecca Black', album: 'Age of the Exhibitionist' },
   { title: 'All Again', itunesId: 6812477318, artist: 'Rose Gray', album: 'All Again (from GTAVI: The Album)', albumArt: Gta6 },
   { title: 'Pretty girls', itunesId: 6792960700, artist: 'Rachel Chinouriri', album: 'I think I spoke too soon', albumArt: SpokeTooSoon },
   /* Lana */
