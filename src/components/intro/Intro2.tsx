@@ -28,11 +28,8 @@ import Popstar from '@/assets/intro/albums/popstar.webp'
 import Detour from '@/assets/intro/albums/detour.webp'
 import WorstGirl from '@/assets/intro/albums/worst-girl.webp'
 import Speakerphone from '@/assets/intro/albums/speakerphone.webp'
-import MidnightSun from '@/assets/intro/albums/midnight-sun.webp'
 import Gta6 from '@/assets/intro/albums/gta6.webp'
-import SwirlAhead from '@/assets/intro/albums/swirl-ahead.webp'
 import SpokeTooSoon from '@/assets/intro/albums/spoke-too-soon.webp'
-import Lies from '@/assets/intro/albums/lies.webp'
 import GGPeek from '@/assets/intro/sf/gg-peek.svg'
 import './Intro2.css'
 
@@ -66,13 +63,9 @@ const SONGS: Song[] = [
   { title: 'Check It', artist: 'Kim Petras', album: 'Detour', albumArt: Detour },
   { title: 'OLD TECHNOLOGY', artist: 'Slayyyter', album: 'WOR$T GIRL IN AMERICA', albumArt: WorstGirl },
   { title: 'Speakerphone', artist: 'Rebecca Black', album: 'Speakerphone', albumArt: Speakerphone },
-  { title: 'Eurosummer - Girls Trip', artist: 'Zara Larsson, Shakira', album: 'Midnight Sun: Girls Trip', albumArt: MidnightSun },
   { title: 'All Again', artist: 'Rose Gray', album: 'All Again (from GTAVI: The Album)', albumArt: Gta6 },
-  { title: 'the swirl ahead', artist: 'Oklou, Rob', album: 'the swirl ahead', albumArt: SwirlAhead },
   { title: 'Pretty girls', artist: 'Rachel Chinouriri', album: 'I think I spoke too soon', albumArt: SpokeTooSoon },
   /* Lana */
-  { title: 'Crazy For You', artist: 'Lana Del Rey', album: 'Grand Theft Auto VI: The Album', albumArt: Gta6 },
-  { title: 'Lies', artist: 'Zach Bryan, Lana Del Rey', album: 'Lies (feat. Lana Del Rey)', albumArt: Lies },
   { title: 'Mariners Apartment Complex', artist: 'Lana Del Rey', album: 'Norman F***ing Rockwell!', albumArt: NFR },
   /* Spotify won't list this album to the connector, so its cover comes
      from the iTunes lookup that also finds the preview */
