@@ -133,18 +133,15 @@ export const WORK: WorkEntry[] = [
     company: 'Jetfuel',
     years: '2020–22',
     role: 'Product designer',
-    description: 'At Jetfuel I designed the advertiser dashboard, where brands set up campaigns and tracked how they performed. I worked closely with engineering to ship it in steady releases.',
+    description: 'At Jetfuel I designed The Plug, the iOS app where creators find paid work from brands. My biggest project there added two new ways to earn: Direct Buys, where a brand commissions one creator for custom content, and Challenges, open briefs that pay out on views.',
     wins: [
-      { figure: '0→1', text: 'Designed the advertiser dashboard' },
-      { figure: 'XX', text: 'Releases shipped alongside engineering' },
-      { figure: '+XX%', text: 'Advertisers checking campaign results weekly' },
+      { figure: '3', text: 'Ways to earn, up from one: campaigns, Direct Buys and Challenges' },
+      { figure: 'XX', text: 'Placeholder · Creators earning through the new features' },
+      { figure: '+XX%', text: 'Placeholder · Creator earnings or retention' },
     ],
     color: '255 196 0',
     projects: [
-      { id: 'jetfuel', title: 'Advertiser dashboard', tag: 'Creator campaigns · 0→1', media: shotJetfuel, featured: true },
-      /* PLACEHOLDER case studies: titles drawn from the description; swap in the real ones */
-      { id: 'jetfuel-setup', title: 'Campaign setup', tag: 'Placeholder · Brief to launch' },
-      { id: 'jetfuel-reporting', title: 'Performance reporting', tag: 'Placeholder · Results and insights' },
+      { id: 'jetfuel', title: 'Challenges and Direct Buys', tag: 'Creator monetization · iOS', media: shotJetfuel, featured: true },
     ],
   },
   {

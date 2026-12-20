@@ -1,6 +1,7 @@
 import type { WorkEntry, WorkProject } from './work'
 import { TANDA_NUX } from './cases/tanda-nux'
 import { PLUG_MARKETPLACE } from './cases/plug-marketplace'
+import { PLUG_CREATORS } from './cases/plug-creators'
 
 /**
  * Case studies. Every project's case study is laid out the same way: a
@@ -86,6 +87,7 @@ export interface CaseStudyData {
 export const CASES: Record<string, CaseStudyData> = {
   'tanda-nux': TANDA_NUX,
   plug: PLUG_MARKETPLACE,
+  jetfuel: PLUG_CREATORS,
 }
 
 const P = 'Placeholder:'

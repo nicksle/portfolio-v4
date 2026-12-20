@@ -52,7 +52,7 @@ export const BOTTOM_ROW: ShowcaseItem[] = [
   { id: 'tanda-ds',  title: 'TANDA',           tag: 'Design system',               color: '90 140 255',  shape: 'square', src: shotTandaDs },
   { id: 'liftoff',   title: 'Liftoff',         tag: 'Advertiser dashboard',        color: '163 102 255', shape: 'wide', src: shotLiftoff },
   { id: 'dmn',       title: 'DMN TWINK',       tag: 'Wordmark reveal',             color: '200 120 255', shape: 'tall', src: shotDmn },
-  { id: 'jetfuel',   title: 'Jetfuel',         tag: 'Creator campaigns',           color: '255 196 0',   shape: 'wide', src: shotJetfuel },
+  { id: 'jetfuel',   title: 'Jetfuel',         tag: 'Creator monetization',        color: '255 196 0',   shape: 'wide', src: shotJetfuel },
   { id: 'depth',     title: 'Depth Charge',    tag: '3D photo',                    color: '80 200 255',  shape: 'square', src: shotDepth },
   { id: 'iching',    title: 'I Ching',         tag: 'iOS ritual app',              color: '236 214 150', shape: 'wide', src: shotIching },
   { id: 'hardreset', title: 'Hard Reset',      tag: 'Party identity',              color: '255 80 120',  shape: 'tall', src: shotHardreset },
