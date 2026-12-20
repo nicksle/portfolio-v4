@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { CaseBlock, CaseTile } from '@/data/cases'
+import type { CaseBlock, CaseLane, CaseTile } from '@/data/cases'
 import { pad2 } from '../work/WorkHistory'
 
 /**
@@ -55,7 +55,9 @@ function Block({ block: b }: { block: CaseBlock }) {
             <Label>{b.label}</Label>
             <Paras body={b.body} />
           </div>
-          <figure className="sh-plate cb-figure-plate"><img src={b.src} alt={b.alt} /></figure>
+          <figure className={`sh-plate cb-figure-plate${b.src ? '' : ' is-empty'}`}>
+            {b.src ? <img src={b.src} alt={b.alt} /> : <span>{b.alt}</span>}
+          </figure>
         </section>
       )
     case 'tiles':
@@ -78,6 +80,21 @@ function Block({ block: b }: { block: CaseBlock }) {
       )
     case 'study':
       return <Study block={b} />
+    case 'skim':
+      return <p className="cb-skim">{b.text}</p>
+    case 'journey':
+      return <Journey block={b} />
+    case 'details':
+      return (
+        <details className="cb-details">
+          <summary>
+            <span className="cb-details-tag">Go deeper</span>
+            <span className="cb-details-title">{b.summary}</span>
+            <span className="cb-details-mark" aria-hidden="true">+</span>
+          </summary>
+          <div className="cb-details-body"><CaseBlocks blocks={b.blocks} /></div>
+        </details>
+      )
   }
 }
 
@@ -140,6 +157,41 @@ function Study({ block: b }: { block: Extract<CaseBlock, { kind: 'study' }> }) {
           )}
         </>
       )}
+    </section>
+  )
+}
+
+/**
+ * A journey map: each lane is a row of numbered steps joined by arrows.
+ * Lit lanes are inked; the others fade back. The focus step is filled, so a
+ * chapter can show where it sits in the bigger journey.
+ */
+function Journey({ block: b }: { block: Extract<CaseBlock, { kind: 'journey' }> }) {
+  const lit = b.lit ?? b.lanes.map((_, i) => i)
+  return (
+    <section className="cb-journey">
+      <Label>{b.label}</Label>
+      <div className="cb-journey-scroll">
+        {b.lanes.map((lane: CaseLane, i) => (
+          <div key={lane.label} className={`cb-lane${lit.includes(i) ? ' is-lit' : ''}`}>
+            <div className="cb-lane-head">
+              <span className="cb-lane-name">{lane.label}</span>
+              {lane.sub && <span className="cb-lane-sub">{lane.sub}</span>}
+              <span className="cb-lane-count">{pad2(lane.steps.length)} steps</span>
+            </div>
+            <ol className="cb-lane-steps">
+              {lane.steps.map((st, k) => (
+                <li key={st.title + k} className={`cb-step${st.title === b.focus ? ' is-focus' : ''}`}>
+                  <span className="cb-step-no">{pad2(k + 1)}</span>
+                  <span className="cb-step-title">{st.title}</span>
+                  {st.who && <span className="cb-step-who">{st.who}</span>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+      {b.note && <p className="cb-journey-note">{b.note}</p>}
     </section>
   )
 }

@@ -114,7 +114,7 @@ export const WORK: WorkEntry[] = [
     company: 'Liftoff Mobile',
     years: '2022–23',
     role: 'Product designer',
-    description: 'At Liftoff I designed The Plug Marketplace, a self-serve platform connecting advertisers with micro-influencers. I worked across the flows for posting campaigns, finding creators and managing deals.',
+    description: 'At Liftoff I designed The Plug Marketplace, the desktop tool where brands find micro-influencers, build campaigns and make deals. It shipped first to our own reps, who built campaigns for advertisers, then opened to advertisers to run themselves.',
     wins: [
       { figure: '0→1', text: "Designed the Plug Marketplace's self-serve flows" },
       { figure: 'XX', text: 'Campaigns posted through the marketplace' },

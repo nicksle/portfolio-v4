@@ -1,5 +1,6 @@
 import type { WorkEntry, WorkProject } from './work'
 import { TANDA_NUX } from './cases/tanda-nux'
+import { PLUG_MARKETPLACE } from './cases/plug-marketplace'
 
 /**
  * Case studies. Every project's case study is laid out the same way: a
@@ -42,7 +43,7 @@ export type CaseBlock =
   /** a labelled run of paragraphs */
   | { kind: 'text'; label?: string; body: string[] }
   /** paragraphs beside a figure */
-  | { kind: 'figure'; label?: string; body: string[]; src: string; alt: string }
+  | { kind: 'figure'; label?: string; body: string[]; src?: string; alt: string }
   /** tiles in a row of three */
   | { kind: 'tiles'; label?: string; items: CaseTile[] }
   /** labelled columns of tiles, side by side (business goals / user goals) */
@@ -51,6 +52,21 @@ export type CaseBlock =
   | { kind: 'study'; index: string; method: string; title: string; body: string; bullets?: string[]; items?: CaseStudyItem[] }
   /** a rule across the content */
   | { kind: 'rule' }
+  /** the chapter's skim line: one bold sentence that carries the story on its own */
+  | { kind: 'skim'; text: string }
+  /** a journey map: lanes of steps. `lit` lanes are inked, the rest faded;
+      `focus` marks one step (by title) as where this chapter sits */
+  | { kind: 'journey'; label?: string; lanes: CaseLane[]; lit?: number[]; focus?: string; note?: string }
+  /** the "go deeper" layer: closed by default, opens to more blocks */
+  | { kind: 'details'; summary: string; blocks: CaseBlock[] }
+
+/** One lane of a journey map: a name, then its steps in order */
+export interface CaseLane {
+  label: string
+  /** a short line under the lane name (who's doing the work) */
+  sub?: string
+  steps: { title: string; who?: string }[]
+}
 
 export interface CaseStudyData {
   /** the cover's title, when it isn't the project's */
@@ -69,6 +85,7 @@ export interface CaseStudyData {
 /** Real case studies, by project id, as they're written */
 export const CASES: Record<string, CaseStudyData> = {
   'tanda-nux': TANDA_NUX,
+  plug: PLUG_MARKETPLACE,
 }
 
 const P = 'Placeholder:'

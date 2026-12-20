@@ -308,3 +308,60 @@ html[data-theme='dark'] .cb-study-screens { background: #19191b; }
 @media (prefers-reduced-motion: reduce) {
   .cs-reel-track { animation: none; }
 }
+
+/* ---- Skim line: the one sentence a skimmer reads ---- */
+.cb .cb-skim {
+  max-width: 30ch; font-size: clamp(24px, 2.4vw, 32px); font-weight: 700; line-height: 1.15;
+  letter-spacing: -0.02em; color: var(--ink); text-wrap: balance;
+}
+
+/* ---- Journey map ---- */
+.cb-journey { display: flex; flex-direction: column; gap: 10px; }
+.cb-journey-scroll { display: flex; flex-direction: column; gap: 10px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
+.cb-lane { display: flex; flex-direction: column; gap: 8px; min-width: min-content; opacity: 0.32; transition: opacity 0.3s ease; }
+.cb-lane.is-lit { opacity: 1; }
+.cb-lane-head { display: flex; align-items: baseline; gap: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.cb-lane-name { color: var(--ink); font-weight: 600; }
+.cb-lane-sub { color: var(--ink-2); }
+.cb-lane-count { color: var(--red); margin-left: auto; }
+.cb-lane-steps { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; }
+.cb-step {
+  position: relative; display: flex; flex-direction: column; gap: 4px;
+  flex: 1 1 0; min-width: 104px; max-width: 168px; padding: 10px; border: 1px solid var(--ink); background: var(--paper);
+}
+.cb-step + .cb-step { margin-left: 22px; }
+.cb-step + .cb-step::before {
+  content: '\2192'; position: absolute; left: -18px; top: 50%; transform: translateY(-50%);
+  font-family: var(--mono); font-size: 13px; color: var(--ink);
+}
+.cb-step-no { font-family: var(--mono); font-size: 11px; color: var(--red); }
+.cb-step-title { font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--ink); }
+.cb-step-who { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.cb-step.is-focus { background: var(--ink); }
+.cb-step.is-focus .cb-step-title, .cb-step.is-focus .cb-step-who { color: var(--paper); }
+.cb .cb-journey-note { font-size: 14px; max-width: 62ch; }
+
+/* ---- Go deeper ---- */
+.cb-details { border: 1px solid var(--ink); }
+.cb-details > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 14px; padding: 12px 14px;
+}
+.cb-details > summary::-webkit-details-marker { display: none; }
+.cb-details > summary:hover { background: var(--paper-lit, #f3efe6); }
+.cb-details[open] > summary { border-bottom: 1px solid var(--ink); }
+.cb-details-tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); flex: none; }
+.cb-details-title { font-size: 16px; font-weight: 700; color: var(--ink); }
+.cb-details-mark { margin-left: auto; font-family: var(--mono); font-size: 16px; color: var(--ink); transition: transform 0.25s ease; }
+.cb-details[open] .cb-details-mark { transform: rotate(45deg); }
+.cb-details-body { padding: 16px 14px 18px; animation: cb-in 0.35s ease both; }
+.cb-details-body .cb { gap: 20px; }
+.cb-details-body .cb-tiles { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+/* A figure still waiting for its image */
+.cb-figure-plate.is-empty { aspect-ratio: 4 / 3; display: grid; place-items: center; }
+.cb-figure-plate.is-empty span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); padding: 16px; text-align: center; }
+
+@media (max-width: 760px) {
+  .cb-step { flex: none; width: 118px; max-width: none; }
+  .cb-details > summary { flex-wrap: wrap; gap: 4px 12px; }
+}
