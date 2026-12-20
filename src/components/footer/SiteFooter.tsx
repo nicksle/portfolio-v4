@@ -12,7 +12,7 @@ const TOUCH_PULL = 110
 
 /**
  * The footer: a slim bound bar like the header. The logo small on the left,
- * a mono line in the middle, and back to top on the right.
+ * © nkle.design on the right.
  *
  * It isn't there until you ask for it: folded shut at the very end of the
  * page, it opens only when you're already at the bottom and push on past it,
@@ -95,14 +95,8 @@ export function SiteFooter() {
     >
       <div className="sf-fold">
         <div className="sf-box">
-          <div className="sf-cell sf-logo" aria-hidden="true">
-            <LayeredLogo size="small" />
-          </div>
-          <div className="sf-cell sf-mid">© {new Date().getFullYear()} Nick Le</div>
-          <button type="button" className="sf-cell sf-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <span className="sf-top-label">Back to top</span>
-            <span className="sf-top-arrow" aria-hidden="true">↑</span>
-          </button>
+          <span className="sf-logo" aria-hidden="true"><LayeredLogo size="small" /></span>
+          <span className="sf-mark">© {new Date().getFullYear()} nkle.design</span>
         </div>
       </div>
     </footer>

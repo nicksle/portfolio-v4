@@ -58,50 +58,30 @@ html[data-docked] :is(.sf-box, .un-inner) { max-width: none; }
 .site-footer.is-shown .sf-box { opacity: 1; translate: 0 0; transition-delay: 0.08s; }
 
 .sf-box {
-  display: grid;
-  grid-template-columns: 112px 1fr auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   height: 56px;
-  gap: var(--rw);
-  background: var(--line);           /* shows through the gaps as the rules */
+  padding: 0 20px;
+  background: var(--cell);
+  color: var(--fg);
   border: var(--rw) solid var(--line);
 }
 
-.sf-cell {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  background: var(--cell);
-  color: var(--fg);
-  transition: background-color 0.2s ease;
-}
-
 .sf-logo {
-  justify-content: center;
+  display: flex;
   /* the logo's layers read these: ink on paper */
   --color-primary: var(--fg);
   --color-base: var(--cell);
 }
 
-.sf-mid,
-.sf-top-label {
+.sf-mark {
   font-family: var(--mono, 'IBM Plex Mono', monospace);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--fg-2);
+  white-space: nowrap;
 }
-.sf-mid { padding: 0 20px; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-.sf-top {
-  gap: 12px;
-  padding: 0 24px;
-  border: 0; border-radius: 0;
-  background: var(--cell); color: var(--fg);
-  font: inherit; cursor: pointer;
-}
-.sf-top-arrow { font-size: 18px; line-height: 1; transition: translate 0.25s ease; }
-.sf-top:hover { background: var(--cell-lit); }
-.sf-top:hover .sf-top-arrow { translate: 0 -3px; }
-.sf-top:focus-visible { outline: 2px solid var(--fg); outline-offset: -6px; }
 
 /* ---------- Up next ---------- */
 
@@ -170,10 +150,8 @@ html[data-docked] :is(.sf-box, .un-inner) { max-width: none; }
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 760px) {
-  .sf-box { grid-template-columns: 80px 1fr 56px; height: 52px; }
-  .sf-mid { padding: 0 14px; font-size: 11px; }
-  .sf-top { justify-content: center; padding: 0; }
-  .sf-top-label { display: none; }
+  .sf-box { height: 52px; padding: 0 16px; }
+  .sf-mark { font-size: 12px; }
 
   .up-next { margin: 40px 0 16px; }
   /* the header's own inset on phones, so the bar lines up with it */
@@ -191,5 +169,5 @@ html[data-docked] :is(.sf-box, .un-inner) { max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .un-media img, .un-go span, .sf-top-arrow, .sf-fold, .sf-fold .sf-box { transition: none; }
+  .un-media img, .un-go span, .sf-fold, .sf-fold .sf-box { transition: none; }
 }
