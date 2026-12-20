@@ -436,12 +436,12 @@ export function PinnedTabs({
               {prev && (
                 <button type="button" className="wh-step-btn is-prev" onClick={() => go(active - 1)}>
                   <span className="wh-step-arrow" aria-hidden="true">←</span>
-                  <span className="wh-step-text"><span className="wh-step-k">Previous</span><span className="wh-step-name">{prev.name}</span></span>
+                  <span className="wh-step-name"><span className="sr-only">Previous: </span>{prev.name}</span>
                 </button>
               )}
               {fwd && (
                 <button type="button" className="wh-step-btn is-next" onClick={fwd.onClick}>
-                  <span className="wh-step-text"><span className="wh-step-k">{next ? 'Next' : 'Keep reading'}</span><span className="wh-step-name">{fwd.label}</span></span>
+                  <span className="wh-step-name">{next && <span className="sr-only">Next: </span>}{fwd.label}</span>
                   <span className="wh-step-arrow" aria-hidden="true">{fwd.arrow}</span>
                 </button>
               )}
