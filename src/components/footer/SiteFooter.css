@@ -1,0 +1,204 @@
+/* ============================================================
+   Footer + Up next
+   The footer is a bound box like the header: a ruled grid of cells in a
+   frame, so each page closes the way the intro grid opens it. Up next sits
+   above it on a case study. Print is the look these are drawn for; the
+   plain values are the Glass (dark) fallback.
+   ============================================================ */
+
+.site-footer,
+.up-next {
+  --edge: clamp(16px, 4vw, 56px);
+  --line: rgb(255 255 227 / 0.14);
+  --fg: var(--color-primary, #f4f1e8);
+  --fg-2: rgb(255 255 227 / 0.55);
+  --cell: #0b0b0e;
+  --cell-lit: #15151a;
+  --solid: #f4f1e8;
+  --on-solid: #0b0b0e;
+  --solid-hover: #dcd8cd;
+  --rw: 1px;
+  padding: 0 var(--edge);
+  color: var(--fg);
+}
+html[data-look='print'] :is(.site-footer, .up-next) {
+  --line: var(--ink);
+  --fg: var(--ink);
+  --fg-2: var(--ink-2);
+  --cell: var(--paper);
+  --cell-lit: var(--paper-lit);
+  --solid: var(--ink);
+  --on-solid: var(--paper);
+  --solid-hover: var(--ink-hover);
+  --rw: var(--rule-w);
+}
+
+/* Same width as the header and the work history frame */
+:is(.sf-box, .un-inner) { max-width: 1320px; margin-inline: auto; }
+html[data-docked] :is(.sf-box, .un-inner) { width: var(--site-w); max-width: none; }
+
+/* ---------- Footer ---------- */
+
+.site-footer { margin: 72px 0 16px; }
+
+.sf-box {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 1fr 1fr 1fr minmax(120px, 0.8fr);
+  grid-template-rows: minmax(150px, auto) 76px;
+  gap: var(--rw);
+  background: var(--line);           /* shows through the gaps as the rules */
+  border: var(--rw) solid var(--line);
+}
+html[data-look='print'] .sf-box { box-shadow: 0 30px 80px -40px rgb(20 20 20 / 0.45); }
+
+.sf-cell {
+  display: flex;
+  min-width: 0;
+  background: var(--cell);
+  color: var(--fg);
+  transition: background-color 0.2s ease;
+}
+
+.sf-logo {
+  grid-column: 1; grid-row: 1 / 3;
+  align-items: center; justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  background: var(--solid);
+  /* the logo's layers read these */
+  --color-primary: var(--on-solid);
+  --color-base: var(--solid);
+}
+.sf-logo .layered-logo { flex: none; }
+
+.sf-line {
+  grid-column: 2 / 5; grid-row: 1;
+  align-items: flex-end;
+  padding: 24px 28px;
+}
+.sf-line p {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 48px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.sf-top {
+  grid-column: 5; grid-row: 1 / 3;
+  flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  border: 0; border-radius: 0; padding: 0;
+  background: var(--solid); color: var(--on-solid);
+  font: inherit; cursor: pointer;
+}
+.sf-top > span:first-child { font-size: 34px; line-height: 1; transition: translate 0.25s ease; }
+.sf-top:hover { background: var(--solid-hover); }
+.sf-top:hover > span:first-child { translate: 0 -4px; }
+.sf-top:focus-visible { outline: 2px solid var(--fg); outline-offset: -6px; }
+.sf-top-label,
+.sf-k {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sf-meta {
+  grid-row: 2;
+  flex-direction: column; justify-content: center; gap: 4px;
+  padding: 0 20px;
+}
+.sf-k { color: var(--fg-2); }
+.sf-v { font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf-where { grid-column: 2; }
+.sf-who { grid-column: 3; }
+.sf-what { grid-column: 4; }
+
+/* ---------- Up next ---------- */
+
+.up-next { margin-top: 72px; }
+.un-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.un-title {
+  margin: 0;
+  color: var(--fg);
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.un-all {
+  border: 0; background: none; padding: 4px 0; cursor: pointer;
+  color: var(--fg);
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.un-all:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.un-cards {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: var(--rw);
+  background: var(--line);
+  border: var(--rw) solid var(--line);
+}
+.un-card {
+  display: flex; flex-direction: column;
+  border: 0; border-radius: 0; padding: 0; margin: 0;
+  background: var(--cell); color: var(--fg);
+  text-align: left; font: inherit; cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.un-card:hover { background: var(--cell-lit); }
+.un-card:focus-visible { outline: 2px solid var(--fg); outline-offset: -6px; }
+
+.un-media {
+  display: block; aspect-ratio: 16 / 9; overflow: hidden;
+  border-bottom: var(--rw) solid var(--line);
+  background: var(--cell-lit);
+}
+.un-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.un-card:hover .un-media img { scale: 1.03; }
+
+.un-text { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; flex: 1; }
+.un-eyebrow,
+.un-co,
+.un-go {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.un-eyebrow { color: var(--red, #e5484d); }
+.un-name { font-size: clamp(20px, 2vw, 28px); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
+.is-main .un-name { font-size: clamp(24px, 2.6vw, 36px); }
+.un-co { color: var(--fg-2); }
+.un-sum { margin-top: 6px; max-width: 58ch; font-size: 15px; line-height: 1.5; color: var(--fg-2); }
+.un-go { margin-top: auto; padding-top: 14px; }
+.un-go span { display: inline-block; transition: translate 0.25s ease; }
+.un-card:hover .un-go span { translate: 4px 0; }
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 760px) {
+  .site-footer { margin-top: 48px; }
+  .sf-box {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 72px 72px;
+  }
+  .sf-logo { grid-column: 1; grid-row: 1; aspect-ratio: 1; padding: 16px; }
+  .sf-logo .layered-logo { zoom: 0.8; }
+  .sf-top { grid-column: 2; grid-row: 1; }
+  .sf-line { grid-column: 1 / 3; grid-row: 2; padding: 20px; min-height: 120px; }
+  .sf-where { grid-column: 1; grid-row: 3; }
+  .sf-who { grid-column: 2; grid-row: 3; }
+  .sf-what { grid-column: 1 / 3; grid-row: 4; }
+  .sf-meta { padding: 0 16px; }
+
+  .up-next { margin-top: 48px; }
+  .un-cards { grid-template-columns: 1fr; }
+  .un-sum { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .un-media img, .un-go span, .sf-top > span:first-child { transition: none; }
+}

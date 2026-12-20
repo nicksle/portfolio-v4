@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { IntroSequence } from './components/intro'
 import { Showcase } from './components/showcase'
+import { SiteFooter, UpNext } from '@/components/footer'
+import { WORK } from '@/data/work'
 import { WorkHistory } from './components/work'
 import { CaseStudy } from './components/case'
 import './styles/print.css'
@@ -139,10 +141,15 @@ export default function App() {
         <>
           <Showcase onBack={() => setEntered(false)} />
           <WorkHistory look={look} initialTab={workTab} onOpenCase={openCase} />
+          <SiteFooter />
         </>
       )}
       {entered && study && (
-        <CaseStudy key={`${study.entry}-${study.project}`} entry={study.entry} project={study.project} look={look} onBack={closeCase} />
+        <>
+          <CaseStudy key={`${study.entry}-${study.project}`} entry={study.entry} project={study.project} look={look} onBack={closeCase} />
+          <UpNext current={WORK[study.entry].projects[study.project].id} onOpen={openCase} onAll={closeCase} />
+          <SiteFooter />
+        </>
       )}
     </>
   )
