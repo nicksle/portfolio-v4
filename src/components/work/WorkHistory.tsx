@@ -420,21 +420,32 @@ export function PinnedTabs({
           ))}
         </div>
 
-        {/* Next: tucked under the frame's bottom edge (clipped by it) until
-            the open tab's content runs out, then it rises into view */}
+        {/* Previous / next: a bar across the frame's whole width, tucked under
+            its bottom edge (clipped by it) until the open tab's content runs
+            out, then it rises into view. The first tab has only next, the
+            last only previous (plus lastAction, where given). */}
         {(() => {
+          const prev = active > 0 ? tabs[active - 1] : null
           const next = active + 1 < tabs.length ? tabs[active + 1] : null
-          const action = next
-            ? { label: `Next · ${next.name}`, onClick: () => go(active + 1) }
-            : lastAction
-          if (!action) return null
+          const fwd = next
+            ? { label: next.name, onClick: () => go(active + 1), arrow: '→' }
+            : lastAction ? { label: lastAction.label, onClick: lastAction.onClick, arrow: '↓' } : null
+          if (!prev && !fwd) return null
           return (
-            <div className="wh-next-wrap">
-              <button key={`${active}`} type="button" className="wh-next" onClick={action.onClick}>
-                <span className="wh-next-label">{action.label}</span>
-                <span className="wh-next-arrow" aria-hidden="true">{next ? '→' : '↓'}</span>
-              </button>
-            </div>
+            <nav key={active} className="wh-step" aria-label="Previous and next">
+              {prev && (
+                <button type="button" className="wh-step-btn is-prev" onClick={() => go(active - 1)}>
+                  <span className="wh-step-arrow" aria-hidden="true">←</span>
+                  <span className="wh-step-text"><span className="wh-step-k">Previous</span><span className="wh-step-name">{prev.name}</span></span>
+                </button>
+              )}
+              {fwd && (
+                <button type="button" className="wh-step-btn is-next" onClick={fwd.onClick}>
+                  <span className="wh-step-text"><span className="wh-step-k">{next ? 'Next' : 'Keep reading'}</span><span className="wh-step-name">{fwd.label}</span></span>
+                  <span className="wh-step-arrow" aria-hidden="true">{fwd.arrow}</span>
+                </button>
+              )}
+            </nav>
           )
         })()}
 

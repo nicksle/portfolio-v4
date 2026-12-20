@@ -727,55 +727,67 @@ html[data-docked] .wh-frame { width: var(--site-w); max-width: none; }
   .fw-thumb img, .fw-more-arrow { transition: none; }
 }
 
-/* ---------- Next button ----------
-   Sits under the frame's bottom edge, clipped by it, and rises into view
-   once the open tab's content has run out (data-at-end, set on scroll).
-   On the sheet (desktop) it centres under the scrolling column. */
-.wh-frame { position: sticky; }
-.wh-next-wrap {
+/* ---------- Previous / next bar ----------
+   Across the frame's whole width at its bottom edge, flush (no gaps).
+   Hidden below the edge (the frame clips it) until the open tab's content
+   has run out (data-at-end, set on scroll), then it rises into view. */
+.wh-step {
   position: absolute;
   z-index: 3;
   left: 0; right: 0; bottom: 0;
   display: flex;
-  justify-content: center;
-  padding: 0 16px 20px;
-  pointer-events: none;
+  height: 64px;
+  border-top: var(--rule-w, 1px) solid var(--ink, rgb(255 255 227 / 0.14));
+  background: var(--ink, rgb(255 255 227 / 0.14));
+  gap: var(--rule-w, 1px);
+  translate: 0 calc(100% + 2px);
+  transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-[data-variant='sheet'] .wh-next-wrap { left: 33.3333%; }
-.wh-next {
-  pointer-events: auto;
-  display: inline-flex;
+.wh-frame[data-at-end] .wh-step,
+.wh-step:focus-within { translate: 0 0; }
+
+.wh-step-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
   align-items: center;
   gap: 16px;
-  height: 48px;
-  padding: 0 20px 0 22px;
-  border: 1px solid var(--ink, #f4f1e8);
+  padding: 0 24px;
+  border: 0;
   border-radius: 0;
-  background: var(--ink, #f4f1e8);
-  color: var(--paper, #0b0b0e);
-  font-family: var(--mono, 'IBM Plex Mono', monospace);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  background: var(--paper, #0b0b0e);
+  color: var(--ink, #f4f1e8);
+  font: inherit;
+  text-align: left;
   cursor: pointer;
-  box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.45);
-  translate: 0 calc(100% + 28px);
-  transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
-.wh-frame[data-at-end] .wh-next { translate: 0 0; }
-.wh-next:hover { background: var(--ink-hover, #dcd8cd); }
-.wh-next:focus-visible { outline: 2px solid var(--red, #e5484d); outline-offset: 3px; translate: 0 0; }
-.wh-next-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60vw; }
-.wh-next-arrow { font-size: 15px; transition: translate 0.25s ease; }
-.wh-next:hover .wh-next-arrow { translate: 3px 0; }
-/* room under the content so its end clears the button */
-.wh-inner { padding-bottom: 84px; }
+.wh-step-btn:hover { background: var(--paper-lit, #15151a); }
+.wh-step-btn.is-next { justify-content: flex-end; text-align: right; background: var(--ink, #f4f1e8); color: var(--paper, #0b0b0e); }
+.wh-step-btn.is-next:hover { background: var(--ink-hover, #dcd8cd); }
+.wh-step-btn:focus-visible { outline: 2px solid var(--red, #e5484d); outline-offset: -4px; }
+
+.wh-step-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.wh-step-k {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.wh-step-name { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wh-step-arrow { flex: none; font-size: 18px; transition: translate 0.25s ease; }
+.is-prev:hover .wh-step-arrow { translate: -3px 0; }
+.is-next:hover .wh-step-arrow { translate: 3px 0; }
+
+/* room under the content so its end clears the bar */
+.wh-inner { padding-bottom: 64px; }
 
 @media (max-width: 760px) {
-  [data-variant='sheet'] .wh-next-wrap { left: 0; }
-  .wh-next-wrap { padding-bottom: 16px; }
-  .wh-next { height: 44px; font-size: 11px; }
+  .wh-step { height: 56px; }
+  .wh-step-btn { padding: 0 16px; gap: 10px; }
+  .wh-step-name { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wh-next { transition: none; }
+  .wh-step { transition: none; }
 }
