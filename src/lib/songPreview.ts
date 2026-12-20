@@ -11,6 +11,9 @@ export interface PreviewSong {
   artist: string
   /** A clip URL of your own; skips the lookup */
   preview?: string
+  /** The track's iTunes id: looked up directly, so the search can't pick a
+      cover or karaoke version instead (it does, for some songs) */
+  itunesId?: number
 }
 
 interface Found { preview: string | null; art: string | null }
@@ -43,6 +46,16 @@ function jsonp(url: string, timeout = 6000): Promise<{ results?: ItunesTrack[] }
 function lookup(song: PreviewSong): Promise<Found> {
   const key = `${song.artist}|${song.title}`
   let p = cache.get(key)
+  if (!p && song.itunesId) {
+    p = jsonp(`https://itunes.apple.com/lookup?id=${song.itunesId}&country=us`).then((data) => {
+      const r = data?.results?.[0]
+      return {
+        preview: r?.previewUrl ?? null,
+        art: r?.artworkUrl100?.replace(/\/\d+x\d+bb\./, '/600x600bb.') ?? null,
+      }
+    })
+    cache.set(key, p)
+  }
   if (!p) {
     const lead = song.artist.split(/,|&| feat/i)[0].trim()
     const term = encodeURIComponent(`${lead} ${song.title}`.slice(0, 80))

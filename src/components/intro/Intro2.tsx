@@ -43,33 +43,33 @@ interface Song extends PreviewSong {
 }
 
 const SONGS: Song[] = [
-  { title: 'party 4 u', artist: 'Charli XCX', album: 'how i’m feeling now', albumArt: HowImFeelingNow },
+  { title: 'party 4 u', itunesId: 1513162746, artist: 'Charli XCX', album: 'how i’m feeling now', albumArt: HowImFeelingNow },
   {
-    title: 'hope is a dangerous thing for a woman like me to have - but i have it',
+    title: 'hope is a dangerous thing for a woman like me to have - but i have it', itunesId: 1474669296,
     artist: 'Lana Del Rey',
     album: 'Norman F***ing Rockwell!',
     albumArt: NFR,
   },
-  { title: '360', artist: 'Charli XCX', album: 'BRAT', albumArt: Brat },
-  { title: 'cowboy like me', artist: 'Taylor Swift', album: 'evermore', albumArt: Evermore },
-  { title: 'II HANDS II HEAVEN', artist: 'Beyoncé', album: 'COWBOY CARTER', albumArt: CowboyCarter },
+  { title: '360', itunesId: 1762679426, artist: 'Charli XCX', album: 'BRAT', albumArt: Brat },
+  { title: 'cowboy like me', itunesId: 1544276487, artist: 'Taylor Swift', album: 'evermore', albumArt: Evermore },
+  { title: 'II HANDS II HEAVEN', itunesId: 1738364005, artist: 'Beyoncé', album: 'COWBOY CARTER', albumArt: CowboyCarter },
   /* From Nick's Spotify (2026 Top Songs and Liked Songs); covers saved
      from Spotify into assets/intro/albums */
-  { title: 'Rock Music', artist: 'Charli xcx', album: 'Rock Music', albumArt: RockMusic },
-  { title: '2007', artist: 'Charli xcx', album: 'Music, Fashion, Film', albumArt: MusicFashionFilm },
-  { title: 'Sucker For Love', artist: 'Robyn', album: 'Sexistential', albumArt: Sexistential },
-  { title: 'Too Easy', artist: 'Tinashe', album: 'Popstar', albumArt: Popstar },
-  { title: 'Melatonin', artist: 'Tinashe', album: 'Melatonin', albumArt: Popstar },
-  { title: 'Check It', artist: 'Kim Petras', album: 'Detour', albumArt: Detour },
-  { title: 'OLD TECHNOLOGY', artist: 'Slayyyter', album: 'WOR$T GIRL IN AMERICA', albumArt: WorstGirl },
-  { title: 'Speakerphone', artist: 'Rebecca Black', album: 'Speakerphone', albumArt: Speakerphone },
-  { title: 'All Again', artist: 'Rose Gray', album: 'All Again (from GTAVI: The Album)', albumArt: Gta6 },
-  { title: 'Pretty girls', artist: 'Rachel Chinouriri', album: 'I think I spoke too soon', albumArt: SpokeTooSoon },
+  { title: 'Rock Music', itunesId: 6766314234, artist: 'Charli xcx', album: 'Rock Music', albumArt: RockMusic },
+  { title: '2007', itunesId: 6774745741, artist: 'Charli xcx', album: 'Music, Fashion, Film', albumArt: MusicFashionFilm },
+  { title: 'Sucker For Love', itunesId: 1852752617, artist: 'Robyn', album: 'Sexistential', albumArt: Sexistential },
+  { title: 'Too Easy', itunesId: 6774752170, artist: 'Tinashe', album: 'Popstar', albumArt: Popstar },
+  { title: 'Melatonin', itunesId: 6789739143, artist: 'Tinashe', album: 'Popstar', albumArt: Popstar },
+  { title: 'Check It', itunesId: 6771896366, artist: 'Kim Petras', album: 'Detour', albumArt: Detour },
+  { title: 'OLD TECHNOLOGY', itunesId: 1867531318, artist: 'Slayyyter', album: 'WOR$T GIRL IN AMERICA', albumArt: WorstGirl },
+  { title: 'Speakerphone', itunesId: 6783570228, artist: 'Rebecca Black', album: 'Speakerphone', albumArt: Speakerphone },
+  { title: 'All Again', itunesId: 6812477318, artist: 'Rose Gray', album: 'All Again (from GTAVI: The Album)', albumArt: Gta6 },
+  { title: 'Pretty girls', itunesId: 6792960700, artist: 'Rachel Chinouriri', album: 'I think I spoke too soon', albumArt: SpokeTooSoon },
   /* Lana */
-  { title: 'Mariners Apartment Complex', artist: 'Lana Del Rey', album: 'Norman F***ing Rockwell!', albumArt: NFR },
+  { title: 'Mariners Apartment Complex', itunesId: 1474669066, artist: 'Lana Del Rey', album: 'Norman F***ing Rockwell!', albumArt: NFR },
   /* Spotify won't list this album to the connector, so its cover comes
      from the iTunes lookup that also finds the preview */
-  { title: 'A&W', artist: 'Lana Del Rey', album: 'Did you know that there’s a tunnel under Ocean Blvd' },
+  { title: 'A&W', itunesId: 1655349125, artist: 'Lana Del Rey', album: 'Did you know that there’s a tunnel under Ocean Blvd' },
 ]
 
 /* Where each letter of "pop music enthusiast" drifts as it breaks up (em) */
