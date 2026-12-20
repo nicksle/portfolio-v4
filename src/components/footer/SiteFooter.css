@@ -35,11 +35,27 @@ html[data-look='print'] :is(.site-footer, .up-next) {
 
 /* Same width as the header and the work history frame */
 :is(.sf-box, .un-inner) { max-width: 1320px; margin-inline: auto; }
-html[data-docked] :is(.sf-box, .un-inner) { width: var(--site-w); max-width: none; }
+/* Under the docked header: its exact edges (IntroSequence measures them) */
+html[data-docked] :is(.site-footer, .up-next) { padding-inline: var(--site-edge, var(--edge)); }
+html[data-docked] :is(.sf-box, .un-inner) { max-width: none; }
 
 /* ---------- Footer ---------- */
 
-.site-footer { margin: 56px 0 16px; }
+.site-footer { margin: 0; }
+/* Folded shut until it's asked for (SiteFooter): the fold opens to the bar
+   plus the gaps above and below it */
+.sf-fold {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0;
+  transition: max-height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.site-footer.is-shown .sf-fold {
+  max-height: 140px;
+  padding: 16px 0 calc(16px + env(safe-area-inset-bottom));
+}
+.sf-fold .sf-box { opacity: 0; translate: 0 12px; transition: opacity 0.35s ease, translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.site-footer.is-shown .sf-box { opacity: 1; translate: 0 0; transition-delay: 0.08s; }
 
 .sf-box {
   display: grid;
@@ -89,7 +105,8 @@ html[data-docked] :is(.sf-box, .un-inner) { width: var(--site-w); max-width: non
 
 /* ---------- Up next ---------- */
 
-.up-next { margin-top: 72px; }
+.up-next { margin: 72px 0 16px; }
+.up-next:has(+ .site-footer.is-shown) { margin-bottom: 0; }
 .un-head {
   display: flex; align-items: baseline; justify-content: space-between;
   margin-bottom: 14px;
@@ -153,13 +170,14 @@ html[data-docked] :is(.sf-box, .un-inner) { width: var(--site-w); max-width: non
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 760px) {
-  .site-footer { margin: 40px 0 calc(16px + env(safe-area-inset-bottom)); }
   .sf-box { grid-template-columns: 80px 1fr 56px; height: 52px; }
   .sf-mid { padding: 0 14px; font-size: 11px; }
   .sf-top { justify-content: center; padding: 0; }
   .sf-top-label { display: none; }
 
-  .up-next { margin-top: 40px; }
+  .up-next { margin: 40px 0 16px; }
+  /* the header's own inset on phones, so the bar lines up with it */
+  :is(.site-footer, .up-next), html[data-docked] :is(.site-footer, .up-next) { padding-inline: 8px; }
   .un-head { margin-bottom: 10px; }
   .un-title, .un-all { font-size: 11px; }
   /* Each card becomes a row: a square thumbnail, then the text */
@@ -173,5 +191,5 @@ html[data-docked] :is(.sf-box, .un-inner) { width: var(--site-w); max-width: non
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .un-media img, .un-go span, .sf-top-arrow { transition: none; }
+  .un-media img, .un-go span, .sf-top-arrow, .sf-fold, .sf-fold .sf-box { transition: none; }
 }
