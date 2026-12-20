@@ -131,6 +131,7 @@
 .is-mobile .intro1-section .blank-r3-c1 > *,
 .is-mobile .blank-r4-c7 > .laptop-icon      { zoom: var(--k1, 0.6); }
 .is-mobile #Album1 > *                       { zoom: var(--k1, 0.6); }   /* one square cell: the 1x1 scale */
+.is-mobile .intro2-section > .blank-r2-c1 .swap-icon > svg { zoom: 0.7; }   /* the triangle: same 1x1 scale as the other drawn icons */
 
 /* Headlines can wrap on a phone */
 .is-mobile .grid-cell { text-wrap: balance; }
