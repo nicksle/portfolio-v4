@@ -85,8 +85,17 @@ html[data-docked] :is(.sf-box, .un-inner) { max-width: none; }
 
 /* ---------- Up next ---------- */
 
-.up-next { margin: 72px 0 16px; }
-.up-next:has(+ .site-footer.is-shown) { margin-bottom: 0; }
+.up-next { margin: 0; }
+/* Folded shut like the footer, until the last chapter is read and pushed past */
+.un-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding: 0;
+  transition: grid-template-rows 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.un-fold > .un-inner { min-height: 0; overflow: hidden; opacity: 0; translate: 0 16px; transition: opacity 0.35s ease, translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.up-next.is-shown .un-fold { grid-template-rows: 1fr; padding: 40px 0 16px; }
+.up-next.is-shown .un-fold > .un-inner { opacity: 1; translate: 0 0; transition-delay: 0.08s; }
 .un-head {
   display: flex; align-items: baseline; justify-content: space-between;
   margin-bottom: 14px;
@@ -153,7 +162,7 @@ html[data-docked] :is(.sf-box, .un-inner) { max-width: none; }
   .sf-box { height: 52px; padding: 0 16px; }
   .sf-mark { font-size: 12px; }
 
-  .up-next { margin: 40px 0 16px; }
+  .up-next.is-shown .un-fold { padding: 28px 0 16px; }
   /* the header's own inset on phones, so the bar lines up with it */
   :is(.site-footer, .up-next), html[data-docked] :is(.site-footer, .up-next) { padding-inline: 8px; }
   .un-head { margin-bottom: 10px; }
@@ -169,5 +178,5 @@ html[data-docked] :is(.sf-box, .un-inner) { max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .un-media img, .un-go span, .sf-fold, .sf-fold .sf-box { transition: none; }
+  .un-media img, .un-go span, .sf-fold, .sf-fold .sf-box, .un-fold, .un-fold > .un-inner { transition: none; }
 }

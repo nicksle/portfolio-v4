@@ -118,7 +118,7 @@ export function CaseStudy({
       <PinnedTabs
         look={look}
         className="case-body"
-        lastAction={{ label: 'Up next', onClick: () => document.querySelector('.up-next')?.scrollIntoView({ behavior: 'smooth' }) }}
+        lastAction={{ label: 'Up next', onClick: () => window.dispatchEvent(new Event('up-next:open')) }}
         label={`${project.title} case study`}
         tabsLabel="Chapters"
         tabs={cs.chapters.map((c) => ({ id: `${project.id}-${c.id}`, name: c.name, meta: c.meta }))}
