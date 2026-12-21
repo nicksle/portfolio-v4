@@ -208,34 +208,17 @@ function useSongPlayer(songs: Song[], index: number, setIndex: (n: number) => vo
 }
 
 /**
- * Radar rings from the speaker in the sound cell. Off: a slow, faint pair
+ * Radar rings from the centre of the sound cell. Off: a slow, faint pair
  * drifts out on a loop, inviting a tap. On: a ring goes out on every beat
  * of the song, timed from the audio's own clock (so it holds the beat even
  * if playback stalls), with a stronger ring on the first beat of each bar.
  */
-function SoundRings({ on, audioRef, beat, iconRef }: {
+function SoundRings({ on, audioRef, beat }: {
   on: boolean
   audioRef: React.RefObject<HTMLAudioElement | null>
   beat?: { bpm: number; offset: number }
-  iconRef: React.RefObject<SVGSVGElement | null>
 }) {
   const ref = useRef<HTMLSpanElement>(null)
-
-  // centre the rings on the speaker icon, wherever the cell lays it out
-  useEffect(() => {
-    const stage = ref.current, icon = iconRef.current
-    if (!stage || !icon) return
-    const place = () => {
-      const s = stage.getBoundingClientRect(), i = icon.getBoundingClientRect()
-      stage.style.setProperty('--rx', `${i.left - s.left + i.width * 0.4}px`)
-      stage.style.setProperty('--ry', `${i.top - s.top + i.height / 2}px`)
-      stage.style.setProperty('--rs', `${i.height}px`)
-    }
-    place()
-    const ro = new ResizeObserver(place)
-    ro.observe(stage)
-    return () => ro.disconnect()
-  }, [iconRef])
 
   useEffect(() => {
     const stage = ref.current
@@ -331,7 +314,6 @@ export function Intro2({ onPrev, active = true }: Intro2Props = {}) {
   /* The cells' state classes go on by hand: the intro adds its own classes
      to the cells (is-in, is-lit), which a className from React would wipe */
   const soundRef = useRef<HTMLButtonElement>(null)
-  const soundIconRef = useRef<SVGSVGElement>(null)
   /* Sound only plays while panel 2 is on screen: leaving it turns it off */
   const { stop } = sound
   useEffect(() => { if (!active) stop() }, [active, stop])
@@ -476,8 +458,8 @@ export function Intro2({ onPrev, active = true }: Intro2Props = {}) {
           aria-label={sound.on ? 'Sound off' : 'Sound on'}
           onClick={sound.toggle}
         >
-          <SoundRings on={sound.on} audioRef={sound.audioRef} beat={song.beat} iconRef={soundIconRef} />
-          <svg ref={soundIconRef} className="sound-icon" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <SoundRings on={sound.on} audioRef={sound.audioRef} beat={song.beat} />
+          <svg className="sound-icon" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <path d="M6 15 H13 L22 7 V33 L13 25 H6 Z" fill="currentColor" />
             {sound.on ? (
               <g stroke="currentColor" strokeWidth="2.4" strokeLinecap="square">

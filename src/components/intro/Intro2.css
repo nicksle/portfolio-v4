@@ -1117,7 +1117,7 @@ html[data-look='print'] .intro-sequence.glass.is-mobile .intro2-section > .text-
 /* ---------- Sound rings (SoundRings) ----------
    Radar rings from the speaker. The stage fills the cell (so the intro's
    print-in clip, which hugs each cell's content, leaves them room) and the
-   cell's own edge clips them. --rx/--ry/--rs: the icon's centre and size. */
+   cell's own edge clips them. Centred in the cell. */
 .intro2-section .sound-cell .sound-rings {
   position: absolute;
   inset: 0;
@@ -1126,11 +1126,12 @@ html[data-look='print'] .intro-sequence.glass.is-mobile .intro2-section > .text-
 }
 .intro2-section .sound-cell .sound-rings > i {
   position: absolute;
-  left: var(--rx, 50%);
-  top: var(--ry, 40%);
-  width: var(--rs, 40px);
-  height: var(--rs, 40px);
-  margin: calc(var(--rs, 40px) / -2) 0 0 calc(var(--rs, 40px) / -2);
+  --rs: 44px;
+  left: 50%;
+  top: 50%;
+  width: var(--rs);
+  height: var(--rs);
+  margin: calc(var(--rs) / -2) 0 0 calc(var(--rs) / -2);
   border-radius: 50%;
   border: 1px solid currentColor;
   opacity: 0;
@@ -1155,6 +1156,8 @@ html[data-look='print'] .intro-sequence.glass.is-mobile .intro2-section > .text-
   0% { transform: scale(0.85); opacity: 0.8; }
   100% { transform: scale(3.4); opacity: 0; }
 }
+/* phones: a smaller cell, smaller rings */
+.is-mobile .intro2-section .sound-cell .sound-rings > i { --rs: 32px; }
 @media (prefers-reduced-motion: reduce) {
   .intro2-section .sound-cell .sound-rings { display: none; }
 }
