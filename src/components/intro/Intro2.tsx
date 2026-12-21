@@ -61,14 +61,12 @@ const SONGS: Song[] = [
   { title: 'Melatonin', itunesId: 6789739143, artist: 'Tinashe', album: 'Popstar', albumArt: Popstar },
   { title: 'Check It', itunesId: 6771896366, artist: 'Kim Petras', album: 'Detour', albumArt: Detour },
   { title: 'OLD TECHNOLOGY', itunesId: 1867531318, artist: 'Slayyyter', album: 'WOR$T GIRL IN AMERICA', albumArt: WorstGirl },
-  { title: 'Speakerphone', itunesId: 6783570228, artist: 'Rebecca Black', album: 'Age of the Exhibitionist' },
   { title: 'All Again', itunesId: 6812477318, artist: 'Rose Gray', album: 'All Again (from GTAVI: The Album)', albumArt: Gta6 },
   { title: 'Pretty girls', itunesId: 6792960700, artist: 'Rachel Chinouriri', album: 'I think I spoke too soon', albumArt: SpokeTooSoon },
   /* Lana */
   { title: 'Mariners Apartment Complex', itunesId: 1474669066, artist: 'Lana Del Rey', album: 'Norman F***ing Rockwell!', albumArt: NFR },
   /* Spotify won't list this album to the connector, so its cover comes
      from the iTunes lookup that also finds the preview */
-  { title: 'A&W', itunesId: 1655349125, artist: 'Lana Del Rey', album: 'Did you know that there’s a tunnel under Ocean Blvd' },
 ]
 
 /* Where each letter of "pop music enthusiast" drifts as it breaks up (em) */
