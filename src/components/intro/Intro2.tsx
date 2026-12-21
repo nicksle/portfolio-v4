@@ -39,32 +39,36 @@ interface Song extends PreviewSong {
   album: string
   /** Saved with the site; without one, the store's cover is looked up */
   albumArt?: string
+  /** The preview's beat, for the sound rings: a steady grid found by
+      analysing the 30-second preview (tempo folded into a comfortable
+      pulse range), and where its first beat falls (s) */
+  beat?: { bpm: number; offset: number }
 }
 
 const SONGS: Song[] = [
-  { title: 'party 4 u', itunesId: 1513162746, artist: 'Charli XCX', album: 'how i’m feeling now', albumArt: HowImFeelingNow },
+  { title: 'party 4 u', itunesId: 1513162746, beat: { bpm: 79.4, offset: 0.288 }, artist: 'Charli XCX', album: 'how i’m feeling now', albumArt: HowImFeelingNow },
   {
-    title: 'hope is a dangerous thing for a woman like me to have - but i have it', itunesId: 1474669296,
+    title: 'hope is a dangerous thing for a woman like me to have - but i have it', itunesId: 1474669296, beat: { bpm: 72.3, offset: 0.616 },
     artist: 'Lana Del Rey',
     album: 'Norman F***ing Rockwell!',
     albumArt: NFR,
   },
-  { title: '360', itunesId: 1762679426, artist: 'Charli XCX', album: 'BRAT', albumArt: Brat },
-  { title: 'cowboy like me', itunesId: 1544276487, artist: 'Taylor Swift', album: 'evermore', albumArt: Evermore },
-  { title: 'II HANDS II HEAVEN', itunesId: 1738364005, artist: 'Beyoncé', album: 'COWBOY CARTER', albumArt: CowboyCarter },
+  { title: '360', itunesId: 1762679426, beat: { bpm: 120.0, offset: 0.244 }, artist: 'Charli XCX', album: 'BRAT', albumArt: Brat },
+  { title: 'cowboy like me', itunesId: 1544276487, beat: { bpm: 128.0, offset: 0.304 }, artist: 'Taylor Swift', album: 'evermore', albumArt: Evermore },
+  { title: 'II HANDS II HEAVEN', itunesId: 1738364005, beat: { bpm: 124.0, offset: 0.424 }, artist: 'Beyoncé', album: 'COWBOY CARTER', albumArt: CowboyCarter },
   /* From Nick's Spotify (2026 Top Songs and Liked Songs); covers saved
      from Spotify into assets/intro/albums */
-  { title: 'Rock Music', itunesId: 6766314234, artist: 'Charli xcx', album: 'Rock Music', albumArt: RockMusic },
-  { title: '2007', itunesId: 6774745741, artist: 'Charli xcx', album: 'Music, Fashion, Film', albumArt: MusicFashionFilm },
-  { title: 'Sucker For Love', itunesId: 1852752617, artist: 'Robyn', album: 'Sexistential', albumArt: Sexistential },
-  { title: 'Too Easy', itunesId: 6774752170, artist: 'Tinashe', album: 'Popstar', albumArt: Popstar },
-  { title: 'Melatonin', itunesId: 6789739143, artist: 'Tinashe', album: 'Popstar', albumArt: Popstar },
-  { title: 'Check It', itunesId: 6771896366, artist: 'Kim Petras', album: 'Detour', albumArt: Detour },
-  { title: 'OLD TECHNOLOGY', itunesId: 1867531318, artist: 'Slayyyter', album: 'WOR$T GIRL IN AMERICA', albumArt: WorstGirl },
-  { title: 'All Again', itunesId: 6812477318, artist: 'Rose Gray', album: 'All Again (from GTAVI: The Album)', albumArt: Gta6 },
-  { title: 'Pretty girls', itunesId: 6792960700, artist: 'Rachel Chinouriri', album: 'I think I spoke too soon', albumArt: SpokeTooSoon },
+  { title: 'Rock Music', itunesId: 6766314234, beat: { bpm: 90.0, offset: 0.512 }, artist: 'Charli xcx', album: 'Rock Music', albumArt: RockMusic },
+  { title: '2007', itunesId: 6774745741, beat: { bpm: 125.0, offset: 0.32 }, artist: 'Charli xcx', album: 'Music, Fashion, Film', albumArt: MusicFashionFilm },
+  { title: 'Sucker For Love', itunesId: 1852752617, beat: { bpm: 85.0, offset: 0.28 }, artist: 'Robyn', album: 'Sexistential', albumArt: Sexistential },
+  { title: 'Too Easy', itunesId: 6774752170, beat: { bpm: 135.5, offset: 0.421 }, artist: 'Tinashe', album: 'Popstar', albumArt: Popstar },
+  { title: 'Melatonin', itunesId: 6789739143, beat: { bpm: 136.0, offset: 0.391 }, artist: 'Tinashe', album: 'Popstar', albumArt: Popstar },
+  { title: 'Check It', itunesId: 6771896366, beat: { bpm: 130.1, offset: 0.28 }, artist: 'Kim Petras', album: 'Detour', albumArt: Detour },
+  { title: 'OLD TECHNOLOGY', itunesId: 1867531318, beat: { bpm: 125.0, offset: 0.232 }, artist: 'Slayyyter', album: 'WOR$T GIRL IN AMERICA', albumArt: WorstGirl },
+  { title: 'All Again', itunesId: 6812477318, beat: { bpm: 128.0, offset: 0.344 }, artist: 'Rose Gray', album: 'All Again (from GTAVI: The Album)', albumArt: Gta6 },
+  { title: 'Pretty girls', itunesId: 6792960700, beat: { bpm: 119.0, offset: 0.408 }, artist: 'Rachel Chinouriri', album: 'I think I spoke too soon', albumArt: SpokeTooSoon },
   /* Lana */
-  { title: 'Mariners Apartment Complex', itunesId: 1474669066, artist: 'Lana Del Rey', album: 'Norman F***ing Rockwell!', albumArt: NFR },
+  { title: 'Mariners Apartment Complex', itunesId: 1474669066, beat: { bpm: 75.95, offset: 0.32 }, artist: 'Lana Del Rey', album: 'Norman F***ing Rockwell!', albumArt: NFR },
   /* Spotify won't list this album to the connector, so its cover comes
      from the iTunes lookup that also finds the preview */
 ]
@@ -200,7 +204,71 @@ function useSongPlayer(songs: Song[], index: number, setIndex: (n: number) => vo
     }
   }, [songs, resolve, playAt])
 
-  return { on, toggle, stop }
+  return { on, toggle, stop, audioRef }
+}
+
+/**
+ * Radar rings from the speaker in the sound cell. Off: a slow, faint pair
+ * drifts out on a loop, inviting a tap. On: a ring goes out on every beat
+ * of the song, timed from the audio's own clock (so it holds the beat even
+ * if playback stalls), with a stronger ring on the first beat of each bar.
+ */
+function SoundRings({ on, audioRef, beat, iconRef }: {
+  on: boolean
+  audioRef: React.RefObject<HTMLAudioElement | null>
+  beat?: { bpm: number; offset: number }
+  iconRef: React.RefObject<SVGSVGElement | null>
+}) {
+  const ref = useRef<HTMLSpanElement>(null)
+
+  // centre the rings on the speaker icon, wherever the cell lays it out
+  useEffect(() => {
+    const stage = ref.current, icon = iconRef.current
+    if (!stage || !icon) return
+    const place = () => {
+      const s = stage.getBoundingClientRect(), i = icon.getBoundingClientRect()
+      stage.style.setProperty('--rx', `${i.left - s.left + i.width * 0.4}px`)
+      stage.style.setProperty('--ry', `${i.top - s.top + i.height / 2}px`)
+      stage.style.setProperty('--rs', `${i.height}px`)
+    }
+    place()
+    const ro = new ResizeObserver(place)
+    ro.observe(stage)
+    return () => ro.disconnect()
+  }, [iconRef])
+
+  useEffect(() => {
+    const stage = ref.current
+    if (!on || !beat || !stage) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const period = 60 / beat.bpm
+    let last = -1, raf = 0
+    const tick = () => {
+      const a = audioRef.current
+      if (a && !a.paused && !a.src.startsWith('data:')) {
+        const t = a.currentTime - beat.offset
+        const n = t < 0 ? -1 : Math.floor(t / period)
+        if (n < last) last = -1                 // the song started over
+        if (n > last && n >= 0) {
+          last = n
+          const ring = document.createElement('i')
+          ring.className = n % 4 === 0 ? 'sr-ring is-down' : 'sr-ring'
+          ring.addEventListener('animationend', () => ring.remove())
+          stage.appendChild(ring)
+        }
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => { cancelAnimationFrame(raf); stage.querySelectorAll('.sr-ring').forEach((r) => r.remove()) }
+  }, [on, beat, audioRef])
+
+  return (
+    <span ref={ref} className={`sound-rings${on ? ' is-on' : ''}`} aria-hidden="true">
+      <i className="sr-idle" />
+      <i className="sr-idle" />
+    </span>
+  )
 }
 
 /**
@@ -263,6 +331,7 @@ export function Intro2({ onPrev, active = true }: Intro2Props = {}) {
   /* The cells' state classes go on by hand: the intro adds its own classes
      to the cells (is-in, is-lit), which a className from React would wipe */
   const soundRef = useRef<HTMLButtonElement>(null)
+  const soundIconRef = useRef<SVGSVGElement>(null)
   /* Sound only plays while panel 2 is on screen: leaving it turns it off */
   const { stop } = sound
   useEffect(() => { if (!active) stop() }, [active, stop])
@@ -407,7 +476,8 @@ export function Intro2({ onPrev, active = true }: Intro2Props = {}) {
           aria-label={sound.on ? 'Sound off' : 'Sound on'}
           onClick={sound.toggle}
         >
-          <svg className="sound-icon" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <SoundRings on={sound.on} audioRef={sound.audioRef} beat={song.beat} iconRef={soundIconRef} />
+          <svg ref={soundIconRef} className="sound-icon" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <path d="M6 15 H13 L22 7 V33 L13 25 H6 Z" fill="currentColor" />
             {sound.on ? (
               <g stroke="currentColor" strokeWidth="2.4" strokeLinecap="square">
