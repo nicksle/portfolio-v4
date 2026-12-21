@@ -24,7 +24,7 @@ const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u
 
 interface ItunesTrack { trackName?: string; artistName?: string; previewUrl?: string; artworkUrl100?: string }
 
-function jsonp(url: string, timeout = 6000): Promise<{ results?: ItunesTrack[] } | null> {
+function jsonp(url: string, timeout = 12000): Promise<{ results?: ItunesTrack[] } | null> {
   return new Promise((resolve) => {
     const name = `__nkPreview${++seq}`
     const script = document.createElement('script')
@@ -80,7 +80,11 @@ function lookup(song: PreviewSong): Promise<Found> {
 
 export function previewFor(song: PreviewSong): Promise<string | null> {
   if (song.preview) return Promise.resolve(song.preview)
-  return lookup(song).then((f) => f.preview)
+  return lookup(song).then((f) => {
+    // a lookup that timed out or failed isn't kept: the next ask tries again
+    if (!f.preview) cache.delete(`${song.artist}|${song.title}`)
+    return f.preview
+  })
 }
 
 /** The song's cover from the store, for songs without a cover of their own */

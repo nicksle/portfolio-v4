@@ -95,6 +95,12 @@ const pickOther = <T,>(list: readonly T[], current: T): T => {
  * turns sound on can start it straight away (browsers only let sound start
  * from a tap or click).
  */
+/* A tenth of a second of silence. Played inside the tap when the song's
+   preview isn't looked up yet: iPhone Safari only lets a page start audio
+   from the tap itself, and once an audio element has played there it may
+   go on playing later (when the lookup comes back, and song after song). */
+const SILENCE = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=='
+
 function useSongPlayer(songs: Song[], index: number, setIndex: (n: number) => void) {
   const [on, setOn] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
@@ -103,7 +109,7 @@ function useSongPlayer(songs: Song[], index: number, setIndex: (n: number) => vo
   indexRef.current = index
   const urls = useRef<(string | null | undefined)[]>([])
 
-  const resolve = useCallback((n: number) => previewFor(songs[n]).then((u) => { urls.current[n] = u; return u }), [songs])
+  const resolve = useCallback((n: number) => previewFor(songs[n]).then((u) => { if (u) urls.current[n] = u; return u }), [songs])
 
   // Look up the open song's preview ahead of the tap
   useEffect(() => { void resolve(index) }, [index, resolve])
@@ -111,11 +117,23 @@ function useSongPlayer(songs: Song[], index: number, setIndex: (n: number) => vo
   const audio = () => {
     if (!audioRef.current) {
       const a = new Audio()
+      a.setAttribute('playsinline', '')
       a.preload = 'auto'
       a.volume = 0.6
       audioRef.current = a
     }
     return audioRef.current
+  }
+
+  /* Play, and if the browser still refuses, turn the sound back off rather
+     than show it on with nothing playing */
+  const start = (a: HTMLAudioElement) => {
+    a.play().catch((e: unknown) => {
+      if ((e as { name?: string })?.name === 'NotAllowedError' && onRef.current) {
+        onRef.current = false
+        setOn(false)
+      }
+    })
   }
 
   /* Play song n; a song with no preview is passed over */
@@ -133,18 +151,21 @@ function useSongPlayer(songs: Song[], index: number, setIndex: (n: number) => vo
         if (!onRef.current) return
         if (u) { setIndex(m); void playAt(m, 1); return }
       }
+      // nothing could be reached (offline, or iTunes is blocked): sound off
+      onRef.current = false
+      setOn(false)
       return
     }
     if (a.src !== url) a.src = url
-    a.currentTime = 0
-    a.play().catch(() => {})
+    try { a.currentTime = 0 } catch { /* not loaded yet: it starts at 0 anyway */ }
+    start(a)
     void resolve((n + 1) % songs.length)            // the next one, ready
   }, [songs, resolve, setIndex])
 
   useEffect(() => {
     const a = audio()
     const onEnded = () => {
-      if (!onRef.current) return
+      if (!onRef.current || a.src.startsWith('data:')) return   // the unlock silence, not a song
       const next = (indexRef.current + 1) % songs.length
       setIndex(next)
       void playAt(next)
@@ -170,9 +191,13 @@ function useSongPlayer(songs: Song[], index: number, setIndex: (n: number) => vo
     if (url) {
       // started inside the tap itself, so the browser allows it
       if (a.src !== url) a.src = url
-      a.play().catch(() => {})
+      start(a)
       void resolve((indexRef.current + 1) % songs.length)
     } else {
+      // not looked up yet: unlock the element now, inside the tap, then
+      // swap the song in when the lookup comes back
+      a.src = SILENCE
+      a.play().catch(() => {})
       void playAt(indexRef.current)
     }
   }, [songs, resolve, playAt])
