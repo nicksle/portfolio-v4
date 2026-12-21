@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react'
+import { WorkCards } from './QuickLook'
 import { WORK } from '@/data/work'
 import type { WorkEntry } from '@/data/work'
 import { useGlassPointer } from '../intro/glass/useGlassPointer'
@@ -640,39 +641,7 @@ function SheetEntry({ entry, index, active, onOpen }: { entry: WorkEntry; index:
       <SheetFields entry={entry} index={index} className="sh-fields-inline" />
       <div className="sh-work">
         <EntryGallery slides={slides} playing={active} />
-        <section className="sh-featured" aria-label="Featured work">
-          <h3 className="sh-section-label">Featured work</h3>
-          {/* Each project in the index motif of the tabs and the entry head:
-                ┌──────────┬──────────────────────────────────┐
-                │          │ 01            RESTAURANT OPS · 0→1│  index · tag
-                │  image   │    Mise                          │  title, indented
-                │          │    A line or two on the project. │
-                │          │    [ View more            → ]    │
-                └──────────┴──────────────────────────────────┘ */}
-          <ol className="fw-list">
-            {entry.projects.map((p, k) => (
-              <li key={p.id} className="fw-item">
-                <div className="fw-media">
-                  {p.media
-                    ? <span className="sh-thumb fw-thumb"><img src={p.media} alt="" /></span>
-                    : <span className="sh-thumb fw-thumb sh-thumb-empty" aria-hidden="true">Image TBD</span>}
-                </div>
-                <div className="fw-text">
-                  <div className="sh-head-row fw-top">
-                    <span className="sh-index">{pad2(k + 1)}</span>
-                    <span className="sh-period">{p.tag}</span>
-                  </div>
-                  <h4 className="fw-title">{p.title}</h4>
-                  <p className="fw-summary">{p.summary ?? 'Placeholder: a line or two on what this project was and what you did on it.'}</p>
-                  <button type="button" className="fw-more" onClick={() => onOpen(k)}>
-                    <span>View more</span>
-                    <span className="fw-more-arrow" aria-hidden="true">&rarr;</span>
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <WorkCards entry={entry} onCase={onOpen} />
       </div>
     </article>
   )
