@@ -13,11 +13,13 @@
   pointer-events: none;
 }
 
-/* Layer 1: Base - uses --color-base */
+/* Layer 1: Base - the offset layer behind the outline. --logo-base gives
+   it a colour of its own; without one it falls back to --color-base (the
+   cell's colour, which hides it) */
 .layer-base {
   top: 0;
   left: 0;
-  color: var(--color-base);
+  color: var(--logo-base, var(--color-base));
 }
 
 /* Layer 2: Outline - uses --color-primary, centered with 4px offset */
