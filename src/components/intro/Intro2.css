@@ -696,9 +696,7 @@
   border-right: 0;
   font: inherit;
   color: var(--color-active, #ffffe3);
-  position: relative;
 }
-.intro2-section .sound-cell > :not(.sound-rings) { position: relative; z-index: 1; }
 .intro2-section .sound-cell .sound-label {
   font-family: var(--mono, ui-monospace, monospace);
   font-size: 11px;
@@ -1112,52 +1110,4 @@ html[data-look='print'] .intro-sequence.glass.is-mobile .intro2-section > .text-
 }
 .is-mobile .intro2-section .np-window {
   box-shadow: 0 3px 7px rgb(0 0 0 / 0.26), 0 1px 2px rgb(0 0 0 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.7);
-}
-
-/* ---------- Sound rings (SoundRings) ----------
-   Radar rings from the speaker. The stage fills the cell (so the intro's
-   print-in clip, which hugs each cell's content, leaves them room) and the
-   cell's own edge clips them. Centred in the cell. */
-.intro2-section .sound-cell .sound-rings {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.intro2-section .sound-cell .sound-rings > i {
-  position: absolute;
-  --rs: 44px;
-  left: 50%;
-  top: 50%;
-  width: var(--rs);
-  height: var(--rs);
-  margin: calc(var(--rs) / -2) 0 0 calc(var(--rs) / -2);
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  opacity: 0;
-}
-/* off: a slow, faint pair, half a cycle apart */
-.intro2-section .sound-cell .sr-idle { animation: sr-idle 4.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
-.intro2-section .sound-cell .sr-idle + .sr-idle { animation-delay: 2.1s; }
-.intro2-section .sound-cell .sound-rings.is-on .sr-idle { animation: none; opacity: 0; }
-@keyframes sr-idle {
-  0% { transform: scale(0.7); opacity: 0; }
-  12% { opacity: 0.22; }
-  100% { transform: scale(2.6); opacity: 0; }
-}
-/* on: one per beat, a stronger one on each bar's first beat */
-.intro2-section .sound-cell .sr-ring { animation: sr-beat 1.25s cubic-bezier(0.1, 0.6, 0.25, 1) forwards; }
-.intro2-section .sound-cell .sr-ring.is-down { border-width: 2px; animation-name: sr-down; animation-duration: 1.5s; }
-@keyframes sr-beat {
-  0% { transform: scale(0.85); opacity: 0.5; }
-  100% { transform: scale(2.8); opacity: 0; }
-}
-@keyframes sr-down {
-  0% { transform: scale(0.85); opacity: 0.8; }
-  100% { transform: scale(3.4); opacity: 0; }
-}
-/* phones: a smaller cell, smaller rings */
-.is-mobile .intro2-section .sound-cell .sound-rings > i { --rs: 32px; }
-@media (prefers-reduced-motion: reduce) {
-  .intro2-section .sound-cell .sound-rings { display: none; }
 }
