@@ -383,3 +383,7 @@ html:has(.intro-sequence.is-mobile),
 html:has(.intro-sequence.is-mobile) body { overscroll-behavior-y: none; }
 .intro-sequence.glass.is-mobile .intro-menu { transition: visibility 0s linear 0.45s; }
 .intro-sequence.glass.is-mobile.is-menu-open .intro-menu { transition-delay: 0s; }
+/* "I'm a product designer" nearly fills its cell on phones: a tighter
+   artboard margin keeps the frame and its handles inside the cell */
+.is-mobile .intro2-section .text-r1 .artboard { --ab-pad-x: 0.14em; --ab-pad-y: 0.08em; }
+.is-mobile .intro2-section .text-r1 .ab-size { font-size: 9px; top: calc(100% + 4px); }

@@ -40,133 +40,87 @@
   z-index: 10;
 }
 
-.intro2-section .text-r1 .text-r1-text {
-  margin: 0;
-  font-family: var(--font-family-title);
-  font-size: var(--font-size-title-xxl);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-active, #ffffff);
-  line-height: normal;
-  position: relative;
-  z-index: 1;
-}
-
-.intro2-section .text-r1 .artboard-frame {
-  position: absolute;
-  left: 24px;
-  top: 24px;
-  width: 20px;
-  height: 16px;
-  opacity: 0;
-  transition: width 0.5s ease, height 0.5s ease, opacity 0s ease 0.5s;
-}
-
-.intro2-section .text-r1:is(:hover, .is-lit) .artboard-frame {
-  width: 694px;
-  height: 111px;
-  opacity: 1;
-  transition: width 0.5s ease, height 0.5s ease, opacity 0s ease;
-}
-
-.intro2-section .text-r1 .artboard-border {
-  position: absolute;
-  left: 8px;
-  top: 1px;
-  width: 4px;
-  height: 4px;
-  border: 1px solid #0c8ce9;
-  transition: width 0.5s ease, height 0.5s ease;
-}
-
-.intro2-section .text-r1:is(:hover, .is-lit) .artboard-border {
-  width: 686px;
-  height: 100px;
-}
-
-.intro2-section .text-r1 .corner-point {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  background: white;
-  transition: left 0.5s ease, right 0.5s ease, top 0.5s ease, bottom 0.5s ease;
-}
-
-.intro2-section .text-r1 .artboard-frame .point-tl {
-  left: 7px;
-  top: 0;
-}
-
-.intro2-section .text-r1 .artboard-frame .point-tr {
-  left: 11px;
-  top: 0;
-}
-
-.intro2-section .text-r1:is(:hover, .is-lit) .artboard-frame .point-tr {
-  left: auto;
-  right: -1px;
-}
-
-.intro2-section .text-r1 .artboard-frame .point-bl {
-  left: 7px;
-  top: 4px;
-}
-
-.intro2-section .text-r1:is(:hover, .is-lit) .artboard-frame .point-bl {
-  top: 100px;
-}
-
-.intro2-section .text-r1 .artboard-frame .point-br {
-  left: 11px;
-  top: 4px;
-}
-
-.intro2-section .text-r1:is(:hover, .is-lit) .artboard-frame .point-br {
-  left: auto;
-  right: -1px;
-  top: 100px;
-}
-
-.intro2-section .text-r1 .dimension-label {
-  position: absolute;
-  left: 50%;
-  top: 8px;
-  transform: translateX(-50%);
-  background: #0c8ce9;
-  padding: 2px;
+/* ---- The artboard (ArtboardText) ----
+   The frame is sized from the text it wraps: hidden as a tiny square at
+   the text's top-left, it grows to the text plus a margin on hover. The
+   handles sit on its corners and the size tag under it, so they follow
+   it at any size without their own animation. Figma blue, white handles. */
+.intro2-section .text-r1 .artboard-stage {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: top 0.5s ease;
+  width: 100%;
+  height: 100%;
+}
+.intro2-section .text-r1 .artboard {
+  --ab-blue: #0d99ff;
+  --ab-pad-x: 0.28em;
+  --ab-pad-y: 0.1em;
+  position: relative;
+  display: inline-block;
+  line-height: 1.1;
+}
+.intro2-section .text-r1 .artboard-text { position: relative; z-index: 1; }
+
+.intro2-section .text-r1 .artboard-frame {
+  position: absolute;
+  left: calc(var(--ab-pad-x) * -1);
+  top: calc(var(--ab-pad-y) * -1);
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--ab-blue);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0s linear 0.5s;
+}
+.intro2-section .text-r1:is(:hover, .is-lit) .artboard-frame {
+  width: calc(100% + var(--ab-pad-x) * 2);
+  height: calc(100% + var(--ab-pad-y) * 2);
+  opacity: 1;
+  transition:
+    width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0s;
 }
 
-.intro2-section .text-r1:is(:hover, .is-lit) .dimension-label {
-  top: 104px;
+/* corner handles: white squares with a blue edge, centred on the corners */
+.intro2-section .text-r1 .ab-h {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border: 1px solid var(--ab-blue);
+  box-sizing: border-box;
 }
+.intro2-section .text-r1 .ab-tl { left: -3.5px; top: -3.5px; }
+.intro2-section .text-r1 .ab-tr { right: -3.5px; top: -3.5px; }
+.intro2-section .text-r1 .ab-bl { left: -3.5px; bottom: -3.5px; }
+.intro2-section .text-r1 .ab-br { right: -3.5px; bottom: -3.5px; }
 
-.intro2-section .text-r1 .dimension-text,
-.intro2-section .text-r1 .dimension-text-hover {
-  font-family: 'Inter', sans-serif;
+/* the size tag, centred under the frame, reading its live size */
+.intro2-section .text-r1 .ab-size {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  translate: -50% 0;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: var(--ab-blue);
+  color: #fff;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 10px;
   font-weight: 500;
-  font-size: 6px;
-  color: white;
-  line-height: normal;
+  line-height: 1.4;
+  letter-spacing: 0;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
-.intro2-section .text-r1 .dimension-text {
-  display: block;
-}
-
-.intro2-section .text-r1 .dimension-text-hover {
-  display: none;
-}
-
-.intro2-section .text-r1:is(:hover, .is-lit) .dimension-text {
-  display: none;
-}
-
-.intro2-section .text-r1:is(:hover, .is-lit) .dimension-text-hover {
-  display: block;
+@media (prefers-reduced-motion: reduce) {
+  .intro2-section .text-r1 .artboard-frame { transition: opacity 0s; }
 }
 
 /* The ↑ cell, first in the row (it keeps its old name, r1-c6) */

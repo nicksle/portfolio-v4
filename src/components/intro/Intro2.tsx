@@ -205,6 +205,41 @@ function useSongPlayer(songs: Song[], index: number, setIndex: (n: number) => vo
   return { on, toggle, stop }
 }
 
+/**
+ * "I'm a product designer", with a Figma-style artboard drawn around it on
+ * hover: the frame grows from its top-left corner until it wraps the text,
+ * the four handles ride its corners, and the size tag under it counts the
+ * frame's real width × height as it grows. Everything is sized from the
+ * text itself, so it fits at any screen size.
+ */
+function ArtboardText({ children }: { children: React.ReactNode }) {
+  const frameRef = useRef<HTMLSpanElement>(null)
+  const sizeRef = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const frame = frameRef.current
+    const tag = sizeRef.current
+    if (!frame || !tag) return
+    const ro = new ResizeObserver(() => {
+      tag.textContent = `${Math.round(frame.offsetWidth)} × ${Math.round(frame.offsetHeight)}`
+    })
+    ro.observe(frame)
+    return () => ro.disconnect()
+  }, [])
+  return (
+    // the stage fills the cell, so the intro's print-in clip (which hugs each
+    // cell's content) leaves room for the frame, handles and size tag
+    <span className="artboard-stage">
+    <span className="artboard">
+      <span className="artboard-text">{children}</span>
+      <span ref={frameRef} className="artboard-frame" aria-hidden="true">
+        <i className="ab-h ab-tl" /><i className="ab-h ab-tr" /><i className="ab-h ab-bl" /><i className="ab-h ab-br" />
+        <span ref={sizeRef} className="ab-size" />
+      </span>
+    </span>
+    </span>
+  )
+}
+
 export interface Intro2Props {
   /** The ↑ cell: back up to panel 1 */
   onPrev?: () => void
@@ -256,18 +291,7 @@ export function Intro2({ onPrev, active = true }: Intro2Props = {}) {
       <div className="intro2-section">
         {/* Row 1 */}
         <div className="grid-cell text-r1">
-          <p className="text-r1-text">I&rsquo;m a product designer</p>
-          <div className="artboard-frame">
-            <div className="artboard-border" />
-            <div className="corner-point point-tl" />
-            <div className="corner-point point-tr" />
-            <div className="corner-point point-bl" />
-            <div className="corner-point point-br" />
-            <div className="dimension-label">
-              <span className="dimension-text">2 x 2</span>
-              <span className="dimension-text-hover">686 x 100</span>
-            </div>
-          </div>
+          <ArtboardText>I&rsquo;m a product designer</ArtboardText>
         </div>
         {/* First in the row: back up to panel 1 */}
         <button type="button" className="grid-cell blank-r1-c6 clickable" onClick={onPrev} aria-label="Back to the first panel">
