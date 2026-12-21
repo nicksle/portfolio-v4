@@ -32,9 +32,12 @@ html[data-look='print'] {
 
 html[data-look='print'] body { background: var(--desk); }
 
-/* The logo's offset base layer: the red accent, like a second colour run
-   through a riso, so it shows on paper and ink cells alike */
-html[data-look='print'] { --logo-base: var(--red); }
+/* The logo's offset base layer: the cell's own colour nudged a little
+   toward the logo's ink, so it reads as a layer without a new colour
+   (a touch darker on paper, a touch lighter on ink) */
+html[data-look='print'] .layered-logo .layer-base {
+  color: color-mix(in srgb, var(--color-base) 86%, var(--color-primary));
+}
 
 /* Tokens on paper */
 html[data-look='print'] :is(.intro-sequence, .showcase) {
