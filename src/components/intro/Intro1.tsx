@@ -5,13 +5,18 @@ import Island from '@/assets/intro/macscreen/island.svg'
 import Sun from '@/assets/intro/macscreen/sun.svg'
 import './Intro1.css'
 
+import { PixelGreeting } from './PixelGreeting'
+
+/* What "Hello world!" dissolves through while the cell is hovered or lit */
 const GREETINGS = [
-  'Hello World',
-  '¡Hola Mundo!',
   'Xin chào thế giới!',
-  'Bonjour le monde',
-  'Hallo Welt',
-] as const
+  '¡Hola, mundo!',
+  'こんにちは世界!',
+  'Bonjour le monde!',
+  '안녕, 세상!',
+  'Hallo Welt!',
+  'Ciao mondo!',
+]
 
 export interface Intro1Props {
   /** Advance to the second panel. */
@@ -37,17 +42,7 @@ export function Intro1({ onNext, onLogoHover }: Intro1Props) {
       </div>
 
       {/* Row 2 */}
-      <div className="grid-cell text-r2">
-        <span>Hello world!</span>
-        <div className="carousel">
-          <div className="carousel-content">
-            {/* Doubled so the marquee loops seamlessly */}
-            {[...GREETINGS, ...GREETINGS].map((greeting, i) => (
-              <span key={`${greeting}-${i}`}>{greeting}</span>
-            ))}
-          </div>
-        </div>
-      </div>
+      <PixelGreeting className="grid-cell text-r2" base="Hello world!" greetings={GREETINGS} />
       <div className="grid-cell blank-r2-c5" id="Circles">
         <div className="circle circle-tl" />
         <div className="circle circle-tr" />
