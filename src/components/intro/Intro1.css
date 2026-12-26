@@ -94,8 +94,9 @@
 }
 
 /* Rows of the greeting in other languages, behind the globe: faint, each
-   row scrolling the other way from the one above. They fade in only while
-   the globe is up (.is-globe, set by PixelGreeting). */
+   row scrolling the other way from the one above. They fade in only once
+   the globe has formed (.is-spun, set by PixelGreeting), and out as soon
+   as it starts turning back into text. */
 .pixel-greeting > .pg-rows {
   position: absolute;
   inset: 0;
@@ -112,7 +113,7 @@
   color: var(--color-active, #ffffff);
   line-height: 1;
 }
-.pixel-greeting.is-globe > .pg-rows { opacity: 0.28; transition-duration: 0.9s; }
+.pixel-greeting.is-spun > .pg-rows { opacity: 0.28; transition-duration: 0.9s; }
 .pixel-greeting .pg-row { overflow: hidden; white-space: nowrap; }
 .pixel-greeting .pg-track {
   display: inline-flex;
@@ -120,7 +121,7 @@
   animation: pg-left 40s linear infinite;
   animation-play-state: paused;
 }
-.pixel-greeting.is-globe .pg-track { animation-play-state: running; }
+.pixel-greeting.is-spun .pg-track { animation-play-state: running; }
 .pixel-greeting .pg-row.is-rev .pg-track { animation-name: pg-right; }
 @keyframes pg-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes pg-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
