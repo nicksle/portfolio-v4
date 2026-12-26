@@ -49,7 +49,7 @@ export function Intro1({ onNext, onLogoHover }: Intro1Props) {
       </div>
 
       {/* Row 2 */}
-      <PixelGreeting className="grid-cell text-r2" base="Hello world!" greetings={GREETINGS} look="cycle" />
+      <PixelGreeting className="grid-cell text-r2" base="Hello world!" greetings={GREETINGS} look="land" />
       <div className="grid-cell blank-r2-c5" id="Circles">
         <div className="circle circle-tl" />
         <div className="circle circle-tr" />
