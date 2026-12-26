@@ -5,6 +5,36 @@ const MORPH = 1300          // ms, text → globe or globe → text
 const SPIN = 11000          // ms per full turn of the globe
 const TILT = 0.38           // rad, the globe's axial tilt (about 22°)
 
+/** The globe's looks: a wireframe of rings and meridians, an even field of
+    dots, or dotted continents. 'cycle' shows the next look on each hover. */
+export type GlobeLook = 'wire' | 'dots' | 'land'
+const LOOKS: GlobeLook[] = ['wire', 'dots', 'land']
+
+/* Land, 128×64 equirectangular, one bit per cell (Natural Earth 110m) */
+const LAND_B64 = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AH/AAAAAAAAAAAAAAAAwH///wHAAwAABgAAAAAAYAAO//8BIAAAADAAAAAAAAAAA/D/AQAAEIB/AAAAAADYdz/w/wAAAAz//z8cAOD/P8nlwH8AwB9A+////+/v////weMHBvCv////////yP///8DBAQB4/////////+D3/z9wAAEAPP//////fxwAA/9/4AMAQDD+/////wMDAAD8//cHAOCI//////+AAwAA+P/3DwDA////////BwAAAPj//xgAgP///////wcAAADw//8HAID/3/n///8FAAAA8P9/AACg18P9////DAAAAPD/PwAA4KD/+///PwAAAADw/x8AAOAQ//n//zMCAAAA4P8fAADAD+D///+jAwAAAMD/BwAA4J/w////RwAAAAAAvwQAAPD///3//wcAAAAAAB4YAAD4/+/7//8HAAAAAAAcAAAA/P/fD///AwAAAAAAGBEAAPz/3x9+PgAAAAAAALhRAQD8/78PPDwAAAAAAACAAwAA/P+/Awx4AAAAAAAAAAIAAPz//wAIeAAAAAAAAACkAwD4//8DCCAAAAAAAAAA8AcA8P//AxAIEAAAAAAAAPA/AAD4/wEAFAIAAAAAAADwPwAA+P8AAIgzAAAAAAAA+P8AAPh/AACQjQAAAAAAAPj/BwDwPwAAMAgPAAAAAADw/w8A4D8AAMAADgAAAAAA8P8HAOA/AAAABBAAAAAAAOD/AwDgPwIAAMAFAAAAAADg/wMA8D8CAADwDAAAAAAAgP8DAPAfAwAA+A8AAAAAAID/AQDgDwEAAP4fAAAAAACA/wAA4B8BAAD/PwAAAAAAgH8AAOAPAAAA/z8AAAAAAIA/AADABwAAAP5/AAAAAACAHwAAwAMAAAAePwAAAAAAwA8AAAAAAAAAAD4AAAAAAMAPAAAAAAAAAAAUQAAAAADAAwAAAAAAAAAACEAAAAAAwAEAAAAAAAAAAAAQAAAAAOAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAQAAAAAAAAAA4AQAAAAAAAAAAAAAAAAAAIABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAIABABAAAAAAAAAAEAAACQ//H//38AAAAAAOADAPD////+////HwCA//H/AwD8/////////wcA////HwDg//////////8DAPD//x/kwP//////////AQD8////9////////////wf//////////////////////////////////////////w=='
+let landBits: Uint8Array | null = null
+const isLand = (lat: number, lon: number) => {
+  if (!landBits) landBits = Uint8Array.from(atob(LAND_B64), (ch) => ch.charCodeAt(0))
+  const x = Math.min(127, Math.floor(((lon + Math.PI) / (2 * Math.PI)) * 128))
+  const y = Math.min(63, Math.floor(((Math.PI / 2 - lat) / Math.PI) * 64))
+  const i = y * 128 + x
+  return (landBits[i >> 3] >> (i & 7)) & 1
+}
+
+/** k points spread evenly over the sphere (a Fibonacci lattice) */
+const fibonacci = (k: number) => {
+  const pts: { x: number; y: number; z: number; lat: number; lon: number }[] = []
+  const g = Math.PI * (3 - Math.sqrt(5))
+  for (let i = 0; i < k; i++) {
+    const y = 1 - ((i + 0.5) / k) * 2
+    const r = Math.sqrt(1 - y * y)
+    const th = g * i
+    const x = Math.cos(th) * r, z = Math.sin(th) * r
+    pts.push({ x, y, z, lat: Math.asin(y), lon: Math.atan2(x, z) })
+  }
+  return pts
+}
+
 type Pt = { x: number; y: number }
 type P3 = { x: number; y: number; z: number }
 
@@ -26,9 +56,10 @@ type P3 = { x: number; y: number; z: number }
  * colour are what the canvas draws with, so the look and theme stay in step
  * with the CSS.
  */
-export function PixelGreeting({ base, greetings, className = '' }: {
+export function PixelGreeting({ base, greetings, look: lookProp = 'wire', className = '' }: {
   base: string
   greetings: readonly string[]
+  look?: GlobeLook | 'cycle'
   className?: string
 }) {
   const cellRef = useRef<HTMLDivElement>(null)
@@ -73,7 +104,16 @@ export function PixelGreeting({ base, greetings, className = '' }: {
 
     /** The globe's dots: along 5 latitude rings and 12 meridians, spaced
         evenly by length, as many as the text has */
-    const makeSphere = (n: number): P3[] => {
+    const makeSphere = (n: number, look: GlobeLook): P3[] => {
+      if (look === 'dots') return fibonacci(n).sort((a, b) => a.x - b.x)
+      if (look === 'land') {
+        // land is about 29% of the surface: lay a finer lattice and keep the
+        // points on land, then thin them to exactly n
+        const land = fibonacci(Math.round(n * 3.6)).filter((p) => isLand(p.lat, p.lon))
+        const out: P3[] = []
+        for (let i = 0; i < n; i++) out.push(land[Math.floor((i * land.length) / n)])
+        return out.sort((a, b) => a.x - b.x)
+      }
       const lats = [-60, -30, 0, 30, 60].map((d) => (d * Math.PI) / 180)
       const mers = Array.from({ length: 12 }, (_, i) => (i * Math.PI) / 6)
       // each ring's length is cos(lat)·2π; each meridian (pole to pole) is π
@@ -107,6 +147,9 @@ export function PixelGreeting({ base, greetings, className = '' }: {
     let from: Pt[] = []                     // where each dot was when the morph began
     let start = 0                           // when the morph began
     let raf = 0
+    let spun = false
+    let lookIdx = lookProp === 'cycle' ? -1 : LOOKS.indexOf(lookProp)
+    const look = () => LOOKS[Math.max(0, lookIdx)]
     const t0 = performance.now()
 
     const fit = () => {
@@ -125,7 +168,7 @@ export function PixelGreeting({ base, greetings, className = '' }: {
           if (img[(y * W + x) * 4 + 3] > 110) dots.push({ x, y })
         }
       }
-      sphere = makeSphere(Math.max(dots.length, 1))
+      sphere = makeSphere(Math.max(dots.length, 1), look())
       pos = dots.map((d) => ({ ...d }))
       from = pos.map((p) => ({ ...p }))
     }
@@ -183,6 +226,16 @@ export function PixelGreeting({ base, greetings, className = '' }: {
         ctx.fill()
       }
 
+      // a faint rim, so the dotted looks read as a ball
+      if (look() !== 'wire' && toward > 0.02) {
+        ctx.globalAlpha = 0.22 * toward
+        ctx.strokeStyle = ink
+        ctx.lineWidth = Math.max(1, dpr)
+        ctx.beginPath()
+        ctx.arc(W / 2, H / 2, radius(), 0, Math.PI * 2)
+        ctx.stroke()
+      }
+
       // the dots
       const dotsAlpha = mode === 'globe' ? Math.min(1, t / 0.12) : 1 - Math.max(0, (t - 0.88) / 0.12)
       ctx.fillStyle = ink
@@ -211,6 +264,9 @@ export function PixelGreeting({ base, greetings, className = '' }: {
       }
       ctx.globalAlpha = 1
 
+      // the rows behind come in once the globe has fully formed
+      if (mode === 'globe' && t >= 1 && !spun) { spun = true; cell.classList.add('is-spun') }
+
       // keep spinning while it's a globe; stop once it's text again
       if (mode === 'globe' || t < 1) raf = requestAnimationFrame(frame)
       else {
@@ -223,6 +279,11 @@ export function PixelGreeting({ base, greetings, className = '' }: {
     const go = (to: 'text' | 'globe') => {
       if (to === mode) return
       mode = to
+      if (to === 'globe' && lookProp === 'cycle') {
+        lookIdx = (lookIdx + 1) % LOOKS.length
+        sphere = makeSphere(Math.max(dots.length, 1), look())
+      }
+      if (to === 'text') { spun = false; cell.classList.remove('is-spun') }
       from = pos.map((p) => ({ ...p }))
       start = performance.now()
       cell.classList.toggle('is-globe', to === 'globe')
@@ -268,7 +329,7 @@ export function PixelGreeting({ base, greetings, className = '' }: {
       cell.removeEventListener('mouseleave', leave)
       cell.removeEventListener('transitionend', recolour)
     }
-  }, [base])
+  }, [base, lookProp])
 
   // the rows behind the globe: each starts at a different greeting, and
   // every other row runs the other way
