@@ -7,7 +7,7 @@ import './Intro1.css'
 
 import { PixelGreeting } from './PixelGreeting'
 
-/* What "Hello world!" dissolves through while the cell is hovered or lit */
+/* The greeting in other languages, for the rows that scroll behind the globe */
 const GREETINGS = [
   'Xin chào thế giới!',
   '¡Hola, mundo!',
@@ -16,6 +16,13 @@ const GREETINGS = [
   '안녕, 세상!',
   'Hallo Welt!',
   'Ciao mondo!',
+  'Olá, mundo!',
+  '你好，世界!',
+  'Kumusta, mundo!',
+  'Привет, мир!',
+  'Γεια σου κόσμε!',
+  'नमस्ते दुनिया!',
+  'Hej världen!',
 ]
 
 export interface Intro1Props {
