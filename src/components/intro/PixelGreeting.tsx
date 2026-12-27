@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 
 /* Timing */
 const MORPH = 1300          // ms, text → globe or globe → text
@@ -147,7 +147,6 @@ export function PixelGreeting({ base, greetings, look: lookProp = 'wire', classN
     let from: Pt[] = []                     // where each dot was when the morph began
     let start = 0                           // when the morph began
     let raf = 0
-    let spun = false
     let lookIdx = lookProp === 'cycle' ? -1 : LOOKS.indexOf(lookProp)
     const look = () => LOOKS[Math.max(0, lookIdx)]
     const t0 = performance.now()
@@ -264,9 +263,6 @@ export function PixelGreeting({ base, greetings, look: lookProp = 'wire', classN
       }
       ctx.globalAlpha = 1
 
-      // the rows behind come in once the globe has fully formed
-      if (mode === 'globe' && t >= 1 && !spun) { spun = true; cell.classList.add('is-spun') }
-
       // keep spinning while it's a globe; stop once it's text again
       if (mode === 'globe' || t < 1) raf = requestAnimationFrame(frame)
       else {
@@ -283,7 +279,6 @@ export function PixelGreeting({ base, greetings, look: lookProp = 'wire', classN
         lookIdx = (lookIdx + 1) % LOOKS.length
         sphere = makeSphere(Math.max(dots.length, 1), look())
       }
-      if (to === 'text') { spun = false; cell.classList.remove('is-spun') }
       from = pos.map((p) => ({ ...p }))
       start = performance.now()
       cell.classList.toggle('is-globe', to === 'globe')
@@ -345,7 +340,7 @@ export function PixelGreeting({ base, greetings, look: lookProp = 'wire', classN
       <span ref={textRef} className="pg-text">{base}</span>
       <div className="pg-rows" aria-hidden="true">
         {rows.map((row, r) => (
-          <div key={r} className={`pg-row${r % 2 ? ' is-rev' : ''}`}>
+          <div key={r} className={`pg-row${r % 2 ? ' is-rev' : ''}`} style={{ '--r': r } as CSSProperties}>
             <div className="pg-track" style={{ animationDuration: `${34 + r * 6}s` }}>
               {row.map((g, i) => <span key={i}>{g}</span>)}
             </div>
