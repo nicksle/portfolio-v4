@@ -94,9 +94,10 @@
 }
 
 /* Rows of the greeting in other languages, behind the globe: faint, each
-   row scrolling the other way from the one above. They fade in only once
-   the globe has formed (.is-spun, set by PixelGreeting), and out as soon
-   as it starts turning back into text. */
+   row scrolling the other way from the one above. They come in during the
+   morph (.is-globe, set by PixelGreeting): row by row, each sliding in from
+   the side it scrolls from, so they're settled as the globe forms. They
+   fade straight out when it turns back into text. */
 .pixel-greeting > .pg-rows {
   position: absolute;
   inset: 0;
@@ -113,7 +114,21 @@
   color: var(--color-active, #ffffff);
   line-height: 1;
 }
-.pixel-greeting.is-spun > .pg-rows { opacity: 0.28; transition-duration: 0.9s; }
+.pixel-greeting.is-globe > .pg-rows { opacity: 0.28; transition-duration: 0.3s; }
+.pixel-greeting .pg-row {
+  opacity: 0;
+  transform: translateX(calc(var(--dir, 1) * 3em));
+  filter: blur(3px);
+  transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+}
+.pixel-greeting .pg-row.is-rev { --dir: -1; }
+.pixel-greeting.is-globe .pg-row {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: opacity 0.7s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+  transition-delay: calc(0.2s + var(--r, 0) * 0.14s);
+}
 .pixel-greeting .pg-row { overflow: hidden; white-space: nowrap; }
 .pixel-greeting .pg-track {
   display: inline-flex;
@@ -121,12 +136,13 @@
   animation: pg-left 40s linear infinite;
   animation-play-state: paused;
 }
-.pixel-greeting.is-spun .pg-track { animation-play-state: running; }
+.pixel-greeting.is-globe .pg-track { animation-play-state: running; }
 .pixel-greeting .pg-row.is-rev .pg-track { animation-name: pg-right; }
 @keyframes pg-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes pg-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) {
   .pixel-greeting .pg-track { animation: none; }
+  .pixel-greeting .pg-row { transform: none; filter: none; }
 }
 
 .blank-r2-c5 {
