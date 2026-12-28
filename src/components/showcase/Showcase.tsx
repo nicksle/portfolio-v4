@@ -1,5 +1,5 @@
 import { scrollSlow } from '@/lib/scrollSlow'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { LayeredLogo } from '../intro/LayeredLogo'
 import { useGlassPointer } from '../intro/glass/useGlassPointer'
@@ -219,6 +219,76 @@ function useWheel(colRef: React.RefObject<HTMLDivElement | null>, seconds: numbe
   }, [colRef, seconds, on])
 }
 
+/**
+ * Glass at the carousel's ends, in place of a fade: near each end the
+ * tiles bend as if seen through the thick edge of a pane of glass. What's
+ * there is drawn from further in and squeezed toward the edge, bowed a
+ * little sideways, and softened, so a tile slides into the glass and is
+ * gone rather than fading out. Ends are top and bottom on the desktop
+ * column, left and right on the phone strip.
+ *
+ * It is an SVG filter on the track: a displacement map, made here to the
+ * track's size (red and green move each pixel, blue says how much to
+ * soften it), redrawn when the size changes.
+ */
+function useEdgeGlass(trackRef: React.RefObject<HTMLDivElement | null>, svgRef: React.RefObject<SVGSVGElement | null>) {
+  useEffect(() => {
+    const track = trackRef.current, svg = svgRef.current
+    if (!track || !svg) return
+    const draw = () => {
+      const w = Math.max(1, Math.round(track.offsetWidth)), h = Math.max(1, Math.round(track.offsetHeight))
+      const across = w > h * 1.6                 // the phone strip runs sideways
+      const len = across ? w : h, side = across ? h : w
+      const band = Math.min(len * 0.2, 170)      // how deep the glass reaches in
+      const scale = band * 1.2                   // twice the most a pixel moves
+      // drawn at twice the size, so the bend is smooth on sharp screens, and
+      // with a margin all round: tilted tiles reach past the track's box
+      const P = 96
+      const k = 2, W2 = (w + 2 * P) * k, H2 = (h + 2 * P) * k
+      const c = document.createElement('canvas')
+      c.width = W2
+      c.height = H2
+      const g = c.getContext('2d')!
+      const img = g.createImageData(W2, H2)
+      const d = img.data
+      for (let y = 0; y < H2; y++) {
+        for (let x = 0; x < W2; x++) {
+          const a = ((across ? x : y) + 0.5) / k - P   // along the carousel
+          const b = ((across ? y : x) + 0.5) / k - P   // across it
+          const fromStart = a, fromEnd = len - a
+          const near = Math.max(0, Math.min(fromStart, fromEnd))
+          const inward = fromStart < fromEnd ? 1 : -1
+          const e = near < band ? Math.pow(1 - near / band, 2) : 0
+          // along: sample from further in, so the edge holds a squeezed view
+          const oa = inward * band * 0.45 * e
+          // across: sample nearer the middle, a gentle bow
+          const ob = -(b - side / 2) * 0.1 * e
+          const ox = across ? oa : ob, oy = across ? ob : oa
+          const i = (y * W2 + x) * 4
+          d[i] = Math.round(128 + (ox / scale) * 255)
+          d[i + 1] = Math.round(128 + (oy / scale) * 255)
+          d[i + 2] = Math.round(Math.min(1, e * 2.2) * 255)
+          d[i + 3] = 255
+        }
+      }
+      g.putImageData(img, 0, 0)
+      const f = svg.querySelector('filter')!
+      for (const el of [f, ...svg.querySelectorAll('feImage')]) {
+        el.setAttribute('x', String(-P))
+        el.setAttribute('y', String(-P))
+        el.setAttribute('width', String(w + 2 * P))
+        el.setAttribute('height', String(h + 2 * P))
+      }
+      svg.querySelector('feImage')!.setAttribute('href', c.toDataURL())
+      svg.querySelector('feDisplacementMap')!.setAttribute('scale', String(scale))
+    }
+    draw()
+    const ro = new ResizeObserver(draw)
+    ro.observe(track)
+    return () => ro.disconnect()
+  }, [trackRef, svgRef])
+}
+
 /** The column's motion: the wheel, or ?carousel=arc for the earlier one (a straight scroll bent onto a curve) */
 const CAROUSEL: 'wheel' | 'arc' =
   new URLSearchParams(window.location.search).get('carousel') === 'arc' ? 'arc' : 'wheel'
@@ -228,9 +298,27 @@ function Column({ items, seconds }: { items: ShowcaseItem[]; seconds: number }) 
   const wheel = CAROUSEL === 'wheel'
   useArc(colRef, !wheel)
   useWheel(colRef, seconds, wheel)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const glassRef = useRef<SVGSVGElement>(null)
+  const glassId = `sc-edge-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  useEdgeGlass(trackRef, glassRef)
   return (
-    <div ref={colRef} className="sc-col" data-wheel={wheel || undefined} style={{ '--sc-duration': `${seconds}s`, '--arc-max': `${ARC_MAX}px` } as CSSProperties}>
-      <div className="sc-track">
+    <div ref={colRef} className="sc-col sc-col--glass" data-wheel={wheel || undefined} style={{ '--sc-duration': `${seconds}s`, '--arc-max': `${ARC_MAX}px` } as CSSProperties}>
+      <svg ref={glassRef} className="sc-edge-glass" aria-hidden="true" width="0" height="0">
+        <filter id={glassId} filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+          <feImage result="map" preserveAspectRatio="none" />
+          <feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" result="bent" />
+          <feGaussianBlur in="bent" stdDeviation="2" result="soft" />
+          <feColorMatrix in="map" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="where" />
+          <feComposite in="soft" in2="where" operator="in" result="softEdge" />
+          <feComposite in="bent" in2="where" operator="out" result="sharpMiddle" />
+          <feMerge>
+            <feMergeNode in="sharpMiddle" />
+            <feMergeNode in="softEdge" />
+          </feMerge>
+        </filter>
+      </svg>
+      <div ref={trackRef} className="sc-track" style={{ filter: `url(#${glassId})` }}>
         <div className="sc-set">
           {items.map((item) => <Tile key={item.id} item={item} />)}
         </div>
