@@ -16,11 +16,20 @@ import miseEvents from '@/assets/showcase/mise/events.mp4'
 import miseEventsPoster from '@/assets/showcase/mise/events-poster.webp'
 import miseStaff from '@/assets/showcase/mise/staff.mp4'
 import miseStaffPoster from '@/assets/showcase/mise/staff-poster.webp'
-import shotHiviz from '@/assets/showcase/hiviz.svg'
-import shotSummers from '@/assets/showcase/summers.svg'
-import shotDmn from '@/assets/showcase/dmn.svg'
-import shotDepth from '@/assets/showcase/depth.svg'
-import shotIching from '@/assets/showcase/iching.svg'
+import summersReveal from '@/assets/showcase/summers/reveal.mp4'
+import summersRevealPoster from '@/assets/showcase/summers/reveal-poster.webp'
+import summersWordmark from '@/assets/showcase/summers/wordmark.webp'
+import summersLockups from '@/assets/showcase/summers/lockups.webp'
+import summersColorType from '@/assets/showcase/summers/colortype.webp'
+import summersSocials from '@/assets/showcase/summers/socials.webp'
+import summersTile from '@/assets/showcase/summers/tile.webp'
+import javierTour from '@/assets/showcase/javier/tour.mp4'
+import javierTourPoster from '@/assets/showcase/javier/tour-poster.webp'
+import javierPhone from '@/assets/showcase/javier/phone.mp4'
+import javierPhonePoster from '@/assets/showcase/javier/phone-poster.webp'
+import javierHomes from '@/assets/showcase/javier/still-0.webp'
+import javierIn from '@/assets/showcase/javier/still-2.webp'
+import javierWinter from '@/assets/showcase/javier/still-5.webp'
 import shotTandaNux from '@/assets/showcase/tanda-nux.svg'
 import shotTandaDs from '@/assets/showcase/tanda-ds.svg'
 import shotPlug from '@/assets/showcase/plug.svg'
@@ -80,7 +89,7 @@ export const WORK: WorkEntry[] = [
     wins: [
       { figure: '0→1', text: "Took Mise from first sketch to a working floor-management tool on Square's APIs" },
       { figure: 'XX', text: 'Independent projects designed and shipped end to end' },
-      { figure: 'XX', text: 'Live visual sets run on hiViz at Hard Reset' },
+      { figure: 'XX', text: 'Brands and sites made for clients in San Francisco' },
     ],
     color: '163 102 255',
     gallery: [
@@ -89,11 +98,10 @@ export const WORK: WorkEntry[] = [
       { src: miseMenus, poster: miseMenusPoster, caption: 'Mise · Menus synced from Square' },
       { src: miseEvents, poster: miseEventsPoster, caption: 'Mise · Private events pipeline' },
       { src: miseStaff, poster: miseStaffPoster, caption: 'Mise · Staff board on the phone' },
-      { src: shotHiviz, caption: 'hiViz' },
-      { src: shotSummers, caption: 'SUMMERS' },
-      { src: shotDmn, caption: 'DMN TWINK' },
-      { src: shotDepth, caption: 'Depth Charge' },
-      { src: shotIching, caption: 'I Ching' },
+      { src: summersReveal, poster: summersRevealPoster, caption: 'SUMMERS · The animated logo' },
+      { src: summersLockups, caption: 'SUMMERS · Lockups' },
+      { src: javierTour, poster: javierTourPoster, caption: 'HOMES by Javier · The spreads' },
+      { src: javierWinter, caption: 'HOMES by Javier · This month in HOME' },
     ],
     projects: [
       {
@@ -115,43 +123,37 @@ export const WORK: WorkEntry[] = [
         },
       },
       {
-        id: 'hiviz', title: 'hiViz', tag: 'Motion · Live visuals', media: shotHiviz,
+        id: 'summers', title: 'SUMMERS', tag: 'Brand · DJ identity', media: summersTile,
         quick: {
-          meta: 'Design and build · 2026 · WebGL, React',
-          body: ['A layer engine for live club visuals, built for Hard Reset and played from a laptop during sets.', 'Placeholder: a line on what makes it different and where it has played.'],
-          media: [{ src: shotHiviz, caption: 'hiViz' }],
+          meta: 'Brand identity · 2026 · Figma, SVG, CSS animation',
+          body: [
+            'A brand for the DJ SUMMERS: chunky block letters in sun yellow on pool blue, with a flamingo rising out of the U.',
+            'The kit covers the wordmark, a stacked lockup with a sunset tile, a round short mark, colors and type, and templates for gig posts and mix covers. The logo animates in: the blocks carve open into letters and the flamingo pops up.',
+          ],
+          media: [
+            { src: summersReveal, poster: summersRevealPoster, caption: 'The animated logo' },
+            { src: summersWordmark, caption: 'The wordmark' },
+            { src: summersLockups, caption: 'Stacked lockup and color versions' },
+            { src: summersColorType, caption: 'Colors and type' },
+            { src: summersSocials, caption: 'Gig post and mix cover templates' },
+          ],
         },
       },
       {
-        id: 'summers', title: 'SUMMERS', tag: 'Brand · DJ identity', media: shotSummers,
+        id: 'javier', title: 'Homes by Javier', tag: 'Web · Realtor site', media: javierHomes,
         quick: {
-          meta: 'Brand identity · 2026 · Figma, After Effects',
-          body: ['A logo and animated wordmark reveal for the DJ SUMMERS.', 'Placeholder: the idea behind the mark.'],
-          media: [{ src: shotSummers, caption: 'SUMMERS' }],
-        },
-      },
-      {
-        id: 'dmn', title: 'DMN TWINK', tag: 'Brand · Wordmark reveal', media: shotDmn,
-        quick: {
-          meta: 'Brand identity · 2026 · Figma, After Effects',
-          body: ['A wordmark and its animated reveal for the DJ DMN TWINK.', 'Placeholder: the idea behind the mark.'],
-          media: [{ src: shotDmn, caption: 'DMN TWINK' }],
-        },
-      },
-      {
-        id: 'depth', title: 'Depth Charge', tag: 'Product · 3D photo', media: shotDepth,
-        quick: {
-          meta: 'Product design and build · 2026 · WebGL',
-          body: ['Turns club photos into 3D-ish parallax images with motion, ready to post.', 'Placeholder: where it is now.'],
-          media: [{ src: shotDepth, caption: 'Depth Charge' }],
-        },
-      },
-      {
-        id: 'iching', title: 'I Ching', tag: 'App · iOS ritual', media: shotIching,
-        quick: {
-          meta: 'Product design and build · 2026 · SwiftUI',
-          body: ['An I Ching app built around the ritual of casting and keeping a journal of readings.', 'Placeholder: where it is now.'],
-          media: [{ src: shotIching, caption: 'I Ching' }],
+          meta: 'Brand and web · 2026 · HTML, CSS, JavaScript',
+          body: [
+            'A website and brand for Javier Rodriguez, a San Francisco real estate agent, set like a magazine: one big word over a photograph per screen, from Homes and (By) to (In), (Out) and (Around).',
+            'Photographs are dealt in like cards when it opens. Each spread covers one part of his work, from buying and selling to neighborhood guides and his monthly issue of HOME.',
+          ],
+          media: [
+            { src: javierTour, poster: javierTourPoster, caption: 'Paging through the spreads' },
+            { src: javierHomes, caption: 'Homes, the opening spread' },
+            { src: javierIn, caption: '(In): buying' },
+            { src: javierWinter, caption: 'This month in HOME' },
+            { src: javierPhone, poster: javierPhonePoster, caption: 'On the phone' },
+          ],
         },
       },
       {
@@ -160,14 +162,6 @@ export const WORK: WorkEntry[] = [
           meta: 'Web design and build · 2026 · React',
           body: ['A website for Parasol at Cafe Flore in the Castro.', 'Placeholder: what it does and a link.'],
           media: [{ caption: 'Placeholder · Parasol site' }],
-        },
-      },
-      {
-        id: 'javier', title: 'Homes by Javier', tag: 'Web · Realtor site',
-        quick: {
-          meta: 'Brand and web · 2026 · React',
-          body: ['A website and brand direction for Javier Rodriguez, a San Francisco real estate agent.', 'Placeholder: what it does and a link.'],
-          media: [{ caption: 'Placeholder · Realtor site' }],
         },
       },
     ],
