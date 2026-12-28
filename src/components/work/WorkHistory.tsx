@@ -6,6 +6,7 @@ import type { WorkEntry } from '@/data/work'
 import { useGlassPointer } from '../intro/glass/useGlassPointer'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import { scrollSlow } from '@/lib/scrollSlow'
+import { InViewVideo } from '../media/InViewVideo'
 import './WorkHistory.css'
 
 /**
@@ -750,8 +751,8 @@ export function EntryGallery({ slides, playing }: { slides: { src?: string; post
               <div className={`sh-plate${sl.src ? '' : ' sh-plate-empty'}`}>
                 {sl.src
                   ? /\.(mp4|webm)$/i.test(sl.src)
-                    ? <video src={sl.src} poster={sl.poster} autoPlay muted loop playsInline preload="metadata" />
-                    : <img src={sl.src} alt="" />
+                    ? <InViewVideo src={sl.src} poster={sl.poster} />
+                    : <img src={sl.src} alt="" loading="lazy" decoding="async" />
                   : <span>Image TBD</span>}
               </div>
               <figcaption>

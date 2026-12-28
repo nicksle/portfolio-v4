@@ -1,3 +1,4 @@
+import { InViewVideo } from '../media/InViewVideo'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
@@ -166,28 +167,13 @@ function Thumb({ p }: { p: WorkProject }) {
  */
 function QlMosaic({ slides }: { slides: { src?: string; poster?: string; caption: string }[] }) {
   const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const host = ref.current
-    if (!host) return
-    const vids = [...host.querySelectorAll('video')]
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const io = new IntersectionObserver((es) => {
-      for (const e of es) {
-        const v = e.target as HTMLVideoElement
-        if (e.isIntersecting) v.play().catch(() => {})
-        else v.pause()
-      }
-    }, { threshold: 0.35 })   // the viewport, clipped by whichever column scrolls
-    vids.forEach((v) => io.observe(v))
-    return () => { io.disconnect(); vids.forEach((v) => v.pause()) }
-  }, [slides])
   return (
     <div ref={ref} className={`ql-mosaic${slides.length === 1 ? ' is-single' : ''}`}>
       {slides.map((m, i) => (
         <figure key={i} className="ql-piece">
           <span className="ql-piece-media">
             {isVideo(m.src)
-              ? <video src={m.src} poster={m.poster} muted loop playsInline preload="metadata" aria-label={m.caption} />
+              ? <InViewVideo src={m.src!} poster={m.poster} label={m.caption} />
               : m.src ? <img src={m.src} alt={m.caption} loading="lazy" /> : <span className="wc-empty">{m.caption}</span>}
           </span>
           <figcaption className="ql-piece-cap"><span>{pad2(i + 1)}</span>{m.caption}</figcaption>

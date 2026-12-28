@@ -72,7 +72,7 @@ export function Intro1({ onNext, onLogoHover }: Intro1Props) {
       <div className="grid-cell text-r3">
         <div className="text-r3-content">
           <span>
-            My names Nick<span className="asterisk">*</span>
+            My name’s Nick<span className="asterisk">*</span>
           </span>
           <span className="subtitle-text">*Nicholas Nhan-Vinh Le</span>
         </div>

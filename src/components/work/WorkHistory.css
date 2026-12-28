@@ -787,3 +787,10 @@ html[data-docked] .wh-frame { width: var(--site-w); max-width: none; }
 }
 /* read aloud, not shown: the arrows say it visually */
 .wh-step .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Touch screens: dots spaced out so each one's tap area (the ::after) is at
+   least 24×32 px without overlapping its neighbours */
+@media (pointer: coarse) {
+  .sh-dots { gap: 16px; }
+  .sh-dots button::after { inset: -12px -8px; }
+}
