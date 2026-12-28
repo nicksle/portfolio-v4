@@ -144,10 +144,21 @@ function Thumb({ p }: { p: WorkProject }) {
         v.pause()
       }
     }
-    // touch: play while most of the tile is on screen
-    const io = new IntersectionObserver(([e]) => (e.intersectionRatio >= 0.6 ? start() : stop()), { threshold: [0, 0.6, 1] })
-    io.observe(box)
-    return () => { io.disconnect(); v.pause() }
+    // touch: the thumb on the card is the hover. Plays while it's pressed;
+    // lifting it, or scrolling away (which cancels the press), stops it.
+    // Nothing plays on its own, so a column of cards never runs at once.
+    const down = (e: PointerEvent) => { if (e.pointerType !== 'mouse') start() }
+    host.addEventListener('pointerdown', down)
+    host.addEventListener('pointerup', stop)
+    host.addEventListener('pointercancel', stop)
+    host.addEventListener('pointerleave', stop)
+    return () => {
+      host.removeEventListener('pointerdown', down)
+      host.removeEventListener('pointerup', stop)
+      host.removeEventListener('pointercancel', stop)
+      host.removeEventListener('pointerleave', stop)
+      v.pause()
+    }
   }, [clip])
 
   if (!p.media) return <span className="wc-empty">Image TBD</span>

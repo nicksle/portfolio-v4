@@ -253,3 +253,9 @@
 
 /* while a Quick look is open, the frame's previous / next bar steps aside */
 .wh-frame:has(.ql) .wh-step { visibility: hidden; }
+
+/* Touch: pressing a card plays its clip, so a long press mustn't select
+   text or pop the phone's image menu */
+@media (hover: none) {
+  .wc button:has(.wc-thumb.has-clip) { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+}
