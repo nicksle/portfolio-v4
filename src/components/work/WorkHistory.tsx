@@ -380,6 +380,16 @@ export function PinnedTabs({
     }
   }
 
+  /* Another part of the page can open a tab (the intro's domain cell opens
+     Gemini Moon's) */
+  const goRef = useRef(go)
+  goRef.current = go
+  useEffect(() => {
+    const h = (e: Event) => goRef.current(Number((e as CustomEvent).detail) || 0)
+    window.addEventListener('work:open-tab', h)
+    return () => window.removeEventListener('work:open-tab', h)
+  }, [])
+
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>, n: number) => {
     const next = e.key === 'ArrowRight' ? n + 1 : e.key === 'ArrowLeft' ? n - 1 : -1
     if (next < 0 || next >= tabs.length) return

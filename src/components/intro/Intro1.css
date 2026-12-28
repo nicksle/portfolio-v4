@@ -781,3 +781,29 @@
 .intro-sequence:not(.is-mobile) .intro1-section .text-island:last-child { transform: translate(0, calc(-50% + 76px)); }
 .intro-sequence:not(.is-mobile) .intro1-section .text-r4:is(:hover, .is-lit) .text-island:first-child { transform: translate(0, calc(-50% - 100%)); }
 .intro-sequence:not(.is-mobile) .intro1-section .text-r4:is(:hover, .is-lit) .text-island:last-child { transform: translate(0, -50%); }
+
+/* nkle.design ↔ gemini.moon: the word lifts and the line under it comes up,
+   as in "My name's Nick" */
+.text-r1 { overflow: hidden; }
+.text-r1:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.text-r1-content { display: flex; flex-direction: column; align-items: center; position: relative; width: 100%; }
+.text-r1-content > .glitch-swap { transition: transform 0.3s ease; }
+.text-r1.is-studio .text-r1-content > .glitch-swap { transform: translateY(-16px); }
+.text-r1 .subtitle-text {
+  font-family: var(--font-family-subtitle);
+  font-size: var(--font-size-subtitle);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-secondary);
+  line-height: 1.2;
+  position: absolute;
+  left: 50%;
+  bottom: -50px;
+  transform: translateX(-50%);
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.3s ease, bottom 0.3s ease;
+}
+.text-r1.is-studio .subtitle-text { opacity: 1; bottom: -14px; }
+/* phones: the cell is too small for the line; the word alone glitches */
+.is-mobile .text-r1 .subtitle-text { display: none; }
+.is-mobile .text-r1.is-studio .text-r1-content > .glitch-swap { transform: none; }

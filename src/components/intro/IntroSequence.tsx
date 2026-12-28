@@ -435,6 +435,27 @@ export function IntroSequence({ onEnter, onBack, onWork, inCase = false, onCaseB
     setPhase('intro2')
     onBack?.()
   }
+  /* The domain cell ("gemini.moon" on hover) asks for the studio's work:
+     go on to the work page as Work does, then open its tab, the first */
+  const studioRef = useRef<() => void>(() => {})
+  useEffect(() => {
+    const h = () => studioRef.current()
+    window.addEventListener('intro:studio', h)
+    return () => window.removeEventListener('intro:studio', h)
+  }, [])
+  const openStudioTab = () => {
+    let tries = 0
+    const wait = () => {
+      if (document.querySelector('.work-history') || tries > 30) {
+        window.setTimeout(() => window.dispatchEvent(new CustomEvent('work:open-tab', { detail: 0 })), 650)
+        return
+      }
+      tries++
+      window.setTimeout(wait, 100)
+    }
+    wait()
+  }
+  studioRef.current = () => { enter(); openStudioTab() }
   /* Work in the docked header: down to the work history */
   /* (lands with the frame at its pin, the first tab at its start) */
   /* Work in the docked header: up to the headline (from a case study, the
@@ -474,6 +495,7 @@ export function IntroSequence({ onEnter, onBack, onWork, inCase = false, onCaseB
       setMobileDocked(true)
       onEnter?.()
     }
+    studioRef.current = () => { dock(); openStudioTab() }
     const undock = () => {
       frameTopBefore.current = frameTop()
       window.scrollTo(0, 0)

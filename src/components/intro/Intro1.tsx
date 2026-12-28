@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from 'react'
 import { LayeredLogo } from './LayeredLogo'
+import { GlitchSwap } from './GlitchSwap'
 import Nick01 from '@/assets/intro/nick/nick-01.webp'
 import Nick02 from '@/assets/intro/nick/nick-02.webp'
 import Island from '@/assets/intro/macscreen/island.svg'
@@ -32,6 +34,50 @@ export interface Intro1Props {
   onLogoHover?: () => void
 }
 
+/**
+ * The domain cell: hover (or a tap, which lights it) glitches "nkle.design"
+ * into "gemini.moon", the studio, with a line under it. A click (on touch,
+ * a second tap) goes to the work history, open at the Gemini Moon tab.
+ */
+function StudioCell() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [on, setOn] = useState(false)
+  const litAtDown = useRef(false)
+  useEffect(() => {
+    const cell = ref.current
+    if (!cell) return
+    const obs = new MutationObserver(() => setOn(cell.matches(':hover') || cell.classList.contains('is-lit')))
+    obs.observe(cell, { attributes: true, attributeFilter: ['class'] })
+    return () => obs.disconnect()
+  }, [])
+  const open = () => window.dispatchEvent(new Event('intro:studio'))
+  return (
+    <div
+      ref={ref}
+      className={`grid-cell text-r1${on ? ' is-studio' : ''}`}
+      role="link"
+      tabIndex={0}
+      aria-label="nkle.design. Gemini Moon Studios, my studio: open its work"
+      onMouseEnter={() => setOn(true)}
+      onMouseLeave={() => setOn(ref.current?.classList.contains('is-lit') ?? false)}
+      onFocus={() => setOn(true)}
+      onBlur={() => setOn(false)}
+      onPointerDown={() => { litAtDown.current = on }}
+      onClick={(e) => {
+        // touch: the first tap only lights it; the second goes
+        if (e.nativeEvent instanceof PointerEvent && e.nativeEvent.pointerType === 'touch' && !litAtDown.current) return
+        open()
+      }}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open() } }}
+    >
+      <div className="text-r1-content">
+        <GlitchSwap from="nkle.design" to="gemini.moon" active={on} />
+        <span className="subtitle-text">My studio · Gemini Moon Studios</span>
+      </div>
+    </div>
+  )
+}
+
 export function Intro1({ onNext, onLogoHover }: Intro1Props) {
   return (
     <div className="intro1-section">
@@ -44,9 +90,7 @@ export function Intro1({ onNext, onLogoHover }: Intro1Props) {
       >
         <LayeredLogo size="large" />
       </div>
-      <div className="grid-cell text-r1">
-        <span>nkle.design</span>
-      </div>
+      <StudioCell />
 
       {/* Row 2 */}
       <PixelGreeting className="grid-cell text-r2" base="Hello world!" greetings={GREETINGS} look="land" />

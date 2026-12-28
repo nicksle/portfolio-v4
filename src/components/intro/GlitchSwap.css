@@ -1,0 +1,17 @@
+.glitch-swap {
+  display: inline-block;
+  white-space: pre;
+  --slip: 0px;
+  translate: var(--slip) 0;
+}
+/* while it glitches: a red/blue split on the whole line */
+.glitch-swap.is-glitching {
+  text-shadow: -2px 0 rgb(229 72 77 / 0.75), 2px 0 rgb(0 119 255 / 0.75);
+}
+/* a letter mid-glitch: jittered, split wider, a touch see-through */
+.glitch-swap .gs-bad {
+  display: inline-block;
+  translate: var(--dx, 0) 0;
+  text-shadow: -3px 0 rgb(229 72 77 / 0.85), 3px 0 rgb(0 119 255 / 0.85);
+  opacity: 0.9;
+}
