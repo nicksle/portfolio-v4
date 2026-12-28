@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react'
 import './GlitchSwap.css'
 
-const GLYPHS = '!<>-_\\/[]{}—=+*^?#░▒▓@$%&01'
+const GLYPHS = '/\\_-=+*<>'
 
 /**
  * Text that glitches from one string to another: each letter flickers
- * through junk glyphs, jittering sideways with a red/blue split, and locks
+ * between old, new and a stray glyph, with a faint jitter and colour split, and locks
  * into its new letter at its own random moment, so the word re-forms out
  * of order. Reverses when `active` turns off. Under reduced motion it just
  * swaps.
@@ -32,8 +32,8 @@ export function GlitchSwap({ from, to, active, className = '' }: { from: string;
     const len = Math.max(start.length, target.length)
     // each letter: when it starts breaking up, and when it locks in
     const plan = Array.from({ length: len }, () => {
-      const begin = Math.random() * 140
-      return { begin, end: begin + 180 + Math.random() * 380 }
+      const begin = Math.random() * 90
+      return { begin, end: begin + 90 + Math.random() * 200 }
     })
     const total = Math.max(...plan.map((p) => p.end))
     const t0 = performance.now()
@@ -43,7 +43,7 @@ export function GlitchSwap({ from, to, active, className = '' }: { from: string;
     const tick = (now: number) => {
       const t = now - t0
       // new junk glyphs every ~45ms, not every frame, so it reads as flicker
-      if (now - lastSwap > 45 || !junk.length) {
+      if (now - lastSwap > 60 || !junk.length) {
         junk = plan.map(() => GLYPHS[(Math.random() * GLYPHS.length) | 0])
         lastSwap = now
       }
@@ -52,14 +52,16 @@ export function GlitchSwap({ from, to, active, className = '' }: { from: string;
         const p = plan[i]
         if (t >= p.end) html += esc(target[i] ?? '')
         else if (t >= p.begin) {
-          const dx = ((Math.random() - 0.5) * 6).toFixed(1)
-          const ch = Math.random() < 0.3 ? (Math.random() < 0.5 ? start[i] : target[i]) ?? junk[i] : junk[i]
+          const dx = ((Math.random() - 0.5) * 2.4).toFixed(1)
+          // mostly the old or new letter flickering, now and then a stray glyph
+          const r = Math.random()
+          const ch = (r < 0.45 ? start[i] : r < 0.85 ? target[i] : junk[i]) ?? junk[i]
           html += `<span class="gs-bad" style="--dx:${dx}px">${esc(ch)}</span>`
         } else html += esc(start[i] ?? '')
       }
       el.innerHTML = html
       // the whole line slips sideways now and then
-      el.style.setProperty('--slip', Math.random() < 0.18 ? `${((Math.random() - 0.5) * 10).toFixed(1)}px` : '0px')
+      el.style.setProperty('--slip', Math.random() < 0.06 ? `${((Math.random() - 0.5) * 4).toFixed(1)}px` : '0px')
       if (t < total) raf.current = requestAnimationFrame(tick)
       else {
         el.textContent = target

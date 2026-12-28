@@ -36,7 +36,7 @@ export interface Intro1Props {
 
 /**
  * The domain cell: hover (or a tap, which lights it) glitches "nkle.design"
- * into "gemini.moon", the studio, with a line under it. A click (on touch,
+ * into "gemini.moon", the studio. A click (on touch,
  * a second tap) goes to the work history, open at the Gemini Moon tab.
  */
 function StudioCell() {
@@ -72,7 +72,6 @@ function StudioCell() {
     >
       <div className="text-r1-content">
         <GlitchSwap from="nkle.design" to="gemini.moon" active={on} />
-        <span className="subtitle-text">My studio · Gemini Moon Studios</span>
       </div>
     </div>
   )
