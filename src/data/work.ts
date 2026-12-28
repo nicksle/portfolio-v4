@@ -42,6 +42,14 @@ import parasolDoors from '@/assets/showcase/parasol/doors.webp'
 import parasolMosaic from '@/assets/showcase/parasol/mosaic.webp'
 import parasolPhone from '@/assets/showcase/parasol/phone.mp4'
 import parasolPhonePoster from '@/assets/showcase/parasol/phone-poster.webp'
+import hrSite from '@/assets/showcase/hardreset/site.mp4'
+import hrHero from '@/assets/showcase/hardreset/hero.webp'
+import hrBoot from '@/assets/showcase/hardreset/boot.webp'
+import hrParty from '@/assets/showcase/hardreset/party.webp'
+import hrDjs from '@/assets/showcase/hardreset/djs.webp'
+import hrAbout from '@/assets/showcase/hardreset/about.webp'
+import hrPhone from '@/assets/showcase/hardreset/phone.mp4'
+import hrPhonePoster from '@/assets/showcase/hardreset/phone-poster.webp'
 import shotTandaNux from '@/assets/showcase/tanda-nux.svg'
 import shotTandaDs from '@/assets/showcase/tanda-ds.svg'
 import shotPlug from '@/assets/showcase/plug.svg'
@@ -189,6 +197,25 @@ export const WORK: WorkEntry[] = [
             { src: parasolDoors, caption: 'Join us for: daytime, happy hour, dinner' },
             { src: parasolMosaic, caption: 'A Castro institution, revitalized' },
             { src: parasolPhone, poster: parasolPhonePoster, caption: 'On the phone' },
+          ],
+        },
+      },
+      {
+        id: 'hardreset-site', title: 'Hard Reset', tag: 'Web · Party collective site', media: hrHero,
+        quick: {
+          meta: 'Web design and build · 2026 · React Router, TypeScript',
+          body: [
+            'The website for Hard Reset, a San Francisco electronic music collective. It boots like a terminal: press Enter or the Initialize button, and the logo glitches in over falling code.',
+            'Below that, the parties as a deck of flyers, the resident DJs as trading cards, the manifesto and a sign-up for the drop list. Parties and DJs come from a small content file, and each gets its own page.',
+          ],
+          media: [
+            { src: hrSite, poster: hrHero, caption: 'Boot, then the whole page' },
+            { src: hrBoot, caption: 'The terminal boot' },
+            { src: hrHero, caption: 'The logo over falling code' },
+            { src: hrParty, caption: 'Join the Party: the flyers' },
+            { src: hrDjs, caption: 'DJs on Deck' },
+            { src: hrAbout, caption: 'The manifesto' },
+            { src: hrPhone, poster: hrPhonePoster, caption: 'On the phone' },
           ],
         },
       },
