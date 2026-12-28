@@ -108,17 +108,25 @@
 .ql {
   position: absolute;
   z-index: 6;
-  left: 0; right: 0; bottom: 0;
+  inset: 0;              /* the whole frame: it takes the tabs' place too */
   display: flex;
   flex-direction: column;
   background: var(--paper, #0b0b0e);
   color: var(--ink, #f4f1e8);
-  border-top: 1px solid var(--ink, #f4f1e8);
   overflow-y: auto;
   overscroll-behavior: contain;
-  animation: ql-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: ql-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-@keyframes ql-in { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+/* it rises from the bottom of the frame, and drops back when closed */
+@keyframes ql-in { from { translate: 0 100%; } to { translate: 0 0; } }
+@keyframes ql-out { from { translate: 0 0; } to { translate: 0 100%; } }
+.ql.is-leaving { animation: ql-out 0.45s cubic-bezier(0.5, 0, 0.75, 0) both; }
+
+/* …pushing the work history's tabs up out of view as it comes */
+.wh-frame .wh-nav { transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.wh-frame.ql-open .wh-nav { translate: 0 -100%; }
+/* coming back, they follow the panel's drop rather than race ahead of it */
+.wh-frame:has(.ql.is-leaving) .wh-nav { transition: translate 0.45s cubic-bezier(0.5, 0, 0.75, 0); }
 .ql-inner {
   flex: 1;
   display: grid;
@@ -185,10 +193,10 @@
 .ql-link:hover { background: var(--paper-lit, #15151a); }
 
 .ql-bar {
-  position: sticky; bottom: 0;
+  position: sticky; top: 0; z-index: 2;   /* the panel's own bar, across its top */
+  flex: none;
   display: flex; gap: 1px;
-  margin-top: auto;
-  border-top: 1px solid var(--ink, #f4f1e8);
+  border-bottom: 1px solid var(--ink, #f4f1e8);
   background: var(--ink, #f4f1e8);
 }
 .ql-btn {
@@ -238,7 +246,8 @@
   .ql-btn { height: 52px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ql, .ql-inner { animation: none; }
+  .ql, .ql-inner, .ql.is-leaving { animation: none; }
+  .wh-frame .wh-nav { transition: none; }
   .wc-card-media img, .wc-tile-media img { transition: none; animation: none !important; }
 }
 

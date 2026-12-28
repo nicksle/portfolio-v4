@@ -216,20 +216,45 @@ function QuickLookPanel({ host, entry, index, onClose, onStep }: {
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const frame = host?.closest('.wh-frame') as HTMLElement | null
-  const body = frame?.querySelector('.wh-body') as HTMLElement | null
+  const [leaving, setLeaving] = useState(false)
+
+  // It rises from the bottom of the frame and pushes the work history's
+  // tabs up out of view as it comes (.ql-open on the frame); closing plays
+  // that backwards (the panel drops away, the tabs come back down) and only
+  // then unmounts.
+  const close = () => {
+    if (leaving) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { onClose(); return }
+    setLeaving(true)
+    frame?.classList.remove('ql-open')
+    window.setTimeout(onClose, 460)
+  }
+  useEffect(() => {
+    if (!frame) return
+    // on a phone the frame can sit partly above the screen (the footer
+    // pulled up under it): bring its top into view, so the panel's bar shows.
+    // Phones don't turn the tabs by page scroll, so this changes nothing else.
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      const t = frame.getBoundingClientRect().top
+      if (t < 0) window.scrollBy({ top: t, behavior: 'smooth' })
+    }
+    // next frame, so the tabs' transition runs alongside the panel's rise
+    const id = requestAnimationFrame(() => frame.classList.add('ql-open'))
+    return () => { cancelAnimationFrame(id); frame.classList.remove('ql-open') }
+  }, [frame])
 
   useEffect(() => {
     if (frame) frame.scrollTop = 0      // the frame clips, but a focus jump can still scroll it
     // focus moves into the panel only for keyboard users (no ring on a click)
     if (document.activeElement && (document.activeElement as HTMLElement).matches(':focus-visible')) closeRef.current?.focus({ preventScroll: true })
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') close()
       else if (e.key === 'ArrowRight') onStep(1)
       else if (e.key === 'ArrowLeft') onStep(-1)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onClose, onStep, frame])
+  }, [onClose, onStep, frame, leaving])
 
   // keep scrolling inside the panel: the page underneath is what turns the
   // work history's tabs, so a scroll that leaked out would change the tab
@@ -269,19 +294,24 @@ function QuickLookPanel({ host, entry, index, onClose, onStep }: {
   }, [index])
 
   if (!frame) return null
-  const top = body ? body.offsetTop : 0
   const slides = q.media.length ? q.media : [{ caption: p.title }]
 
   return createPortal(
     <div
       ref={panelRef}
-      className="ql"
-      style={{ top }}
+      className={`ql${leaving ? ' is-leaving' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label={`${p.title}, quick look`}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
+      onClick={(e) => { if (e.target === e.currentTarget) close() }}
     >
+      <div className="ql-bar">
+        <button type="button" className="ql-btn" onClick={() => onStep(-1)} aria-label="Previous quick look">←</button>
+        <button type="button" className="ql-btn" onClick={() => onStep(1)} aria-label="Next quick look">→</button>
+        <button ref={closeRef} type="button" className="ql-btn ql-close" onClick={close}>
+          <span>Close</span><span aria-hidden="true">✕</span>
+        </button>
+      </div>
       <div key={index} className="ql-inner">
         <div className="ql-media">
           <QlMosaic slides={slides} />
@@ -300,13 +330,6 @@ function QuickLookPanel({ host, entry, index, onClose, onStep }: {
             </a>
           )}
         </div>
-      </div>
-      <div className="ql-bar">
-        <button type="button" className="ql-btn" onClick={() => onStep(-1)} aria-label="Previous quick look">←</button>
-        <button type="button" className="ql-btn" onClick={() => onStep(1)} aria-label="Next quick look">→</button>
-        <button ref={closeRef} type="button" className="ql-btn ql-close" onClick={onClose}>
-          <span>Close</span><span aria-hidden="true">✕</span>
-        </button>
       </div>
     </div>,
     frame,
