@@ -364,6 +364,12 @@ html[data-look='print'] .intro-sequence.glass.is-mobile .grid-cell.is-in { clip-
 /* Docked as the header: no crop marks around the bar */
 html[data-look='print'] .intro-sequence.is-docked .intro-stage::before { display: none; }
 
+/* Once a cell's contents have printed, they stay clipped a little past
+   the content box: hover extras that hang below it (the subtitles under
+   "My name's Nick" and "Welcome to my island") need the room. The cell
+   itself still clips at its edge. */
+html[data-look='print'] { --printed-clip: inset(-4px -4px -64px -4px); }
+
 /* ---------- Rules first, then content ----------
    The grid's rules (each cell's outline) and its paper are there from the
    start; only what's inside a cell prints in. So the wipes above apply to
@@ -375,7 +381,7 @@ html[data-look='print'] .intro-sequence.glass.is-mobile :is(.intro1-section, .in
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 html[data-look='print'] .view-container :is(.intro1-section, .intro2-section) > .grid-cell > * {
-  clip-path: inset(-4px);
+  clip-path: var(--printed-clip);
   transition: clip-path 0.5s cubic-bezier(0.6, 0, 0.2, 1) calc(var(--pi, 0) * 55ms);
 }
 html[data-look='print'] .view-container:is([data-phase='initial'], [data-phase='expandX'], [data-phase='expandY'], [data-phase='intro1']) .intro2-section > .grid-cell > * {
@@ -387,14 +393,14 @@ html[data-look='print'] .intro-sequence.glass.is-mobile :is(.intro1-section, .in
   transition: clip-path 0.55s cubic-bezier(0.6, 0, 0.2, 1) var(--in-delay, 0s);
 }
 html[data-look='print'] .intro-sequence.glass.is-mobile :is(.intro1-section, .intro2-section) > .grid-cell.is-in > * {
-  clip-path: inset(-4px);
+  clip-path: var(--printed-clip);
 }
 /* Panel one is already printed: as the frame opens from the logo cell, its
    cells' contents are all there (the opening frame reveals them), with no
    wipe after. Only panel two prints in as it arrives. */
 html[data-look='print'] .view-container .intro1-section > .grid-cell > *,
 html[data-look='print'] .intro-sequence.glass.is-mobile .intro1-section > .grid-cell > * {
-  clip-path: inset(-4px);
+  clip-path: var(--printed-clip);
   transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
