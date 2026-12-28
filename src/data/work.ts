@@ -190,7 +190,7 @@ export const WORK: WorkEntry[] = [
         id: 'tanda-ds', title: 'Design system', tag: 'Tokens to SwiftUI', media: shotTandaDs,
         quick: {
           meta: 'Design system · 2023–24 · Figma Variables, Tokens Studio, SwiftUI',
-          body: ['Tokens in three layers (primitive, semantic, component) set up as Figma Variables and carried into SwiftUI, so design and code shared one source.', 'Placeholder: what it made faster, and how many screens moved onto it.'],
+          body: ["As TANDA's only designer, I built the design system: tokens, a component library and docs. Design and engineering worked from one source, which made handoff simpler."],
           media: [{ src: shotTandaDs, caption: 'TANDA design system' }],
         },
       },
@@ -198,7 +198,7 @@ export const WORK: WorkEntry[] = [
         id: 'tanda-circles', title: 'Circles', tag: 'Group savings',
         quick: {
           meta: 'Product design · 2023–24 · Figma',
-          body: ['Placeholder: the group savings circles, how members join, take a position and get paid out.'],
+          body: ["A group chips in the same amount each month, and members take turns getting the full pot. The design had to make that easy to follow and easy to trust."],
           media: [{ caption: 'Placeholder · Circles screens' }],
         },
       },
@@ -222,7 +222,7 @@ export const WORK: WorkEntry[] = [
         id: 'liftoff-ds', title: 'Marketplace design system', tag: 'Tokens + ~12 components',
         quick: {
           meta: 'Design system · 2022–23 · Figma',
-          body: ['A lean system of tokens and about a dozen components that kept the four Marketplace flows consistent, and flexed between dense rep views and friendlier advertiser ones.', 'Placeholder: the component list.'],
+          body: ["A lean set of tokens and about a dozen components behind four flows. It had to be dense enough for reps and clear enough for advertisers."],
           media: [{ caption: 'Placeholder · Core components' }],
         },
       },
@@ -230,7 +230,7 @@ export const WORK: WorkEntry[] = [
         id: 'liftoff-reps', title: 'Tools for reps', tag: 'Internal tools',
         quick: {
           meta: 'Product design · 2022–23 · Figma',
-          body: ['Placeholder: the internal views reps used to build and track campaigns for advertisers before Marketplace opened up.'],
+          body: ["Marketplace shipped first as an internal tool, where reps built campaigns for advertisers. It worked well enough that advertisers later ran their own."],
           media: [{ caption: 'Placeholder · Rep tools' }],
         },
       },
@@ -254,7 +254,7 @@ export const WORK: WorkEntry[] = [
         id: 'jetfuel-onboarding', title: 'Creator onboarding', tag: 'iOS · Sign-up and profile',
         quick: {
           meta: 'Product design · 2020–22 · Figma',
-          body: ['Placeholder: how creators signed up, connected their socials and built a profile brands would book from.'],
+          body: ["Getting creators from sign-up to a profile brands want to book, showing their niche and audience."],
           media: [{ caption: 'Placeholder · Onboarding screens' }],
         },
       },
@@ -262,7 +262,7 @@ export const WORK: WorkEntry[] = [
         id: 'jetfuel-earnings', title: 'Earnings', tag: 'iOS · Payouts',
         quick: {
           meta: 'Product design · 2020–22 · Figma',
-          body: ['Placeholder: one place to see what a creator has earned across campaigns, Direct Buys and Challenges, and when it pays out.'],
+          body: ["Campaigns, Direct Buys and Challenges each pay differently. This puts all three in one place, so creators can see what they've made."],
           media: [{ caption: 'Placeholder · Earnings screens' }],
         },
       },
