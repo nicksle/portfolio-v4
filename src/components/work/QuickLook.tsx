@@ -11,8 +11,8 @@ const isVideo = (src?: string) => !!src && /\.(mp4|webm)$/i.test(src)
 
 /**
  * An entry's work, in two tiers:
- *  - the featured project, as one large card. It opens the case study when
- *    there is one, or its Quick look when there isn't (yet).
+ *  - the featured project, as one large card. It always opens its case
+ *    study (placeholder chapters until its own is written).
  *  - everything else, as a grid of smaller tiles headed "More from …",
  *    each opening its Quick look: a panel inside the frame with the media,
  *    a few sentences and the basics, without leaving the page.
@@ -23,7 +23,9 @@ export function WorkCards({ entry, onCase }: { entry: WorkEntry; onCase: (projec
   const lead = Math.max(0, entry.projects.findIndex((p) => p.featured))
   const featured = entry.projects[lead]
   const rest = entry.projects.map((p, k) => ({ p, k })).filter(({ k }) => k !== lead)
-  const hasCase = (p: WorkProject) => !!CASES[p.id]
+  // the featured project always opens a case study (placeholder chapters
+  // until its own is written); the rest only when they have one
+  const hasCase = (p: WorkProject) => !!p.featured || !!CASES[p.id]
 
   const openProject = (k: number) => {
     const p = entry.projects[k]
