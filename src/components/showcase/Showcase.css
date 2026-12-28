@@ -221,9 +221,7 @@
   z-index: 1;
   width: var(--col-w);
   overflow: hidden;
-  /* Tiles drift in and out instead of being cut at the screen edge. The
-     column uses the glass edge (useEdgeGlass) instead: only a hairline
-     fade, so the very edge isn't a hard cut */
+  /* Tiles drift in and out instead of being cut at the screen edge */
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
   animation: sc-in 0.9s var(--ease-stage) both;
@@ -241,12 +239,6 @@
   flex-direction: column;
   height: auto;
 }
-
-.sc-col.sc-col--glass {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 2.5%, #000 97.5%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 2.5%, #000 97.5%, transparent);
-}
-.sc-edge-glass { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 @keyframes sc-scroll-up {
   from { transform: translateY(0); }
@@ -337,10 +329,6 @@
     margin: 0;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  }
-  .showcase[data-layout='column'] .sc-col.sc-col--glass {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent);
   }
   .showcase[data-layout='column'] .sc-col .sc-track {
     flex-direction: row;
