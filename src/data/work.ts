@@ -36,6 +36,18 @@ export interface WorkProject {
   /** A line or two shown when the row is hovered in Featured work.
       When left out, a placeholder line shows */
   summary?: string
+  /** For work without a full case study: what the Quick look panel shows */
+  quick?: QuickLook
+}
+
+/** A Quick look: a short read for work that doesn't get a case study.
+    Media first, two or three sentences, the basics on one line. */
+export interface QuickLook {
+  /** role · year · tools, as one line */
+  meta: string
+  body: string[]
+  media: { src?: string; poster?: string; caption: string }[]
+  link?: { label: string; href: string }
 }
 
 export interface WorkEntry {
@@ -84,12 +96,80 @@ export const WORK: WorkEntry[] = [
       { src: shotIching, caption: 'I Ching' },
     ],
     projects: [
-      { id: 'mise', title: 'Mise', tag: 'Restaurant ops · 0→1', media: shotMise, featured: true },
-      { id: 'hiviz', title: 'hiViz', tag: 'Live visuals for Hard Reset', media: shotHiviz },
-      { id: 'summers', title: 'SUMMERS', tag: 'DJ identity', media: shotSummers },
-      { id: 'dmn', title: 'DMN TWINK', tag: 'Wordmark reveal', media: shotDmn },
-      { id: 'depth', title: 'Depth Charge', tag: '3D photo', media: shotDepth },
-      { id: 'iching', title: 'I Ching', tag: 'iOS ritual app', media: shotIching },
+      {
+        id: 'mise', title: 'Mise', tag: 'Restaurant ops · 0→1', media: shotMise, featured: true,
+        summary: "A floor-management tool for restaurants, built on Square's team and labor APIs: the day's line-up, specials and 86s, menus, events and a staff board on the phone.",
+        quick: {
+          meta: 'Product design and build · 2026 · React, Cloudflare, Square APIs',
+          body: [
+            "Mise puts a restaurant's day on one screen: who's working, what's 86'd, what to push, and who's coming in. Managers run it from the studio; staff check the board on their phones.",
+            'Placeholder: the full case study is on its way.',
+          ],
+          media: [
+            { src: miseLineup, poster: miseLineupPoster, caption: 'Line-up: the day on one screen' },
+            { src: mise86, poster: mise86Poster, caption: "Specials, sell focus and 86'd items" },
+            { src: miseMenus, poster: miseMenusPoster, caption: 'Menus synced from Square' },
+            { src: miseEvents, poster: miseEventsPoster, caption: 'Private events pipeline' },
+            { src: miseStaff, poster: miseStaffPoster, caption: 'Staff board on the phone' },
+          ],
+        },
+      },
+      {
+        id: 'hiviz', title: 'hiViz', tag: 'Motion · Live visuals', media: shotHiviz,
+        quick: {
+          meta: 'Design and build · 2026 · WebGL, React',
+          body: ['A layer engine for live club visuals, built for Hard Reset and played from a laptop during sets.', 'Placeholder: a line on what makes it different and where it has played.'],
+          media: [{ src: shotHiviz, caption: 'hiViz' }],
+        },
+      },
+      {
+        id: 'summers', title: 'SUMMERS', tag: 'Brand · DJ identity', media: shotSummers,
+        quick: {
+          meta: 'Brand identity · 2026 · Figma, After Effects',
+          body: ['A logo and animated wordmark reveal for the DJ SUMMERS.', 'Placeholder: the idea behind the mark.'],
+          media: [{ src: shotSummers, caption: 'SUMMERS' }],
+        },
+      },
+      {
+        id: 'dmn', title: 'DMN TWINK', tag: 'Brand · Wordmark reveal', media: shotDmn,
+        quick: {
+          meta: 'Brand identity · 2026 · Figma, After Effects',
+          body: ['A wordmark and its animated reveal for the DJ DMN TWINK.', 'Placeholder: the idea behind the mark.'],
+          media: [{ src: shotDmn, caption: 'DMN TWINK' }],
+        },
+      },
+      {
+        id: 'depth', title: 'Depth Charge', tag: 'Product · 3D photo', media: shotDepth,
+        quick: {
+          meta: 'Product design and build · 2026 · WebGL',
+          body: ['Turns club photos into 3D-ish parallax images with motion, ready to post.', 'Placeholder: where it is now.'],
+          media: [{ src: shotDepth, caption: 'Depth Charge' }],
+        },
+      },
+      {
+        id: 'iching', title: 'I Ching', tag: 'App · iOS ritual', media: shotIching,
+        quick: {
+          meta: 'Product design and build · 2026 · SwiftUI',
+          body: ['An I Ching app built around the ritual of casting and keeping a journal of readings.', 'Placeholder: where it is now.'],
+          media: [{ src: shotIching, caption: 'I Ching' }],
+        },
+      },
+      {
+        id: 'parasol-site', title: 'Parasol', tag: 'Web · Restaurant site',
+        quick: {
+          meta: 'Web design and build · 2026 · React',
+          body: ['A website for Parasol at Cafe Flore in the Castro.', 'Placeholder: what it does and a link.'],
+          media: [{ caption: 'Placeholder · Parasol site' }],
+        },
+      },
+      {
+        id: 'javier', title: 'Homes by Javier', tag: 'Web · Realtor site',
+        quick: {
+          meta: 'Brand and web · 2026 · React',
+          body: ['A website and brand direction for Javier Rodriguez, a San Francisco real estate agent.', 'Placeholder: what it does and a link.'],
+          media: [{ caption: 'Placeholder · Realtor site' }],
+        },
+      },
     ],
   },
   {
@@ -106,7 +186,22 @@ export const WORK: WorkEntry[] = [
     color: '0 119 255',
     projects: [
       { id: 'tanda-nux', title: 'New user experience', tag: 'Fintech onboarding', media: shotTandaNux, featured: true },
-      { id: 'tanda-ds', title: 'Design system', tag: 'Tokens to SwiftUI', media: shotTandaDs },
+      {
+        id: 'tanda-ds', title: 'Design system', tag: 'Tokens to SwiftUI', media: shotTandaDs,
+        quick: {
+          meta: 'Design system · 2023–24 · Figma Variables, Tokens Studio, SwiftUI',
+          body: ["As TANDA's only designer, I built the design system: tokens, a component library and docs. Design and engineering worked from one source, which made handoff simpler."],
+          media: [{ src: shotTandaDs, caption: 'TANDA design system' }],
+        },
+      },
+      {
+        id: 'tanda-circles', title: 'Circles', tag: 'Group savings',
+        quick: {
+          meta: 'Product design · 2023–24 · Figma',
+          body: ["A group chips in the same amount each month, and members take turns getting the full pot. The design had to make that easy to follow and easy to trust."],
+          media: [{ caption: 'Placeholder · Circles screens' }],
+        },
+      },
     ],
   },
   {
@@ -123,9 +218,22 @@ export const WORK: WorkEntry[] = [
     color: '255 105 180',
     projects: [
       { id: 'plug', title: 'The Plug Marketplace', tag: 'Self-serve creator marketplace', media: shotPlug, featured: true },
-      /* PLACEHOLDER case studies: titles drawn from the description; swap in the real ones */
-      { id: 'liftoff-creators', title: 'Finding creators', tag: 'Placeholder · Search and profiles' },
-      { id: 'liftoff-deals', title: 'Managing deals', tag: 'Placeholder · Offers to payout' },
+      {
+        id: 'liftoff-ds', title: 'Marketplace design system', tag: 'Tokens + ~12 components',
+        quick: {
+          meta: 'Design system · 2022–23 · Figma',
+          body: ["A lean set of tokens and about a dozen components behind four flows. It had to be dense enough for reps and clear enough for advertisers."],
+          media: [{ caption: 'Placeholder · Core components' }],
+        },
+      },
+      {
+        id: 'liftoff-reps', title: 'Tools for reps', tag: 'Internal tools',
+        quick: {
+          meta: 'Product design · 2022–23 · Figma',
+          body: ["Marketplace shipped first as an internal tool, where reps built campaigns for advertisers. It worked well enough that advertisers later ran their own."],
+          media: [{ caption: 'Placeholder · Rep tools' }],
+        },
+      },
     ],
   },
   {
@@ -142,6 +250,22 @@ export const WORK: WorkEntry[] = [
     color: '255 196 0',
     projects: [
       { id: 'jetfuel', title: 'Challenges and Direct Buys', tag: 'Creator monetization · iOS', media: shotJetfuel, featured: true },
+      {
+        id: 'jetfuel-onboarding', title: 'Creator onboarding', tag: 'iOS · Sign-up and profile',
+        quick: {
+          meta: 'Product design · 2020–22 · Figma',
+          body: ["Getting creators from sign-up to a profile brands want to book, showing their niche and audience."],
+          media: [{ caption: 'Placeholder · Onboarding screens' }],
+        },
+      },
+      {
+        id: 'jetfuel-earnings', title: 'Earnings', tag: 'iOS · Payouts',
+        quick: {
+          meta: 'Product design · 2020–22 · Figma',
+          body: ["Campaigns, Direct Buys and Challenges each pay differently. This puts all three in one place, so creators can see what they've made."],
+          media: [{ caption: 'Placeholder · Earnings screens' }],
+        },
+      },
     ],
   },
   {
@@ -156,7 +280,14 @@ export const WORK: WorkEntry[] = [
     ],
     color: '0 200 90',
     projects: [
-      { id: 'cashapp', title: 'Internship', tag: 'Product design', media: shotCashapp, featured: true },
+      {
+        id: 'cashapp', title: 'Internship', tag: 'Product design', media: shotCashapp, featured: true,
+        quick: {
+          meta: 'Product design intern · 2019 · Figma',
+          body: ['Placeholder: the summary you\'re writing for the Cash App internship.'],
+          media: [{ src: shotCashapp, caption: 'Cash App' }],
+        },
+      },
     ],
   },
 ]
