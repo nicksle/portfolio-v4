@@ -23,6 +23,7 @@ import summersLockups from '@/assets/showcase/summers/lockups.webp'
 import summersColorType from '@/assets/showcase/summers/colortype.webp'
 import summersSocials from '@/assets/showcase/summers/socials.webp'
 import summersTile from '@/assets/showcase/summers/tile.webp'
+import summersRevealTile from '@/assets/showcase/summers/reveal-tile.mp4'
 import javierTour from '@/assets/showcase/javier/tour.mp4'
 import javierTourPoster from '@/assets/showcase/javier/tour-poster.webp'
 import javierPhone from '@/assets/showcase/javier/phone.mp4'
@@ -54,6 +55,9 @@ export interface WorkProject {
   /** A line or two shown when the row is hovered in Featured work.
       When left out, a placeholder line shows */
   summary?: string
+  /** A clip to play in the thumbnail on hover. When left out, the first
+      video in the Quick look plays; with none, the still drifts */
+  preview?: string
   /** For work without a full case study: what the Quick look panel shows */
   quick?: QuickLook
 }
@@ -134,7 +138,7 @@ export const WORK: WorkEntry[] = [
         },
       },
       {
-        id: 'summers', title: 'SUMMERS', tag: 'Brand · DJ identity', media: summersTile,
+        id: 'summers', title: 'SUMMERS', tag: 'Brand · DJ identity', media: summersTile, preview: summersRevealTile,
         quick: {
           meta: 'Brand identity · 2026 · Figma, SVG, CSS animation',
           body: [

@@ -38,9 +38,7 @@ export function WorkCards({ entry, onCase }: { entry: WorkEntry; onCase: (projec
       <section className="wc-feature" aria-label={hasCase(featured) ? 'Case study' : 'Featured'}>
         <h3 className="sh-section-label">{hasCase(featured) ? 'Case study' : 'Featured'}</h3>
         <button type="button" className="wc-card" onClick={() => openProject(lead)}>
-          <span className="wc-card-media">
-            {featured.media ? <img src={featured.media} alt="" /> : <span className="wc-empty">Image TBD</span>}
-          </span>
+          <span className="wc-card-media"><Thumb p={featured} /></span>
           <span className="wc-card-text">
             <span className="sh-head-row">
               <span className="sh-index">01</span>
@@ -65,9 +63,7 @@ export function WorkCards({ entry, onCase }: { entry: WorkEntry; onCase: (projec
             {rest.map(({ p, k }, i) => (
               <li key={p.id}>
                 <button type="button" className="wc-tile" onClick={() => openProject(k)}>
-                  <span className="wc-tile-media">
-                    {p.media ? <img src={p.media} alt="" /> : <span className="wc-empty">Image TBD</span>}
-                  </span>
+                  <span className="wc-tile-media"><Thumb p={p} /></span>
                   <span className="wc-tile-text">
                     <span className="sh-head-row">
                       <span className="sh-index">{pad2(i + 2)}</span>
@@ -98,6 +94,68 @@ export function WorkCards({ entry, onCase }: { entry: WorkEntry; onCase: (projec
         />
       )}
     </div>
+  )
+}
+
+/**
+ * A card's or tile's picture, which comes alive while it's pointed at:
+ *  - when the project has a clip (its own preview, or the first video in
+ *    its Quick look), the clip fades in over the still and plays, from the
+ *    start each time; on touch screens, with no hover, it plays while the
+ *    tile is well in view;
+ *  - otherwise the still drifts, slowly zooming and panning (CSS).
+ * The clip loads only when first wanted. Reduced motion keeps the still.
+ */
+function Thumb({ p }: { p: WorkProject }) {
+  const clip = p.preview ?? p.quick?.media.find((m) => isVideo(m.src))?.src
+  const boxRef = useRef<HTMLSpanElement>(null)
+  const vidRef = useRef<HTMLVideoElement>(null)
+  const [live, setLive] = useState(false)
+
+  useEffect(() => {
+    const box = boxRef.current
+    const host = box?.closest('button')
+    if (!box || !host || !clip) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const v = vidRef.current!
+    let on = false
+    const start = () => {
+      if (on) return
+      on = true
+      if (!v.src) v.src = clip
+      try { v.currentTime = 0 } catch { /* not loaded yet */ }
+      v.play().then(() => { if (on) setLive(true) }).catch(() => {})
+    }
+    const stop = () => {
+      on = false
+      setLive(false)
+      v.pause()
+    }
+    if (window.matchMedia('(hover: hover)').matches) {
+      host.addEventListener('pointerenter', start)
+      host.addEventListener('pointerleave', stop)
+      host.addEventListener('focus', start)
+      host.addEventListener('blur', stop)
+      return () => {
+        host.removeEventListener('pointerenter', start)
+        host.removeEventListener('pointerleave', stop)
+        host.removeEventListener('focus', start)
+        host.removeEventListener('blur', stop)
+        v.pause()
+      }
+    }
+    // touch: play while most of the tile is on screen
+    const io = new IntersectionObserver(([e]) => (e.intersectionRatio >= 0.6 ? start() : stop()), { threshold: [0, 0.6, 1] })
+    io.observe(box)
+    return () => { io.disconnect(); v.pause() }
+  }, [clip])
+
+  if (!p.media) return <span className="wc-empty">Image TBD</span>
+  return (
+    <span ref={boxRef} className={`wc-thumb${clip ? ' has-clip' : ''}${live ? ' is-live' : ''}`}>
+      <img src={p.media} alt="" />
+      {clip && <video ref={vidRef} muted loop playsInline preload="none" aria-hidden="true" />}
+    </span>
   )
 }
 
