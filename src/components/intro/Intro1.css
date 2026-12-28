@@ -36,6 +36,11 @@
   z-index: 10;
 }
 
+/* The logo cell is lit cream (--color-active) while the theme's base is
+   dark, so the logo takes its two colours from the cell itself: the dark
+   base for the pill and the faces' ink, the cell's cream for the line */
+.svg-cell { --logo-base: var(--color-base); --logo-line: var(--color-active); }
+
 /* Logo hover animation */
 .svg-cell:is(:hover, .is-lit) .layer-face-2 {
   transform: rotate(180deg);

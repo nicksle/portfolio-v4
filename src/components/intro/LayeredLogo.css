@@ -13,20 +13,24 @@
   pointer-events: none;
 }
 
-/* Layer 1: Base - the offset layer behind the outline. --logo-base gives
-   it a colour of its own; without one it falls back to --color-base (the
-   cell's colour, which hides it) */
+/* The logo is two colours, wherever it sits: the base pill takes the
+   ink that contrasts with its background (--color-primary: black on a
+   light cell, light on a dark one), and the outline of the two circles
+   takes the background's colour (--color-base). The faces swap between
+   the two, one of each. --logo-base / --logo-line can override either. */
+
+/* Layer 1: Base pill - the contrasting ink */
 .layer-base {
   top: 0;
   left: 0;
-  color: var(--logo-base, var(--color-base));
+  color: var(--logo-base, var(--color-primary));
 }
 
-/* Layer 2: Outline - uses --color-primary, centered with 4px offset */
+/* Layer 2: Outline - the background's colour, inset 4px */
 .layer-outline {
   top: 7.14%;      /* 4px / 56px */
   left: 4.55%;     /* 4px / 88px */
-  color: var(--color-primary);
+  color: var(--logo-line, var(--color-base));
 }
 
 /* Layer 3: Face 1 (Right) - positioned at 44px from left (50%), 12px from top */
@@ -35,14 +39,12 @@
   left: 50%;       /* 44px / 88px */
 }
 
-/* Face 1 background - uses --color-base (white) */
+/* Face 1: ink face, background-coloured features */
 .layer-face-1 .face-1-bg {
-  color: var(--color-base);
+  color: var(--logo-base, var(--color-primary));
 }
-
-/* Face 1 features (eyes, mouth) - uses --color-primary (black) */
 .layer-face-1 .face-1-features {
-  color: var(--color-primary);
+  color: var(--logo-line, var(--color-base));
 }
 
 /* Layer 4: Face 2 (Left) - positioned at 12px from left, 12px from top */
@@ -52,12 +54,10 @@
   transition: transform 0.3s ease;
 }
 
-/* Face 2 background - uses --color-primary (black) */
+/* Face 2: background-coloured face, ink features */
 .layer-face-2 .face-2-bg {
-  color: var(--color-primary);
+  color: var(--logo-line, var(--color-base));
 }
-
-/* Face 2 features (eyes, mouth) - uses --color-base (white) */
 .layer-face-2 .face-2-features {
-  color: var(--color-base);
+  color: var(--logo-base, var(--color-primary));
 }
