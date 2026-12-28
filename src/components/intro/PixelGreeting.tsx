@@ -83,7 +83,7 @@ export function PixelGreeting({ base, greetings, look: lookProp = 'wire', classN
 
     const fontPx = () => parseFloat(getComputedStyle(text).fontSize) * dpr
     /** the dot spacing: finer for small text, never under 2 device px */
-    const gap = () => Math.max(2, Math.round(fontPx() / 24))
+    const gap = () => Math.max(2, Math.round(fontPx() / 30))
 
     const drawText = () => {
       const cs = getComputedStyle(text)
@@ -160,8 +160,9 @@ export function PixelGreeting({ base, greetings, look: lookProp = 'wire', classN
     const fitLens = () => {
       const svg = lensRef.current
       if (!svg) return
-      const r = cell.getBoundingClientRect()
-      const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height))
+      // the cell's own layout size: the intro may be zoomed or scaled to
+      // fit the window, and the filter works in the cell's own units
+      const w = Math.max(1, cell.offsetWidth), h = Math.max(1, cell.offsetHeight)
       const R = Math.min(h * 0.4, w * 0.3)
       const scale = R * 1.2                    // the most a pixel moves, ×2
       const c = document.createElement('canvas')
@@ -204,9 +205,14 @@ export function PixelGreeting({ base, greetings, look: lookProp = 'wire', classN
 
     const fit = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const r = cell.getBoundingClientRect()
-      W = Math.max(1, Math.round(r.width * dpr))
-      H = Math.max(1, Math.round(r.height * dpr))
+      // the layout size (offset*, which a zoomed or scaled intro doesn't
+      // shrink), so the canvas matches the cell it's stretched over
+      const cw = cell.offsetWidth, ch = cell.offsetHeight
+      W = Math.max(1, Math.round(cw * dpr))
+      H = Math.max(1, Math.round(ch * dpr))
+      // the rows behind: four lines that fill the cell's height at any size
+      const rows = cell.querySelector<HTMLElement>('.pg-rows')
+      if (rows) rows.style.fontSize = `${Math.max(9, ch * 0.105)}px`
       canvas.width = W
       canvas.height = H
       textCanvas = drawText()
@@ -321,7 +327,7 @@ export function PixelGreeting({ base, greetings, look: lookProp = 'wire', classN
         const onGlobe = mode === 'globe' ? k : 1 - k
         const near = 1 - onGlobe + onGlobe * (0.15 + 0.85 * depth)
         ctx.globalAlpha = dotsAlpha * near
-        const r = g * (0.9 - 0.3 * Math.sin(Math.PI * k)) * (1 - onGlobe * 0.4 * (1 - depth))
+        const r = g * (0.72 - 0.25 * Math.sin(Math.PI * k)) * (1 - onGlobe * 0.35 * (1 - depth))
         ctx.fillRect(x - r / 2, y - r / 2, r, r)
       }
       ctx.globalAlpha = 1
