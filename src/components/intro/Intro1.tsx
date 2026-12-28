@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { LayeredLogo } from './LayeredLogo'
-import { GlitchSwap } from './GlitchSwap'
+import { TypeSwap } from './TypeSwap'
 import Nick01 from '@/assets/intro/nick/nick-01.webp'
 import Nick02 from '@/assets/intro/nick/nick-02.webp'
 import Island from '@/assets/intro/macscreen/island.svg'
@@ -35,7 +35,7 @@ export interface Intro1Props {
 }
 
 /**
- * The domain cell: hover (or a tap, which lights it) glitches "nkle.design"
+ * The domain cell: hover (or a tap, which lights it) retypes "nkle.design"
  * into "gemini.moon", the studio. A click (on touch,
  * a second tap) goes to the work history, open at the Gemini Moon tab.
  */
@@ -71,7 +71,7 @@ function StudioCell() {
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open() } }}
     >
       <div className="text-r1-content">
-        <GlitchSwap from="nkle.design" to="gemini.moon" active={on} />
+        <TypeSwap from="nkle.design" to="gemini.moon" active={on} />
       </div>
     </div>
   )

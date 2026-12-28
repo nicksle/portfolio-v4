@@ -1,0 +1,15 @@
+.type-swap { display: inline-flex; align-items: baseline; white-space: pre; }
+/* the caret: there while typing, blinking once typed, gone at rest */
+.type-swap .ts-caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.85em;
+  margin-left: 0.05em;
+  background: currentColor;
+  align-self: center;
+  opacity: 0;
+}
+.type-swap.is-typing .ts-caret { opacity: 1; }
+.type-swap.is-typed .ts-caret { opacity: 1; animation: ts-blink 1s steps(1) infinite; }
+@keyframes ts-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .type-swap.is-typed .ts-caret { animation: none; } }
