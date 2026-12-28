@@ -1111,12 +1111,3 @@ html[data-look='print'] .intro-sequence.glass.is-mobile .intro2-section > .text-
 .is-mobile .intro2-section .np-window {
   box-shadow: 0 3px 7px rgb(0 0 0 / 0.26), 0 1px 2px rgb(0 0 0 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.7);
 }
-
-/* SF cell: the fog drifts back and forth across Sutro Tower's legs */
-@keyframes sf-fog-drift { from { transform: translateX(0); } to { transform: translateX(-40px); } }
-.sf-sutro .sf-fog-front { animation: sf-fog-drift 9s ease-in-out infinite alternate; }
-.sf-sutro .sf-fog-back { animation: sf-fog-drift 14s ease-in-out infinite alternate-reverse; }
-@media (prefers-reduced-motion: reduce) { .sf-sutro .sf-fog { animation: none; } }
-/* on the light (paper) look, the fog needs a touch more tone to read */
-html[data-look='print'] .sf-sutro .sf-fog-front path { fill: #dcd7cc; }
-html[data-look='print'] .sf-sutro .sf-fog-back path { fill: #b3ad9f; }
