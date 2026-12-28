@@ -24,6 +24,8 @@ import summersColorType from '@/assets/showcase/summers/colortype.webp'
 import summersSocials from '@/assets/showcase/summers/socials.webp'
 import summersTile from '@/assets/showcase/summers/tile.webp'
 import summersRevealTile from '@/assets/showcase/summers/reveal-tile.mp4'
+import summersRevealStacked from '@/assets/showcase/summers/reveal-stacked.mp4'
+import summersRevealStackedPoster from '@/assets/showcase/summers/reveal-stacked-poster.webp'
 import javierTour from '@/assets/showcase/javier/tour.mp4'
 import javierTourPoster from '@/assets/showcase/javier/tour-poster.webp'
 import javierPhone from '@/assets/showcase/javier/phone.mp4'
@@ -143,10 +145,11 @@ export const WORK: WorkEntry[] = [
           meta: 'Brand identity · 2026 · Figma, SVG, CSS animation',
           body: [
             'A brand for the DJ SUMMERS: chunky block letters in sun yellow on pool blue, with a flamingo rising out of the U.',
-            'The kit covers the wordmark, a stacked lockup with a sunset tile, a round short mark, colors and type, and templates for gig posts and mix covers. The logo animates in: the blocks carve open into letters and the flamingo pops up.',
+            'The kit covers the wordmark, a stacked lockup with a sunset tile, a round short mark, colors and type, and templates for gig posts and mix covers. The logo animates in: one yellow card holding the flamingo stretches into the full block, lines draw in to split the cards and cut the letters, and the flamingo pops up out of the U.',
           ],
           media: [
             { src: summersReveal, poster: summersRevealPoster, caption: 'The animated logo' },
+            { src: summersRevealStacked, poster: summersRevealStackedPoster, caption: 'The animated logo, stacked' },
             { src: summersWordmark, caption: 'The wordmark' },
             { src: summersLockups, caption: 'Stacked lockup and color versions' },
             { src: summersColorType, caption: 'Colors and type' },
