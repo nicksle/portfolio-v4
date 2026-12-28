@@ -130,7 +130,7 @@
 .ql-inner {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
   gap: 32px;
   padding: 28px 28px 24px;
   align-items: start;
@@ -159,7 +159,7 @@
 }
 .ql-piece-cap > span { color: var(--red, #e5484d); }
 /* Two scrolls, side by side, on wider screens: the mosaic scrolls on its
-   own on the left while the words on the right stay where they are. The
+   own on the right while the words on the left stay where they are. The
    panel itself doesn't scroll; on phones it does (one column, below). */
 @media (min-width: 761px) {
   .ql { overflow: hidden; }

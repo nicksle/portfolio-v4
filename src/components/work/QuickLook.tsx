@@ -299,9 +299,6 @@ function QuickLookPanel({ host, entry, index, onClose, onStep }: {
         </button>
       </div>
       <div key={index} className="ql-inner">
-        <div className="ql-media">
-          <QlMosaic slides={slides} />
-        </div>
         <div className="ql-text">
           <div className="sh-head-row">
             <span className="sh-index">Quick look</span>
@@ -315,6 +312,9 @@ function QuickLookPanel({ host, entry, index, onClose, onStep }: {
               <span>{q.link.label}</span><span aria-hidden="true">↗</span>
             </a>
           )}
+        </div>
+        <div className="ql-media">
+          <QlMosaic slides={slides} />
         </div>
       </div>
     </div>,
