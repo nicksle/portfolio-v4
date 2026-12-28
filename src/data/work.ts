@@ -30,6 +30,15 @@ import javierPhonePoster from '@/assets/showcase/javier/phone-poster.webp'
 import javierHomes from '@/assets/showcase/javier/still-0.webp'
 import javierIn from '@/assets/showcase/javier/still-2.webp'
 import javierWinter from '@/assets/showcase/javier/still-5.webp'
+import parasolSite from '@/assets/showcase/parasol/site.mp4'
+import parasolSitePoster from '@/assets/showcase/parasol/site-poster.webp'
+import parasolBloom from '@/assets/showcase/parasol/bloom.mp4'
+import parasolBloomPoster from '@/assets/showcase/parasol/bloom-poster.webp'
+import parasolBloomStill from '@/assets/showcase/parasol/bloom-still.webp'
+import parasolDoors from '@/assets/showcase/parasol/doors.webp'
+import parasolMosaic from '@/assets/showcase/parasol/mosaic.webp'
+import parasolPhone from '@/assets/showcase/parasol/phone.mp4'
+import parasolPhonePoster from '@/assets/showcase/parasol/phone-poster.webp'
 import shotTandaNux from '@/assets/showcase/tanda-nux.svg'
 import shotTandaDs from '@/assets/showcase/tanda-ds.svg'
 import shotPlug from '@/assets/showcase/plug.svg'
@@ -102,6 +111,8 @@ export const WORK: WorkEntry[] = [
       { src: summersLockups, caption: 'SUMMERS · Lockups' },
       { src: javierTour, poster: javierTourPoster, caption: 'HOMES by Javier · The spreads' },
       { src: javierWinter, caption: 'HOMES by Javier · This month in HOME' },
+      { src: parasolSite, poster: parasolSitePoster, caption: 'Parasol · The parasol preloader' },
+      { src: parasolBloom, poster: parasolBloomPoster, caption: 'Parasol · Bloom on hover' },
     ],
     projects: [
       {
@@ -157,11 +168,21 @@ export const WORK: WorkEntry[] = [
         },
       },
       {
-        id: 'parasol-site', title: 'Parasol', tag: 'Web · Restaurant site',
+        id: 'parasol-site', title: 'Parasol', tag: 'Web · Restaurant site', media: parasolSitePoster,
         quick: {
-          meta: 'Web design and build · 2026 · React',
-          body: ['A website for Parasol at Cafe Flore in the Castro.', 'Placeholder: what it does and a link.'],
-          media: [{ caption: 'Placeholder · Parasol site' }],
+          meta: 'Web design and build · 2026 · React Router, Vite',
+          body: [
+            'A website for Parasol at Cafe Flore in the Castro. It opens with a line-drawn parasol that spins as it rises and settles while the name fades in, then dissolves into the hero.',
+            'From there it pages through "Join us for" (daytime, happy hour and dinner) and a mosaic of the room. A study for the hero grows flowering vines around each letter of the name as you hover it.',
+          ],
+          media: [
+            { src: parasolSite, poster: parasolSitePoster, caption: 'The parasol preloader, then the pages' },
+            { src: parasolBloom, poster: parasolBloomPoster, caption: 'Bloom: vines grow where you hover' },
+            { src: parasolBloomStill, caption: 'The name in full bloom' },
+            { src: parasolDoors, caption: 'Join us for: daytime, happy hour, dinner' },
+            { src: parasolMosaic, caption: 'A Castro institution, revitalized' },
+            { src: parasolPhone, poster: parasolPhonePoster, caption: 'On the phone' },
+          ],
         },
       },
     ],
