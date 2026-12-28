@@ -131,6 +131,27 @@
 }
 @keyframes ql-swap { from { opacity: 0; } to { opacity: 1; } }
 .ql-media { min-width: 0; }
+/* the media as a mosaic: two columns, the first piece across both */
+.ql-mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ql-piece { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ql-piece:first-child, .ql-mosaic.is-single .ql-piece { grid-column: 1 / -1; }
+/* an odd one out at the end spans both too, so the mosaic ends square */
+.ql-piece:last-child:nth-child(even) { grid-column: 1 / -1; }
+.ql-piece-media {
+  position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden;
+  border: 1px solid var(--ink, #f4f1e8); background: var(--paper-lit, #15151a);
+}
+.ql-piece-media > img, .ql-piece-media > video, .ql-piece-media > .wc-empty {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover;
+}
+.ql-piece-cap {
+  display: flex; gap: 8px; align-items: baseline;
+  font-family: var(--mono, ui-monospace, monospace); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2, #8a8577);
+}
+.ql-piece-cap > span { color: var(--red, #e5484d); }
+/* the words stay put beside the mosaic as it scrolls */
+.ql-text { position: sticky; top: 28px; }
 .ql-still {
   margin: 0; aspect-ratio: 16 / 10; overflow: hidden;
   border: 1px solid var(--ink, #f4f1e8);
@@ -202,6 +223,8 @@
   .wc-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
   .wc-tile-title { font-size: 15px; }
   .ql-inner { grid-template-columns: 1fr; gap: 18px; padding: 16px; }
+  .ql-text { position: static; order: -1; }
+  .ql-mosaic { gap: 8px; }
   .ql-btn { height: 52px; }
 }
 @media (prefers-reduced-motion: reduce) {

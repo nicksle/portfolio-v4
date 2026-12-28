@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom'
 
 import { CASES } from '@/data/cases'
 import type { WorkEntry, WorkProject } from '@/data/work'
-import { EntryGallery } from './WorkHistory'
 import './QuickLook.css'
 
 const pad2 = (n: number) => String(n).padStart(2, '0')
@@ -160,6 +159,45 @@ function Thumb({ p }: { p: WorkProject }) {
 }
 
 /**
+ * A Quick look's media, all at once: a mosaic in two columns, the first
+ * piece across both. Clips play, muted and looping, while they're on
+ * screen in the panel, and rest when scrolled away (stills under reduced
+ * motion). Each piece keeps its caption under it.
+ */
+function QlMosaic({ slides }: { slides: { src?: string; poster?: string; caption: string }[] }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const host = ref.current
+    if (!host) return
+    const vids = [...host.querySelectorAll('video')]
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) {
+        const v = e.target as HTMLVideoElement
+        if (e.isIntersecting) v.play().catch(() => {})
+        else v.pause()
+      }
+    }, { root: host.closest('.ql'), threshold: 0.35 })
+    vids.forEach((v) => io.observe(v))
+    return () => { io.disconnect(); vids.forEach((v) => v.pause()) }
+  }, [slides])
+  return (
+    <div ref={ref} className={`ql-mosaic${slides.length === 1 ? ' is-single' : ''}`}>
+      {slides.map((m, i) => (
+        <figure key={i} className="ql-piece">
+          <span className="ql-piece-media">
+            {isVideo(m.src)
+              ? <video src={m.src} poster={m.poster} muted loop playsInline preload="metadata" aria-label={m.caption} />
+              : m.src ? <img src={m.src} alt={m.caption} loading="lazy" /> : <span className="wc-empty">{m.caption}</span>}
+          </span>
+          <figcaption className="ql-piece-cap"><span>{pad2(i + 1)}</span>{m.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+/**
  * The Quick look itself. It covers the frame's content (below the tabs),
  * so the reader stays inside the work history: media on the left, the
  * words on the right (stacked on phones). Esc, ✕ or a click outside the
@@ -237,13 +275,7 @@ function QuickLookPanel({ host, entry, index, onClose, onStep }: {
     >
       <div key={index} className="ql-inner">
         <div className="ql-media">
-          {slides.length > 1 || isVideo(slides[0].src)
-            ? <EntryGallery slides={slides} playing />
-            : (
-              <figure className="ql-still">
-                {slides[0].src ? <img src={slides[0].src} alt="" /> : <span className="wc-empty">{slides[0].caption}</span>}
-              </figure>
-            )}
+          <QlMosaic slides={slides} />
         </div>
         <div className="ql-text">
           <div className="sh-head-row">
