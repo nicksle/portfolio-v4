@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from 'react'
+import { useEffect, useId, useRef, type CSSProperties } from 'react'
 
 /* Timing */
 const MORPH = 1300          // ms, text → globe or globe → text
@@ -65,6 +65,8 @@ export function PixelGreeting({ base, greetings, look: lookProp = 'wire', classN
   const cellRef = useRef<HTMLDivElement>(null)
   const textRef = useRef<HTMLSpanElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const lensRef = useRef<SVGSVGElement>(null)
+  const lensId = `pg-lens-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 
   useEffect(() => {
     const cell = cellRef.current, text = textRef.current, canvas = canvasRef.current
@@ -151,6 +153,55 @@ export function PixelGreeting({ base, greetings, look: lookProp = 'wire', classN
     const look = () => LOOKS[Math.max(0, lookIdx)]
     const t0 = performance.now()
 
+    /** The glass lens over the rows: a displacement map the size of the
+        cell that, inside the globe's circle, pulls each pixel from nearer
+        the middle (magnifying it) and, toward the rim, from further out
+        (squeezing what's beyond into the edge), as a glass ball does. */
+    const fitLens = () => {
+      const svg = lensRef.current
+      if (!svg) return
+      const r = cell.getBoundingClientRect()
+      const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height))
+      const R = Math.min(h * 0.4, w * 0.3)
+      const scale = R * 1.2                    // the most a pixel moves, ×2
+      const c = document.createElement('canvas')
+      c.width = w
+      c.height = h
+      const g = c.getContext('2d')!
+      const img = g.createImageData(w, h)
+      const d = img.data
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const dx = x + 0.5 - w / 2, dy = y + 0.5 - h / 2
+          const q = Math.hypot(dx, dy) / R
+          let ox = 0, oy = 0
+          if (q < 1) {
+            // where to sample, as a share of the distance from the middle
+            const m = 0.45 + 0.4 * q * q + 0.45 * Math.pow(q, 6)
+            ox = dx * (m - 1)
+            oy = dy * (m - 1)
+          }
+          const i = (y * w + x) * 4
+          d[i] = Math.round(128 + (ox / scale) * 255)
+          d[i + 1] = Math.round(128 + (oy / scale) * 255)
+          d[i + 2] = 128
+          d[i + 3] = 255
+        }
+      }
+      g.putImageData(img, 0, 0)
+      const f = svg.querySelector('filter')!
+      const fe = svg.querySelector('feImage')!
+      const dm = svg.querySelector('feDisplacementMap')!
+      for (const el of [f, fe]) {
+        el.setAttribute('x', '0')
+        el.setAttribute('y', '0')
+        el.setAttribute('width', String(w))
+        el.setAttribute('height', String(h))
+      }
+      fe.setAttribute('href', c.toDataURL())
+      dm.setAttribute('scale', String(scale))
+    }
+
     const fit = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2)
       const r = cell.getBoundingClientRect()
@@ -168,6 +219,7 @@ export function PixelGreeting({ base, greetings, look: lookProp = 'wire', classN
         }
       }
       sphere = makeSphere(Math.max(dots.length, 1), look())
+      fitLens()
       pos = dots.map((d) => ({ ...d }))
       from = pos.map((p) => ({ ...p }))
     }
@@ -215,13 +267,24 @@ export function PixelGreeting({ base, greetings, look: lookProp = 'wire', classN
         ctx.drawImage(textCanvas, 0, 0)
       }
 
-      // a disc in the cell's colour behind the globe, so the rows of
-      // greetings pass behind it rather than through it
+      // the globe is a ball of glass: the rows behind it bend through it
+      // (the SVG lens on .pg-rows); here, its sheen, a soft highlight up
+      // and to the left, and a little shade along the lower edge
       if (toward > 0.02) {
-        ctx.globalAlpha = 0.92 * toward
-        ctx.fillStyle = getComputedStyle(cell).backgroundColor
+        const R = radius(), cx = W / 2, cy = H / 2
+        const rgb = (ink.match(/\d+(\.\d+)?/g) ?? ['0', '0', '0']).slice(0, 3).join(',')
+        const hi = ctx.createRadialGradient(cx - R * 0.38, cy - R * 0.42, 0, cx - R * 0.38, cy - R * 0.42, R * 0.9)
+        hi.addColorStop(0, `rgba(${rgb},0.16)`)
+        hi.addColorStop(1, `rgba(${rgb},0)`)
+        const edge = ctx.createRadialGradient(cx, cy, R * 0.72, cx, cy, R)
+        edge.addColorStop(0, `rgba(${rgb},0)`)
+        edge.addColorStop(1, `rgba(${rgb},0.1)`)
+        ctx.globalAlpha = toward
         ctx.beginPath()
-        ctx.arc(W / 2, H / 2, radius() * 1.12, 0, Math.PI * 2)
+        ctx.arc(cx, cy, R, 0, Math.PI * 2)
+        ctx.fillStyle = edge
+        ctx.fill()
+        ctx.fillStyle = hi
         ctx.fill()
       }
 
@@ -338,7 +401,13 @@ export function PixelGreeting({ base, greetings, look: lookProp = 'wire', classN
   return (
     <div ref={cellRef} className={`${className} pixel-greeting`}>
       <span ref={textRef} className="pg-text">{base}</span>
-      <div className="pg-rows" aria-hidden="true">
+      <svg ref={lensRef} className="pg-lens" aria-hidden="true" width="0" height="0">
+        <filter id={lensId} filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+          <feImage result="map" preserveAspectRatio="none" />
+          <feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+      <div className="pg-rows" aria-hidden="true" style={{ filter: `url(#${lensId})` }}>
         {rows.map((row, r) => (
           <div key={r} className={`pg-row${r % 2 ? ' is-rev' : ''}`} style={{ '--r': r } as CSSProperties}>
             <div className="pg-track" style={{ animationDuration: `${34 + r * 6}s` }}>

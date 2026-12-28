@@ -85,6 +85,7 @@
    the source of the font and ink the canvas draws with) but out of sight;
    the canvas over the cell shows it and its pixel dissolves */
 .pixel-greeting > .pg-text { display: block; opacity: 0; }
+.pixel-greeting > .pg-lens { position: absolute; width: 0; height: 0; overflow: hidden; }
 .pixel-greeting > .pg-canvas {
   position: absolute;
   inset: 0;
