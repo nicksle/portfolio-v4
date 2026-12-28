@@ -5,7 +5,9 @@
    ============================================================ */
 
 .wc { display: flex; flex-direction: column; gap: 32px; container: wc / inline-size; }
-.wc .sh-section-label { margin-bottom: 12px; }
+/* 12px between "Case study" / "Featured" / "More from …" and what they head
+   (above .work-history .sh-section-label's margin: 0, which loads later) */
+.work-history .wc .sh-section-label { margin: 0 0 12px; }
 
 .wc-empty {
   display: grid; place-items: center; width: 100%; height: 100%;
