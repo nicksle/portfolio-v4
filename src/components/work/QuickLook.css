@@ -150,8 +150,18 @@
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2, #8a8577);
 }
 .ql-piece-cap > span { color: var(--red, #e5484d); }
-/* the words stay put beside the mosaic as it scrolls */
-.ql-text { position: sticky; top: 28px; }
+/* Two scrolls, side by side, on wider screens: the mosaic scrolls on its
+   own on the left while the words on the right stay where they are. The
+   panel itself doesn't scroll; on phones it does (one column, below). */
+@media (min-width: 761px) {
+  .ql { overflow: hidden; }
+  .ql-inner { min-height: 0; overflow: hidden; align-items: stretch; padding-bottom: 0; grid-template-rows: minmax(0, 1fr); }
+  .ql-media {
+    min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding-bottom: 24px; scrollbar-width: thin;
+  }
+  .ql-text { min-height: 0; overflow-y: auto; padding-bottom: 24px; scrollbar-width: none; }
+}
 .ql-still {
   margin: 0; aspect-ratio: 16 / 10; overflow: hidden;
   border: 1px solid var(--ink, #f4f1e8);

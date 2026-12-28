@@ -177,7 +177,7 @@ function QlMosaic({ slides }: { slides: { src?: string; poster?: string; caption
         if (e.isIntersecting) v.play().catch(() => {})
         else v.pause()
       }
-    }, { root: host.closest('.ql'), threshold: 0.35 })
+    }, { threshold: 0.35 })   // the viewport, clipped by whichever column scrolls
     vids.forEach((v) => io.observe(v))
     return () => { io.disconnect(); vids.forEach((v) => v.pause()) }
   }, [slides])
@@ -236,9 +236,18 @@ function QuickLookPanel({ host, entry, index, onClose, onStep }: {
   useEffect(() => {
     const el = panelRef.current
     if (!el) return
+    // on wider screens the media and the words are their own scrolls: the
+    // wheel goes to the column under the pointer, else to the panel
+    const scroller = (t: EventTarget | null) => {
+      const col = (t as Element | null)?.closest?.('.ql-media, .ql-text') as HTMLElement | null
+      return col && col.scrollHeight > col.clientHeight + 1 ? col : el
+    }
     const onWheel = (e: WheelEvent) => {
       e.preventDefault()
-      el.scrollTop += e.deltaY
+      e.stopPropagation()   // the work history's own wheel handler sits on window
+      const s = scroller(e.target)
+      if (s === el && getComputedStyle(el).overflowY === 'hidden') return
+      s.scrollTop += e.deltaY
     }
     let y0 = 0
     const onTouchStart = (e: TouchEvent) => { y0 = e.touches[0]?.clientY ?? 0 }
