@@ -453,26 +453,41 @@ export function Intro2({ onPrev, active = true }: Intro2Props = {}) {
           <IconImgSwapCell
             cellId="SF"
             icon={
-              <svg width="84" height="63" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                {/* The Golden Gate in International Orange: suspenders, the main cable, two Art Deco towers, the deck, a line of water */}
-                <path d="M6 25.3 L6 40 M12 19.7 L12 40 M17 14.3 L17 40 M28 20.3 L28 40 M33 29 L33 40 M38 33.1 L38 40 M42 33.1 L42 40 M47 29 L47 40 M52 20.3 L52 40 M63 14.3 L63 40 M68 19.7 L68 40 M74 25.3 L74 40" stroke="#C8402B" strokeWidth="0.9" opacity="0.75" />
-                <path d="M0 30 Q11 22 23 7 Q40 60 57 7 Q69 22 80 30" stroke="#C8402B" strokeWidth="1.8" />
-                <g fill="#C8402B">
-                  <rect x="19" y="4" width="2.6" height="50" />
-                  <rect x="24.4" y="4" width="2.6" height="50" />
-                  <rect x="19" y="5" width="8" height="2" />
-                  <rect x="19" y="13" width="8" height="2" />
-                  <rect x="19" y="21" width="8" height="2" />
-                  <rect x="19" y="29" width="8" height="2" />
-                  <rect x="53" y="4" width="2.6" height="50" />
-                  <rect x="58.4" y="4" width="2.6" height="50" />
-                  <rect x="53" y="5" width="8" height="2" />
-                  <rect x="53" y="13" width="8" height="2" />
-                  <rect x="53" y="21" width="8" height="2" />
-                  <rect x="53" y="29" width="8" height="2" />
-                  <rect x="0" y="40" width="80" height="3.2" />
-                </g>
-                <path d="M0 51 L80 51" stroke="currentColor" strokeWidth="1" strokeDasharray="6 4" opacity="0.5" />
+              // Sutro Tower over the fog (Karl): red-and-white masts, the decks, the
+              // antennas; two banks of fog drift slowly across its legs
+              <svg width="104" height="104" viewBox="0 0 80 80" fill="none" aria-hidden="true" className="sf-sutro">
+              <defs>
+              <linearGradient id="sf-fog-fade" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stopColor="#fff" stopOpacity="0"/><stop offset="0.2" stopColor="#fff"/>
+              <stop offset="0.8" stopColor="#fff"/><stop offset="1" stopColor="#fff" stopOpacity="0"/>
+              </linearGradient>
+              <linearGradient id="sf-fog-down" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0.78" stopColor="#fff"/><stop offset="1" stopColor="#fff" stopOpacity="0"/>
+              </linearGradient>
+              <mask id="sf-fog-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="80"><rect width="80" height="80" fill="url(#sf-fog-fade)"/></mask>
+              <mask id="sf-fog-mask-y" maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="80"><rect width="80" height="80" fill="url(#sf-fog-down)"/></mask>
+              </defs>
+              <g stroke="#D7372E" strokeWidth="3" strokeDasharray="5 3">
+              <path d="M13 80 L33 44 M40 80 L40 44 M67 80 L47 44"/>
+              <path d="M33 44 L33 12 M40 44 L40 12 M47 44 L47 12"/>
+              </g>
+              <g stroke="currentColor" strokeWidth="1" opacity="0.5">
+              <path d="M18 72 L40 62 L62 72 M24 62 L40 55 L56 62 M33 36 L47 28 M33 28 L47 36 M33 20 L47 14"/>
+              </g>
+              <g fill="currentColor">
+              <rect x="29" y="42" width="22" height="3"/>
+              <rect x="24" y="25" width="32" height="3"/>
+              <rect x="27" y="11" width="26" height="3"/>
+              </g>
+              <path d="M29 11 L29 2 M40 11 L40 0 M51 11 L51 2" stroke="currentColor" strokeWidth="1.4"/>
+              <g mask="url(#sf-fog-mask-y)"><g mask="url(#sf-fog-mask)">
+              <g className="sf-fog sf-fog-back" opacity="0.8">
+              <path d="M-40 64 q6-9 14-4 q5-8 13-2 q7-7 14 1 q6-6 12 1 q6-7 13 0 q6-6 12 1 q6-6 13 1 q7-6 13 2 q6-8 14-3 q5-8 13-2 q7-7 14 1 q6-6 12 1 L130 80 L-40 80 Z" fill="#bdb8ad"/>
+              </g>
+              <g className="sf-fog sf-fog-front">
+              <path d="M-40 71 q7-9 16-3 q6-8 15-1 q8-6 15 2 q7-6 14 1 q8-7 15 1 q6-5 14 1 q7-6 15 1 q7-9 16-3 q6-8 15-1 q8-6 15 2 L130 80 L-40 80 Z" fill="#f4f2ec"/>
+              </g>
+              </g></g>
               </svg>
             }
             image={sfImage}
