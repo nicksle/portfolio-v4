@@ -4,7 +4,7 @@
    and the Quick look panel that opens over the frame's content.
    ============================================================ */
 
-.wc { display: flex; flex-direction: column; gap: 32px; }
+.wc { display: flex; flex-direction: column; gap: 32px; container: wc / inline-size; }
 .wc .sh-section-label { margin-bottom: 12px; }
 
 .wc-empty {
@@ -36,13 +36,17 @@
   display: block; aspect-ratio: 16 / 10; overflow: hidden;
   border-right: 1px solid var(--ink, #f4f1e8);
 }
+/* side by side, the picture fills the card's height, however tall the
+   text beside it runs */
+.wc-card-media { position: relative; aspect-ratio: auto; min-height: 220px; }
+.wc-card-media > img, .wc-card-media > video, .wc-card-media > .wc-empty { position: absolute; inset: 0; width: 100%; height: 100%; }
 .wc-card-media img, .wc-tile-media img {
   display: block; width: 100%; height: 100%; object-fit: cover;
   transition: scale 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .wc-card:hover .wc-card-media img, .wc-tile:hover .wc-tile-media img { scale: 1.04; }
 .wc-card-text { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; min-width: 0; }
-.wc-card-title { font-size: clamp(22px, 2.2vw, 30px); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
+.wc-card-title { font-size: clamp(20px, 4cqi, 30px); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
 .wc-card-sum {
   font-size: 15px; line-height: 1.5; color: var(--ink-2, #8a8577);
   display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
@@ -154,6 +158,26 @@
   letter-spacing: 0.08em; text-transform: uppercase;
 }
 .ql-close:hover { background: var(--ink-hover, #dcd8cd); }
+
+/* ---- Sized by the room the cards have, not the window ----
+   As the frame narrows on a smaller desktop, the featured card stacks
+   (picture on top, text below) before its text gets squeezed, and the
+   tiles keep at least two across with their text a step smaller. */
+@container wc (max-width: 560px) {
+  .wc-card { grid-template-columns: 1fr; }
+  .wc-card-media { aspect-ratio: 2 / 1; min-height: 0; border-right: 0; border-bottom: 1px solid var(--ink, #f4f1e8); }
+  .wc-card-text { padding: 16px 18px; }
+  .wc-card-sum { font-size: 14px; -webkit-line-clamp: 3; }
+}
+@container wc (max-width: 540px) {
+  .wc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .wc-tile-text { padding: 10px 12px 12px; }
+  .wc-tile-title { font-size: 16px; }
+}
+@container wc (max-width: 380px) {
+  .wc-grid { gap: 8px; }
+  .wc-tile-title { font-size: 15px; }
+}
 
 @media (max-width: 760px) {
   .wc-card { grid-template-columns: 1fr; }
