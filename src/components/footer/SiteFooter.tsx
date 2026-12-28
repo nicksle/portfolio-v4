@@ -1,3 +1,4 @@
+import { EMAIL } from '@/data/contact'
 import { useRef } from 'react'
 
 import { LayeredLogo } from '@/components/intro/LayeredLogo'
@@ -28,6 +29,7 @@ export function SiteFooter() {
       <div className="sf-fold">
         <div className="sf-box">
           <span className="sf-logo" aria-hidden="true"><LayeredLogo size="small" /></span>
+          <a className="sf-mark sf-email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <span className="sf-mark">© {new Date().getFullYear()} nkle.design</span>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Intro1 } from './Intro1'
 import { Intro2 } from './Intro2'
 import { LayeredLogo } from './LayeredLogo'
+import { openPanel } from '@/data/contact'
 import { useTheme } from '@/hooks/useTheme'
 import type { Theme } from '@/hooks/useTheme'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
@@ -140,8 +141,7 @@ function useMobileGrid(root: React.RefObject<HTMLElement | null>, enabled: boole
 
 /**
  * The nav's buttons, each the full height of the bar and ruled off from its
- * neighbour. About and Contact have nowhere to go yet: wire them up once
- * those pages (or a mailto link) exist.
+ * neighbour. About and Contact open the site panel (SitePanel).
  */
 function NavLinks({ onWork, workActive = false }: { onWork: () => void; workActive?: boolean }) {
   return (
@@ -149,8 +149,8 @@ function NavLinks({ onWork, workActive = false }: { onWork: () => void; workActi
       {/* Work is the page you're on once the bar is the header: the
           headline, the work history and the case studies all sit in it */}
       <button type="button" onClick={onWork} aria-current={workActive ? 'page' : undefined}>Work</button>
-      <button type="button" data-todo="about">About</button>
-      <button type="button" data-todo="contact">Contact</button>
+      <button type="button" onClick={() => openPanel('about')}>About</button>
+      <button type="button" onClick={() => openPanel('contact')}>Contact</button>
     </div>
   )
 }
@@ -541,8 +541,8 @@ export function IntroSequence({ onEnter, onBack, onWork, inCase = false, onCaseB
             {mobileDocked && (
               <div id="m-menu" className="intro-menu" inert={!menuOpen || undefined}>
                 <button type="button" onClick={() => { setMenuOpen(false); toWorkHistory() }} aria-current={mobileDocked ? 'page' : undefined}>Work</button>
-                <button type="button" data-todo="about" onClick={() => setMenuOpen(false)}>About</button>
-                <button type="button" data-todo="contact" onClick={() => setMenuOpen(false)}>Contact</button>
+                <button type="button" onClick={() => { setMenuOpen(false); openPanel('about') }}>About</button>
+                <button type="button" onClick={() => { setMenuOpen(false); openPanel('contact') }}>Contact</button>
               </div>
             )}
           </div>

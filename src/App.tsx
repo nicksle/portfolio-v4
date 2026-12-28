@@ -5,6 +5,7 @@ import { SiteFooter, UpNext } from '@/components/footer'
 import { WORK } from '@/data/work'
 import { WorkHistory } from './components/work'
 import { CaseStudy } from './components/case'
+import { SitePanel } from './components/panel/SitePanel'
 import './styles/print.css'
 import './styles/theme.css'
 
@@ -137,6 +138,7 @@ export default function App() {
         inCase={!!study}
         onCaseBack={closeCase}
       />
+      <SitePanel />
       {entered && !study && (
         <>
           <Showcase onBack={() => setEntered(false)} />

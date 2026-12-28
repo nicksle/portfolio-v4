@@ -180,3 +180,9 @@ html[data-docked] :is(.sf-box, .un-inner) { max-width: none; }
 @media (prefers-reduced-motion: reduce) {
   .un-media img, .un-go span, .sf-fold, .sf-fold .sf-box, .un-fold, .un-fold > .un-inner { transition: none; }
 }
+
+/* the email, beside the © on the right */
+.sf-email { margin-left: auto; color: var(--fg); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.sf-email:hover { text-decoration-thickness: 2px; }
+.sf-email + .sf-mark { margin-left: 24px; }
+@media (max-width: 560px) { .sf-email + .sf-mark { display: none; } }
