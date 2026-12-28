@@ -90,8 +90,8 @@ export interface WorkEntry {
   /** A sentence or two on the role: what you owned, what shipped.
       DUMMY COPY for now: drafted from what we know, to replace with your own words */
   description: string
-  /** Key wins: two or three, each led by a figure.
-      DUMMY: "XX" marks a number to fill in; replace the lines with your own */
+  /** Key achievements, from the resume: each led by a figure (or a short
+      word where the line has no number) */
   wins: { figure: string; text: string }[]
   /** "r g b": the tab's glow */
   color: string
@@ -106,13 +106,13 @@ export const WORK: WorkEntry[] = [
   {
     id: 'gemini-moon',
     company: 'Gemini Moon Studios',
-    years: 'TODO – now',
+    years: '2026–now',
     role: 'Freelance design and build',
     description: 'Gemini Moon is the name I work under for independent projects. I design and build them end to end, from first sketches in Figma to shipped code in React and Swift, for restaurants, DJs and my own experiments.',
     wins: [
-      { figure: '0→1', text: "Took Mise from first sketch to a working floor-management tool on Square's APIs" },
-      { figure: 'XX', text: 'Independent projects designed and shipped end to end' },
-      { figure: 'XX', text: 'Brands and sites made for clients in San Francisco' },
+      { figure: '0→1', text: 'Designed and built Mise, a restaurant floor-management tool on Square’s APIs, from first sketch to working product' },
+      { figure: 'Figma → code', text: 'Design and build independent projects end to end, from Figma to shipped code in React and Swift' },
+      { figure: 'Brands', text: 'Created brand identities and animated wordmarks for DJs, plus live visual tools for events' },
     ],
     color: '163 102 255',
     gallery: [
@@ -224,13 +224,14 @@ export const WORK: WorkEntry[] = [
   {
     id: 'tanda',
     company: 'TANDA',
-    years: '2023–24',
+    years: '2023–25',
     role: 'Sole product designer',
     description: 'As the only designer at TANDA, a fintech savings app, I owned the product\'s design from research through release. I rebuilt the new user experience and set up a design system that took tokens from Figma Variables into SwiftUI.',
     wins: [
-      { figure: '+XX%', text: 'New users finishing onboarding after the NUX redesign' },
-      { figure: '1', text: 'Design system, tokens carried from Figma Variables into SwiftUI' },
-      { figure: 'XX', text: "Screens moved onto the system's components" },
+      { figure: '+50%', text: 'New user growth from an onboarding redesign led through research and iterative testing, which also cut churn 60%' },
+      { figure: '+15%', text: 'Daily active users month over month after redesigning the core product experience' },
+      { figure: '1', text: 'Design system, set up as sole designer: a component library, design tokens and documentation that streamlined handoff to engineering' },
+      { figure: 'Roadmap', text: 'Defined the product roadmap with leadership and designed features for acquisition and engagement' },
     ],
     color: '0 119 255',
     projects: [
@@ -257,12 +258,13 @@ export const WORK: WorkEntry[] = [
     id: 'liftoff',
     company: 'Liftoff Mobile',
     years: '2022–23',
-    role: 'Product designer',
+    role: 'Senior product designer',
     description: 'At Liftoff I designed The Plug Marketplace, the desktop tool where brands find micro-influencers, build campaigns and make deals. It shipped first to our own reps, who built campaigns for advertisers, then opened to advertisers to run themselves.',
     wins: [
-      { figure: '0→1', text: "Designed the Plug Marketplace's self-serve flows" },
-      { figure: 'XX', text: 'Campaigns posted through the marketplace' },
-      { figure: '−XX%', text: 'Time for an advertiser to book a creator' },
+      { figure: '+40%', text: 'Successful campaign completions after leading end-to-end design of Plug Marketplace, which matches advertisers with influencers' },
+      { figure: '+35%', text: 'Revenue over 6 months, helped by redesigned internal tools for managing advertiser spend and influencer submissions' },
+      { figure: 'Rebrand', text: 'Rebranded Jetfuel to Liftoff Influence after the acquisition, with a unified design system and visual identity' },
+      { figure: 'Research', text: 'Ran user research and concept testing for The Plug and planned its A/B tests' },
     ],
     color: '255 105 180',
     projects: [
@@ -292,9 +294,9 @@ export const WORK: WorkEntry[] = [
     role: 'Product designer',
     description: 'At Jetfuel I designed The Plug, the iOS app where creators find paid work from brands. My biggest project there added two new ways to earn: Direct Buys, where a brand commissions one creator for custom content, and Challenges, open briefs that pay out on views.',
     wins: [
-      { figure: '3', text: 'Ways to earn, up from one: campaigns, Direct Buys and Challenges' },
-      { figure: 'XX', text: 'Placeholder · Creators earning through the new features' },
-      { figure: '+XX%', text: 'Placeholder · Creator earnings or retention' },
+      { figure: '+30%', text: 'Daily active users after leading design of profiles, messaging and connections for The Plug' },
+      { figure: '+20%', text: 'Average earning potential for influencers, from research and design for new ways to earn' },
+      { figure: 'Roadmap', text: 'Worked with the CEO to set a roadmap focused on retention and profitability' },
     ],
     color: '255 196 0',
     projects: [
@@ -324,8 +326,8 @@ export const WORK: WorkEntry[] = [
     role: 'Product design intern',
     description: 'A product design internship at Cash App, working with the design team on features for the app and learning how a large consumer product ships.',
     wins: [
-      { figure: 'XX', text: 'Features worked on with the design team' },
-      { figure: '1', text: 'Summer learning how a large consumer product ships' },
+      { figure: '+15%', text: 'Boosts usage from a summer 2019 ice cream boost I shipped' },
+      { figure: '2', text: 'Workstreams, Ecosystems and Boost, worked on with designers, engineers and PMs' },
     ],
     color: '0 200 90',
     projects: [

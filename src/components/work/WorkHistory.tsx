@@ -606,21 +606,21 @@ function SheetPanes({ entry, split = false }: { entry: WorkEntry; split?: boolea
         )}
         {entry.wins.map((w, i) => (
           <div className="sh-pane" key={i}>
-            <div className="sh-desc sh-win" aria-label={`Key win ${i + 1} of ${entry.wins.length}`}>
-              <span className="sh-win-label">Key win {pad2(i + 1)}</span>
+            <div className="sh-desc sh-win" aria-label={`Key achievement ${i + 1} of ${entry.wins.length}`}>
+              <span className="sh-win-label">Key achievement {pad2(i + 1)}</span>
               <span className="sh-win-figure">{w.figure}</span>
               <span className="sh-win-text">{w.text}</span>
             </div>
           </div>
         ))}
       </div>
-      <div className="sh-dots" role="tablist" aria-label="About and key wins">
+      <div className="sh-dots" role="tablist" aria-label="About and key achievements">
         {Array.from({ length: slides }, (_, n) => (
           <button
             key={n}
             type="button"
             role="tab"
-            aria-label={n < winOffset ? 'About' : `Key win ${n - winOffset + 1}`}
+            aria-label={n < winOffset ? 'About' : `Key achievement ${n - winOffset + 1}`}
             aria-selected={pane === n}
             onClick={() => go(n)}
           />
