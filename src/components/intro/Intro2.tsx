@@ -97,6 +97,12 @@ const pickOther = <T,>(list: readonly T[], current: T): T => {
    preview isn't looked up yet: iPhone Safari only lets a page start audio
    from the tap itself, and once an audio element has played there it may
    go on playing later (when the lookup comes back, and song after song). */
+/* The level sound plays at. Set on a Web Audio gain node, not the element's
+   volume: iPhone Safari ignores an element's volume and plays at full
+   (Apple's preview server allows cross-site reads, so the music can be
+   routed through Web Audio). */
+const LEVEL = 0.6
+
 const SILENCE = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=='
 
 function useSongPlayer(songs: Song[], index: number, setIndex: (n: number) => void) {
@@ -106,6 +112,7 @@ function useSongPlayer(songs: Song[], index: number, setIndex: (n: number) => vo
   const indexRef = useRef(index)
   indexRef.current = index
   const urls = useRef<(string | null | undefined)[]>([])
+  const ctxRef = useRef<AudioContext | null>(null)
 
   const resolve = useCallback((n: number) => previewFor(songs[n]).then((u) => { if (u) urls.current[n] = u; return u }), [songs])
 
@@ -116,8 +123,9 @@ function useSongPlayer(songs: Song[], index: number, setIndex: (n: number) => vo
     if (!audioRef.current) {
       const a = new Audio()
       a.setAttribute('playsinline', '')
+      a.crossOrigin = 'anonymous'   // so Web Audio can read it (Apple sends CORS)
       a.preload = 'auto'
-      a.volume = 0.6
+      a.volume = LEVEL              // where Web Audio isn't there
       audioRef.current = a
     }
     return audioRef.current
@@ -179,12 +187,31 @@ function useSongPlayer(songs: Song[], index: number, setIndex: (n: number) => vo
     audioRef.current?.pause()
   }, [])
 
+  /* The gain at LEVEL, built (or woken) inside the tap: a page can only
+     start an AudioContext from one */
+  const route = (a: HTMLAudioElement) => {
+    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    if (!AC) return
+    try {
+      if (!ctxRef.current) {
+        const ctx = new AC()
+        const gain = ctx.createGain()
+        gain.gain.value = LEVEL
+        ctx.createMediaElementSource(a).connect(gain).connect(ctx.destination)
+        a.volume = 1               // the gain sets the level now
+        ctxRef.current = ctx
+      }
+      if (ctxRef.current.state !== 'running') void ctxRef.current.resume()
+    } catch { /* no Web Audio: the element's own volume stands */ }
+  }
+
   const toggle = useCallback(() => {
     const next = !onRef.current
     onRef.current = next
     setOn(next)
     const a = audio()
     if (!next) { a.pause(); return }
+    route(a)
     const url = urls.current[indexRef.current]
     if (url) {
       // started inside the tap itself, so the browser allows it
