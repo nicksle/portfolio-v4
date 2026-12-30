@@ -29,11 +29,10 @@ const PM: Shift[] = [
   { who: 'Julian Reyes', init: 'JR', role: 'Kitchen', time: '3p–11p', from: 15, to: 23, meal: 17, dots: [18.25, 20.25], team: 'kitchen' },
   { who: 'Marco Torres', init: 'MT', role: 'Kitchen', time: '3:30p–10p', from: 15.5, to: 22, meal: 17.5, dots: [19.75], team: 'kitchen' },
 ]
-const HOUR = 66
 const LEFT = 30
 const clock = (h: number) => `${((Math.floor(h) + 11) % 12) + 1}${h % 1 ? ':30' : ''}${h < 12 ? 'a' : 'p'}`
 
-function Shifts({ rows, start, on }: { rows: Shift[]; start: number; on: boolean }) {
+function Shifts({ rows, start, on, hour: HOUR }: { rows: Shift[]; start: number; on: boolean; hour: number }) {
   const x = (h: number) => LEFT + (h - start) * HOUR
   return (
     <div className="ml-half" data-on={on || undefined}>
@@ -56,21 +55,25 @@ function Shifts({ rows, start, on }: { rows: Shift[]; start: number; on: boolean
 /* hold AM · move to PM · press, hold PM · move to AM */
 const LINEUP = [2600, 900, 4200, 900] as const
 
-export function MiseLineup({ label }: { label: string }) {
+/** `tall`: a 4:5 version for the carousel on phones, with the hours closer together */
+export function MiseLineup({ label, tall }: { label: string; tall?: boolean }) {
+  const hour = tall ? 45 : 66
   const [ref, beat] = useBeats<HTMLDivElement>(LINEUP, 0)
   const pm = beat === 2 || beat === 3
   return (
-    <Stage hostRef={ref} width={640} height={360} label={label} beat={beat} className="ml">
+    <Stage hostRef={ref} width={tall ? 400 : 640} height={tall ? 500 : 360} label={label} beat={beat} className={`ml${tall ? ' ml-tall' : ''}`}>
       <div className="ml-bar">
         <div><strong>Sat, Dec 19</strong><span>14 on · Sun looks short</span></div>
         <div className="ml-toggle" data-pm={pm || undefined}><i /><span>AM <u>6</u></span><span>PM <u>8</u></span></div>
       </div>
       <div className="ml-board">
-        <div className="ml-now" data-on={!pm || undefined} style={{ left: LEFT + 4.37 * HOUR }}><b>11:22a</b></div>
-        <Shifts rows={AM} start={7} on={!pm} />
-        <Shifts rows={PM} start={15} on={pm} />
+        <div className="ml-now" data-on={!pm || undefined} style={{ left: LEFT + 4.37 * hour }}><b>11:22a</b></div>
+        <Shifts rows={AM} start={7} on={!pm} hour={hour} />
+        <Shifts rows={PM} start={15} on={pm} hour={hour} />
       </div>
-      <Cursor at={beat === 0 ? [470, 250] : beat === 3 ? [214, 50] : [292, 50]} down={beat === 2} />
+      <Cursor at={tall
+        ? (beat === 0 ? [330, 470] : beat === 3 ? [272, 50] : [348, 50])
+        : (beat === 0 ? [470, 250] : beat === 3 ? [214, 50] : [292, 50])} down={beat === 2} />
     </Stage>
   )
 }
@@ -94,14 +97,16 @@ function EightySixCard({ typed, open, out }: { typed: boolean; open: boolean; ou
 /* rest · type · results · move to it · pressed, hold · move to Back on */
 const EIGHTY_SIX = [1300, 1300, 700, 700, 3800, 800] as const
 
-export function MiseEightySix({ label }: { label: string }) {
+export function MiseEightySix({ label, tall }: { label: string; tall?: boolean }) {
   const [ref, beat] = useBeats<HTMLDivElement>(EIGHTY_SIX, 4)
   const out = beat >= 4
   return (
-    <Stage hostRef={ref} width={640} height={360} label={label} beat={beat} className="m8">
+    <Stage hostRef={ref} width={tall ? 400 : 640} height={tall ? 500 : 360} label={label} beat={beat} className={`m8${tall ? ' m8-tall' : ''}`}>
       <div className="m8-big">
         <EightySixCard typed={beat >= 1 && beat <= 3} open={beat === 2 || beat === 3} out={out} />
-        <Cursor at={beat === 5 ? [472, 144] : beat >= 3 ? [300, 278] : beat === 0 ? [430, 316] : [330, 214]} down={beat === 4 || beat === 0} />
+        <Cursor at={tall
+          ? (beat === 5 ? [330, 204] : beat >= 3 ? [200, 338] : beat === 0 ? [300, 440] : [220, 276])
+          : (beat === 5 ? [472, 144] : beat >= 3 ? [300, 278] : beat === 0 ? [430, 316] : [330, 214])} down={beat === 4 || beat === 0} />
       </div>
     </Stage>
   )

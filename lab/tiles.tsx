@@ -7,8 +7,12 @@ import { InViewVideo } from '../src/components/media/InViewVideo'
 import '../src/styles/tokens.css'
 import '../src/styles/base.css'
 import './tiles.css'
+import parasolTile from '../src/assets/showcase/parasol/open-tile.mp4'
+import parasolTilePoster from '../src/assets/showcase/parasol/open-tile.webp'
+import summersPage from '../src/assets/showcase/summers/phone-page.mp4'
+import summersPagePoster from '../src/assets/showcase/summers/phone-page-poster.webp'
 
-const ratio = { wide: '16 / 9', square: '16 / 11', tall: '4 / 3.4' }
+const ratio = { wide: '16 / 9', square: '16 / 11', tall: '4 / 3.4', portrait: '4 / 5' }
 const t = (id: string, live: ShowcaseItem['live'], title: string, tag: string, shape: ShowcaseItem['shape'] = 'wide'): ShowcaseItem =>
   ({ id, live, title, tag, shape, color: '0 0 0', alt: `${title}: ${tag}` })
 
@@ -22,13 +26,31 @@ const ROUND_2: ShowcaseItem[] = [
   t('duo', 'safari-duo', 'G. Desktop and phone', 'the same moment on both', 'tall'),
   t('deck', 'safari-deck', 'H. Deck', 'windows dropping away one by one', 'tall'),
 ]
+const ROUND_3: ShowcaseItem[] = [
+  t('swipe', 'phone-swipe', 'I. Swipe', 'a thumb pages through HOMES by Javier', 'tall'),
+  t('turn', 'phone-turn', 'J. Turn', 'the SUMMERS logo re-stacks when the phone rotates', 'tall'),
+  t('layers', 'phone-layers', 'K. Layers', 'one screen pulled apart to show how it is built', 'tall'),
+  t('tap', 'phone-tap', 'L. Tap', 'press Initialize and Hard Reset boots', 'tall'),
+  t('pmise', 'phone-mise', 'M. Tabs on the floor', 'Mise: tonight, then the menu notes', 'tall'),
+  t('switcher', 'phone-switcher', 'N. App switcher', 'flick between all four sites', 'tall'),
+  t('wall', 'phone-wall', 'O. Wall', 'every screen, drifting'),
+  t('trio', 'phone-trio', 'P. Trio', 'Parasol, cropped top and bottom'),
+]
+const PORTRAIT: ShowcaseItem[] = [
+  t('t-lineup', 'tall-lineup', 'Mise', 'line-up', 'portrait'),
+  t('t-spreads', 'tall-spreads', 'HOMES by Javier', 'spreads', 'portrait'),
+  t('t-86', 'tall-86', 'Mise', '86 an item', 'portrait'),
+  { id: 't-summers', title: 'SUMMERS', tag: 'preloader', shape: 'portrait', color: '0 0 0', src: summersPage, poster: summersPagePoster, kind: 'video' },
+  t('t-tap', 'tall-tap', 'Hard Reset', 'boot', 'portrait'),
+  { id: 't-parasol', title: 'Parasol', tag: 'preloader', shape: 'portrait', color: '0 0 0', src: parasolTile, poster: parasolTilePoster, kind: 'video' },
+]
 const ROUND_1 = TOP_ROW.flatMap((x, i) => [x, BOTTOM_ROW[i]]).filter(Boolean)
 
-function Board({ title, items }: { title: string; items: ShowcaseItem[] }) {
+function Board({ title, items, narrow }: { title: string; items: ShowcaseItem[]; narrow?: boolean }) {
   return (
     <section>
       <h2>{title}</h2>
-      <div className="board">
+      <div className={narrow ? 'board narrow' : 'board'}>
         {items.map((x) => {
           const Live = x.live && LIVE[x.live]
           return (
@@ -47,6 +69,8 @@ function Board({ title, items }: { title: string; items: ShowcaseItem[] }) {
 
 createRoot(document.getElementById('root')!).render(
   <main>
+    <Board title="Round 3: on a phone" items={ROUND_3} />
+    <Board title="Round 3: portrait tiles, for people visiting on a phone" items={PORTRAIT} narrow />
     <Board title="Round 2: in Safari" items={ROUND_2} />
     <Board title="Round 1: no browser" items={ROUND_1} />
   </main>,

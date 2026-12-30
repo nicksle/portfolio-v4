@@ -1,0 +1,128 @@
+/* ===============================================================
+   Phone tiles (PhoneTiles.tsx). Every phone is drawn once, on a
+   390 × 844 screen, and scaled by --k.
+   =============================================================== */
+
+.ph { position: absolute; width: calc(414px * var(--k)); height: calc(868px * var(--k)); filter: drop-shadow(0 24px 30px rgb(0 0 0 / 0.32)); }
+.ph-body { position: relative; width: 414px; height: 868px; padding: 12px; border-radius: 74px; background: #0c0d10; box-shadow: inset 0 0 0 2px #3b3d44; transform: scale(var(--k)); transform-origin: 0 0; }
+.ph-screen { position: relative; width: 390px; height: 844px; border-radius: 62px; overflow: hidden; background: #fff; }
+.ph-screen > img, .pa-page > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph-island { position: absolute; top: 25px; left: 50%; width: 122px; height: 35px; margin-left: -61px; border-radius: 18px; background: #0c0d10; }
+.ph-back { position: absolute; inset: 0; transition: background-color 0.7s ease; }
+
+.ph-finger { position: absolute; z-index: 8; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgb(255 255 255 / 0.42); box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.18), 0 6px 16px rgb(0 0 0 / 0.28); opacity: 0; }
+.ph-swipe { animation: ph-swipe 0.95s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.ph-side { animation: ph-side 0.95s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.ph-tap { animation: ph-tap 0.55s ease both; }
+@keyframes ph-swipe { 0% { opacity: 0; scale: 1.25; } 14% { opacity: 1; scale: 1; translate: 0 0; } 60% { opacity: 1; translate: 0 -210px; } 100% { opacity: 0; translate: 0 -240px; scale: 1.2; } }
+@keyframes ph-side { 0% { opacity: 0; scale: 1.25; } 14% { opacity: 1; scale: 1; translate: 0 0; } 60% { opacity: 1; translate: -200px 0; } 100% { opacity: 0; translate: -230px 0; scale: 1.2; } }
+@keyframes ph-tap { 0% { opacity: 0; scale: 1.5; } 45% { opacity: 1; scale: 0.85; } 100% { opacity: 0; scale: 1.3; } }
+
+/* pages that follow the finger */
+.pa-page { position: absolute; inset: 0; overflow: hidden; translate: 0 100%; }
+.pa-page[data-at='front'] { translate: 0 0; transition: translate 0.75s cubic-bezier(0.3, 0.1, 0.1, 1) 0.1s; }
+.pa-page[data-at='gone'] { translate: 0 -100%; transition: translate 0.75s cubic-bezier(0.3, 0.1, 0.1, 1) 0.1s; }
+
+/* B. wall */
+.pb { background: #17181c; }
+.pb-wall { position: absolute; left: -70px; top: -190px; display: flex; gap: 14px; rotate: -14deg; }
+.pb-col { width: 122px; display: flex; flex-direction: column; gap: 14px; animation: pb-drift 34s linear infinite; }
+.pb-col:nth-child(even) { animation-direction: reverse; }
+.pb-col > div { flex: none; width: 122px; height: 264px; border-radius: 18px; overflow: hidden; }
+.pb-col img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@keyframes pb-drift { to { translate: 0 calc(-3 * 278px); } }
+
+/* C. tap */
+.pc { background: #16d868; }
+.pc-screen { position: absolute; left: 100px; top: 56px; width: 440px; height: 952px; border-radius: 64px; overflow: hidden; background: #000; box-shadow: 0 34px 60px -18px rgb(0 40 16 / 0.65); }
+.pc-screen > div { position: absolute; left: 0; right: 0; top: -190px; height: 952px; opacity: 0; }
+.pc-screen > div[data-on] { opacity: 1; animation: pc-in 0.4s steps(5) both; }
+.pc-screen img { width: 100%; height: 100%; display: block; }
+@keyframes pc-in { 0% { translate: 16px 0; filter: brightness(1.7) contrast(1.4); } 40% { translate: -11px 5px; } 70% { translate: 5px -3px; filter: none; } 100% { translate: 0 0; } }
+.pc-tall .pc-screen { left: 0; top: 0; width: 400px; height: 866px; border-radius: 0; box-shadow: none; }
+.pc-tall .pc-screen > div { top: -172px; height: 866px; }
+
+/* D. turn */
+.pd { background: #ffe22e; }
+.pd-phone { transition: rotate 0.95s cubic-bezier(0.5, 0, 0.15, 1), scale 0.95s cubic-bezier(0.5, 0, 0.15, 1); }
+.pd[data-beat='1'] .pd-phone { rotate: -90deg; scale: 1.12; }
+.pd-up, .pd-side { position: absolute; transition: opacity 0.25s 0.35s; }
+.pd-up { inset: 0; }
+.pd-up img { width: 100%; height: 100%; display: block; }
+/* Safari keeps a sideways page clear of the island, so the capture is that much narrower */
+.pd-side img { position: absolute; left: 59px; width: 726px; height: 390px; }
+/* the landscape page, turned the other way so it reads upright */
+.pd-side { background: #00c3f5; left: 50%; top: 50%; width: 844px; height: 390px; margin: -195px 0 0 -422px; rotate: 90deg; opacity: 0; }
+.pd[data-beat='1'] .pd-side { opacity: 1; }
+
+/* E. layers */
+.pe { background: #efd98a; perspective: 1500px; }
+.pe .lv-stage { perspective: 1500px; }
+.pe-tilt { position: absolute; left: 197px; top: 4px; width: 246px; height: 532px; transform-style: preserve-3d; transition: transform 1.3s cubic-bezier(0.5, 0, 0.15, 1); }
+.pe-tilt[data-apart] { transform: translate(-46px, 62px) rotateX(54deg) rotateZ(-36deg) scale(0.92); }
+.pe-body, .pe-paper, .pe-layer { position: absolute; inset: 0; border-radius: 38px; transition: transform 1.3s cubic-bezier(0.5, 0, 0.15, 1), box-shadow 1.3s; }
+.pe-body { inset: -8px; border-radius: 46px; background: #0c0d10; }
+.pe-paper { background: #fcfcfa; transform: translateZ(1px); }
+.pe-layer { transform: translateZ(calc(1px + var(--n) * 1px)); overflow: hidden; }
+.pe-layer img { width: 100%; height: 100%; display: block; }
+.pe-tilt[data-apart] .pe-body { box-shadow: -50px 50px 60px rgb(90 60 0 / 0.35); }
+.pe-tilt[data-apart] .pe-paper { transform: translateZ(56px); box-shadow: -16px 16px 24px rgb(0 0 0 / 0.18); }
+.pe-tilt[data-apart] .pe-layer { transform: translateZ(calc(56px + var(--n) * 58px)); }
+.pe-tilt[data-apart] .pe-layer { background: rgb(255 255 255 / 0.13); box-shadow: inset 0 0 0 1px rgb(157 55 26 / 0.28); }
+
+/* F. switcher */
+.pf-card { position: absolute; left: 190px; top: 40px; width: 260px; transition: translate 0.75s cubic-bezier(0.3, 0.1, 0.1, 1) 0.1s, scale 0.75s cubic-bezier(0.3, 0.1, 0.1, 1) 0.1s, opacity 0.3s; }
+.pf-card p { margin: 0 0 10px 8px; font: 600 16px / 1.2 -apple-system, 'Inter', system-ui, sans-serif; color: #17181c; }
+.pf-card > div { height: 563px; border-radius: 40px; overflow: hidden; box-shadow: 0 24px 44px -14px rgb(0 0 0 / 0.5); }
+.pf-card img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.pf-card[data-pos='0'] { z-index: 3; }
+.pf-card[data-pos='1'] { z-index: 4; translate: 290px 0; }
+.pf-card[data-pos='3'] { z-index: 2; translate: -210px 0; scale: 0.93; }
+.pf-card[data-pos='2'] { translate: 580px 0; opacity: 0; transition: none; }
+
+/* G. trio */
+.pg { background: #d9b872; }
+.pg-a { animation: pg-float 9s ease-in-out infinite alternate; }
+.pg-b { animation: pg-float 9s ease-in-out infinite alternate-reverse; }
+@keyframes pg-float { from { translate: 0 14px; } to { translate: 0 -22px; } }
+
+/* H. Mise */
+.pm { background: #1d4ed8; }
+.pm-app { position: absolute; inset: 0; background: #f4f6fb; color: var(--m-ink); font-family: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; }
+.pm-view { position: absolute; inset: 0; padding: 250px 24px 0; opacity: 0; translate: 0 14px; transition: opacity 0.2s, translate 0.4s var(--ease); }
+.pm-app:not([data-menu]) .pm-view:first-child, .pm-app[data-menu] .pm-view:nth-child(2) { opacity: 1; translate: 0 0; }
+.pm-app h4 { margin: 0; font-size: 33px; font-weight: 800; letter-spacing: -0.01em; color: var(--m-ink); }
+.pm-app p { margin: 0; }
+.pm-sub { font: 500 16px var(--m-mono); color: var(--m-mid); }
+.pm-out { margin: 18px 0; padding: 16px 20px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 2.5px #d23b2e; }
+.pm-out span { display: block; font-size: 17px; font-weight: 700; color: var(--m-red); }
+.pm-out strong { font-size: 29px; }
+.pm-list p { display: flex; justify-content: space-between; align-items: center; height: 48px; font-size: 19px; }
+.pm-list em { font: 500 16px var(--m-mono); color: var(--m-mid); }
+.pm-dishes p { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #dfe3ec; }
+.pm-dishes span { font-size: 16px; color: var(--m-mid); }
+.pm-dishes b { display: block; font-size: 21px; color: var(--m-ink); }
+.pm-dishes em { font: 500 18px var(--m-mono); color: var(--m-ink); }
+.pm-dishes { transition: translate 2.6s cubic-bezier(0.4, 0, 0.2, 1); }
+.pm-app[data-menu] .pm-dishes { translate: 0 -96px; transition-delay: 0.9s; }
+.pm-view:nth-child(2) { background: #fdfcf9; }
+.pm-nav { position: absolute; left: 18px; right: 18px; bottom: 26px; z-index: 2; display: flex; padding: 8px; border-radius: 22px; background: #fff; box-shadow: 0 8px 26px rgb(20 30 70 / 0.18); }
+.pm-nav span { position: relative; flex: 1; padding: 17px 0; text-align: center; font-size: 19px; font-weight: 700; transition: color 0.25s; }
+.pm-nav i { position: absolute; left: 8px; top: 8px; bottom: 8px; width: calc(50% - 8px); border-radius: 15px; background: #1d4ed8; transition: translate 0.4s var(--ease); }
+.pm-app[data-menu] .pm-nav i { translate: 100% 0; }
+.pm-app:not([data-menu]) .pm-nav span:nth-of-type(1), .pm-app[data-menu] .pm-nav span:nth-of-type(2) { color: #fff; }
+
+/* Portrait spreads: the top of each phone page, where the picture and the word are */
+.pv .pa-page > img { inset: auto; left: 0; top: -92px; width: 400px; height: auto; }
+.pv { background: #efd98a; }
+
+/* Portrait Mise */
+.ml-tall .ml-shift { margin-top: calc(var(--i) * 18px); }
+.ml-tall .ml-shift > span { display: none; }
+.ml-tall .ml-bar { left: 14px; right: 14px; justify-content: space-between; }
+.ml-tall .ml-board { left: 14px; top: 44px; height: 480px; }
+.m8-tall .m8-card { left: 20px; top: 118px; width: 360px; padding: 22px 22px 26px; }
+.m8-tall .m8-menu { left: 22px; right: 22px; }
+.m8-tall .m8-menu span { display: none; }
+.m8-tall .m8-big { transform: none; }
+.m8-tall .m8-head > span { font-size: 14px; }

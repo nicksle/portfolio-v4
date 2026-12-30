@@ -30,7 +30,7 @@ export interface ShowcaseItem {
   title: string
   tag: string
   color: string
-  shape: 'wide' | 'square' | 'tall'
+  shape: 'wide' | 'square' | 'tall' | 'portrait'
   src?: string
   kind?: 'image' | 'video'
   /** A scene drawn live instead of an image or clip */
