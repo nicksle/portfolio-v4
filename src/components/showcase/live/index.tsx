@@ -3,6 +3,7 @@ import { MiseEightySix, MiseLineup, MiseSync } from './MiseTiles'
 import { JavierSpreads } from './Spreads'
 import { SafariAddress, SafariDeck, SafariDuo, SafariMise, SafariOverview, SafariPill, SafariResize, SafariTabs } from './SafariTiles'
 import { PhoneLayers, PhoneMise, PhoneSwipe, PhoneSwitcher, PhoneTap, PhoneTrio, PhoneTurn, PhoneWall, PortraitSpreads } from './PhoneTiles'
+import { PlateHardReset, PlateHomes, PlateParasol, PlateSummers, ShotHardReset, ShotHomes, ShotMise, ShotParasol, ShotSummers } from './RenderTiles'
 
 const LineupTall = (p: { label: string }) => <MiseLineup {...p} tall />
 const EightySixTall = (p: { label: string }) => <MiseEightySix {...p} tall />
@@ -30,6 +31,16 @@ export const LIVE = {
   'phone-switcher': PhoneSwitcher,
   'phone-trio': PhoneTrio,
   'phone-mise': PhoneMise,
+  // rendered sets
+  'shot-summers': ShotSummers,
+  'shot-homes': ShotHomes,
+  'shot-hardreset': ShotHardReset,
+  'shot-mise': ShotMise,
+  'shot-parasol': ShotParasol,
+  'plate-homes': PlateHomes,
+  'plate-summers': PlateSummers,
+  'plate-parasol': PlateParasol,
+  'plate-hardreset': PlateHardReset,
   // 4:5, for the carousel on phones
   'tall-lineup': LineupTall,
   'tall-86': EightySixTall,

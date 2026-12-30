@@ -44,7 +44,7 @@ const PAGES = [
   { src: homesAround, back: '#e9b9a4' }, { src: homesWinter, back: '#5e8fb5' },
 ]
 const SWIPE = PAGES.map(() => 2300)
-const at = (i: number, beat: number, n: number) => (i === beat ? 'front' : i === (beat + n - 1) % n ? 'gone' : 'next')
+export const at = (i: number, beat: number, n: number) => (i === beat ? 'front' : i === (beat + n - 1) % n ? 'gone' : 'next')
 
 export function PhoneSwipe({ label }: P) {
   const [ref, beat] = useBeats<HTMLDivElement>(SWIPE, 0)
@@ -169,6 +169,22 @@ const MENU = [
   ['Crispy Halloumi', 'Wildflower honey, aleppo chili, truffle oil', '$13'], ['French Fries', 'Parasol seasoning, garlic toum, herby dip', '$9'],
   ['Olive Medley', 'Mediterranean blend', '$7'], ['Rainbow Carrots', 'Walnut piperade, balsamic drizzle', '$15'], ['Stuffed Dates', 'Goat cheese, pistachio, honey', '$7'],
 ]
+export function FloorApp({ menu, full }: { menu: boolean; full?: boolean }) {
+  return (
+    <div className={`pm-app${full ? ' pm-full' : ''}`} data-menu={menu || undefined}>
+      <div className="pm-view">
+        <h4>Saturday daytime</h4><p className="pm-sub">Updated 2 min ago</p>
+        <div className="pm-out"><span>86’d tonight</span><strong>Mimosa Carafe</strong></div>
+        <div className="pm-list">{ROSTER.map(([n, t]) => <p key={n}><b>{n}</b><em>{t}</em></p>)}</div>
+      </div>
+      <div className="pm-view">
+        <div className="pm-dishes">{MENU.map(([n, d, p]) => <p key={n}><span><b>{n}</b>{d}</span><em>{p}</em></p>)}</div>
+      </div>
+      <div className="pm-nav"><i /><span>Tonight</span><span>Menu notes</span></div>
+    </div>
+  )
+}
+
 /* tonight · tap · the menu, scrolling · tap back */
 const FLOOR = [2400, 450, 3600, 450] as const
 export function PhoneMise({ label }: P) {
@@ -177,17 +193,7 @@ export function PhoneMise({ label }: P) {
   return (
     <Stage hostRef={ref} width={640} height={544} label={label} beat={beat} className="pm">
       <Phone w={350} x={145} y={-190}>
-        <div className="pm-app" data-menu={menu || undefined}>
-          <div className="pm-view">
-            <h4>Saturday daytime</h4><p className="pm-sub">Updated 2 min ago</p>
-            <div className="pm-out"><span>86’d tonight</span><strong>Mimosa Carafe</strong></div>
-            <div className="pm-list">{ROSTER.map(([n, t]) => <p key={n}><b>{n}</b><em>{t}</em></p>)}</div>
-          </div>
-          <div className="pm-view">
-            <div className="pm-dishes">{MENU.map(([n, d, p]) => <p key={n}><span><b>{n}</b>{d}</span><em>{p}</em></p>)}</div>
-          </div>
-          <div className="pm-nav"><i /><span>Tonight</span><span>Menu notes</span></div>
-        </div>
+        <FloorApp menu={menu} />
       </Phone>
       {(beat === 1 || beat === 3) && <Finger k={beat} kind="tap" x={beat === 1 ? 402 : 240} y={466} />}
     </Stage>

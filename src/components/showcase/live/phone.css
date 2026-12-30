@@ -126,3 +126,6 @@
 .m8-tall .m8-menu span { display: none; }
 .m8-tall .m8-big { transform: none; }
 .m8-tall .m8-head > span { font-size: 14px; }
+
+/* the whole app, from the top of the screen */
+.pm-full .pm-view { padding-top: 84px; }

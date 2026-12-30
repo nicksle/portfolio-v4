@@ -26,6 +26,19 @@ const ROUND_2: ShowcaseItem[] = [
   t('duo', 'safari-duo', 'G. Desktop and phone', 'the same moment on both', 'tall'),
   t('deck', 'safari-deck', 'H. Deck', 'windows dropping away one by one', 'tall'),
 ]
+const ROUND_4: ShowcaseItem[] = [
+  t('r-summers', 'shot-summers', 'Q. Poolside', 'SUMMERS on pool tile, under water light', 'tall'),
+  t('r-homes', 'shot-homes', 'R. Window light', 'HOMES by Javier on sunlit plaster', 'tall'),
+  t('r-mise', 'shot-mise', 'S. On the pass', 'Mise on kitchen steel, between the tickets', 'tall'),
+  t('r-hardreset', 'shot-hardreset', 'T. Neon', 'Hard Reset on a wet club floor', 'tall'),
+  t('r-parasol', 'shot-parasol', 'U. Under the parasol', 'Parasol on linen, in the fringe’s shadow', 'tall'),
+]
+const SETS: ShowcaseItem[] = [
+  t('p-homes', 'plate-homes', 'V. HOMES by Javier', 'plaster and window light'),
+  t('p-summers', 'plate-summers', 'W. SUMMERS', 'pool tile'),
+  t('p-parasol', 'plate-parasol', 'X. Parasol', 'linen and fringe shadow'),
+  t('p-hardreset', 'plate-hardreset', 'Y. Hard Reset', 'neon on wet concrete'),
+]
 const ROUND_3: ShowcaseItem[] = [
   t('swipe', 'phone-swipe', 'I. Swipe', 'a thumb pages through HOMES by Javier', 'tall'),
   t('turn', 'phone-turn', 'J. Turn', 'the SUMMERS logo re-stacks when the phone rotates', 'tall'),
@@ -69,6 +82,8 @@ function Board({ title, items, narrow }: { title: string; items: ShowcaseItem[];
 
 createRoot(document.getElementById('root')!).render(
   <main>
+    <Board title="Round 4: a real phone, on real sets" items={ROUND_4} />
+    <Board title="Round 4: Safari on the same sets" items={SETS} />
     <Board title="Round 3: on a phone" items={ROUND_3} />
     <Board title="Round 3: portrait tiles, for people visiting on a phone" items={PORTRAIT} narrow />
     <Board title="Round 2: in Safari" items={ROUND_2} />
