@@ -85,6 +85,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--focus, 50% 50%);
 }
 
 /* Placeholder art: the tile's colour as light, no solid fill, so the

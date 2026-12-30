@@ -7,6 +7,7 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import { TOP_ROW, BOTTOM_ROW } from '@/data/showcase'
 import type { ShowcaseItem } from '@/data/showcase'
 import { InViewVideo } from '../media/InViewVideo'
+import { LIVE } from './live'
 import './Showcase.css'
 
 /**
@@ -44,10 +45,14 @@ const ALL_ITEMS: ShowcaseItem[] = Array.from(
 ).flat().filter(Boolean)
 
 function Tile({ item }: { item: ShowcaseItem }) {
-  const style = { '--glow': item.color } as CSSProperties
+  const style = { '--glow': item.color, '--focus': item.focus } as CSSProperties
+  const Live = item.live ? LIVE[item.live] : null
+  const filled = Boolean(item.src || Live)
   return (
-    <figure className={`grid-cell sc-tile sc-${item.shape}${item.src ? ' sc-has-media' : ''}`} style={style}>
-      {item.src ? (
+    <figure className={`grid-cell sc-tile sc-${item.shape}${filled ? ' sc-has-media' : ''}`} style={style}>
+      {Live ? (
+        <Live label={item.alt ?? item.title} />
+      ) : item.src ? (
         item.kind === 'video' ? (
           <InViewVideo src={item.src} poster={item.poster} label={item.alt ?? item.title} />
         ) : (
@@ -58,7 +63,7 @@ function Tile({ item }: { item: ShowcaseItem }) {
       )}
       {/* Image tiles show the image alone (its title is the alt text); a
           placeholder still names the project until it has an image */}
-      {!item.src && (
+      {!filled && (
         <figcaption>
           <span className="sc-title">{item.title}</span>
           <span className="sc-tag">{item.tag}</span>

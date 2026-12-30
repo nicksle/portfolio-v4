@@ -1,0 +1,119 @@
+/* ===============================================================
+   Safari: the window (Safari.tsx) and the tiles that use it.
+   Everything in the bar is sized by --u, so a tile can make the
+   address the star or keep it quiet.
+   =============================================================== */
+
+.sf {
+  --bar: #f7f7f8; --ink: #2b2c30; --field: #e9e9ec; --line: rgb(0 0 0 / 0.08);
+  position: absolute; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: calc(13 * var(--u)); background: var(--bar); color: var(--ink);
+  box-shadow: 0 0 0 0.75px rgb(0 0 0 / 0.22), 0 26px 50px -14px rgb(0 0 0 / 0.42);
+  font: 500 calc(12 * var(--u)) / 1 -apple-system, 'Inter', system-ui, sans-serif;
+}
+.sf[data-dark] { --bar: #26272b; --ink: #e8e8ea; --field: #38393f; --line: rgb(255 255 255 / 0.08); }
+.sf-bar { flex: none; display: flex; align-items: center; gap: calc(11 * var(--u)); height: calc(42 * var(--u)); padding: 0 calc(14 * var(--u)); }
+.sf-lights { display: flex; gap: calc(7 * var(--u)); margin-right: calc(4 * var(--u)); }
+.sf-lights i { width: calc(11 * var(--u)); height: calc(11 * var(--u)); border-radius: 50%; background: #ff5f57; }
+.sf-lights i:nth-child(2) { background: #febc2e; }
+.sf-lights i:nth-child(3) { background: #28c840; }
+.sf-ic { flex: none; display: grid; font-size: calc(16 * var(--u)); opacity: 0.72; }
+.sf-off { opacity: 0.28; }
+.sf-url {
+  position: relative; flex: 1; min-width: 0; height: calc(26 * var(--u)); padding: 0 calc(10 * var(--u)); overflow: hidden;
+  display: flex; align-items: center; justify-content: center; gap: calc(5 * var(--u));
+  border-radius: calc(13 * var(--u)); background: var(--field); white-space: nowrap;
+}
+.sf-url svg { flex: none; font-size: calc(11 * var(--u)); opacity: 0.6; }
+.sf-url b { position: absolute; left: 0; bottom: 0; height: calc(2 * var(--u)); width: 100%; background: #0a7aff; scale: 0 1; transform-origin: 0 50%; opacity: 0; }
+.sf[data-loading] .sf-url b { scale: 0.92 1; opacity: 1; transition: scale 0.65s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.sf[data-focus] .sf-url { box-shadow: 0 0 0 calc(2.5 * var(--u)) rgb(10 122 255 / 0.65); }
+.sf-tabs { flex: none; display: flex; gap: 3px; height: 30px; padding: 0 8px 5px; }
+.sf-tabs span {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 12px; font-size: 11.5px; opacity: 0.6; transition: background-color 0.2s, opacity 0.2s;
+}
+.sf-tabs span[data-on] { background: #fff; opacity: 1; box-shadow: 0 1px 3px rgb(0 0 0 / 0.16); }
+.sf-tabs i { width: 9px; height: 9px; border-radius: 3px; }
+.sf-page { position: relative; flex: 1; overflow: hidden; border-top: 1px solid var(--line); background: #fff; }
+.sf[data-dark] .sf-page { background: #050506; }
+.sf-page > img, .sf-page > video, .sf-layer > img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0;
+}
+.sf-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.18s; }
+.sf-layer[data-on] { opacity: 1; z-index: 1; }
+
+/* the address pill */
+.sf-pill {
+  position: absolute; z-index: 4; left: 50%; bottom: 18px; translate: -50% 0; display: flex; gap: 8px; color: #fff;
+  font: 500 15px / 1 -apple-system, 'Inter', system-ui, sans-serif;
+}
+.sf-round, .sf-pill-url {
+  display: flex; align-items: center; justify-content: center; gap: 7px; height: 40px; border-radius: 20px; white-space: nowrap;
+  background: rgb(255 255 255 / 0.16); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22), 0 6px 18px rgb(0 0 0 / 0.22);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6);
+}
+.sf-round { width: 40px; font-size: 17px; }
+.sf-pill-url { min-width: 190px; padding: 0 18px; }
+.sf-pill-url svg { font-size: 13px; opacity: 0.75; }
+
+/* the phone */
+.sfp { position: absolute; width: 238px; height: 500px; padding: 8px; border-radius: 46px; background: #0d0e11; box-shadow: 0 30px 56px -14px rgb(0 0 0 / 0.55); }
+.sfp-screen { position: relative; height: 100%; border-radius: 38px; overflow: hidden; background: #00c8f8; }
+.sfp-screen > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sfp-island { position: absolute; z-index: 3; top: 10px; left: 50%; width: 72px; height: 21px; margin-left: -36px; border-radius: 11px; background: #0d0e11; }
+
+/* ---------- The tiles ---------- */
+
+.st-back { position: absolute; inset: 0; transition: background-color 0.45s ease; }
+.st .sf-page > .sf-layer { transition: opacity 0.12s; }
+
+.sa { background: #ff2bd1; }
+/* a tighter bar, so the whole address fits */
+.sa :is(.sf-ic:nth-of-type(2), .sf-off) { display: none; }
+.sa .sf-url { font-size: 19px; justify-content: flex-start; padding-left: 20px; }
+.sa[data-beat='2'] .sf-url, .sa[data-beat='3'] .sf-url, .sa[data-beat='4'] .sf-url { padding-left: 14px; }
+.sa .sa-type { display: block; }
+.sa[data-beat='0'] .sa-type { clip-path: inset(-4px 100% -4px 0); }
+.sa[data-beat='1'] .sa-type { clip-path: inset(-4px 0 -4px 0); transition: clip-path 1.25s steps(21); }
+
+.sr { background: #e9b9a4; }
+.sr-win { transition: width 0.95s cubic-bezier(0.6, 0, 0.2, 1); }
+.sr .sf-layer { transition: opacity 0.3s 0.35s; }
+.sr .sf-layer > img { object-position: 0 0; }
+.sr[data-beat='1'] .sf-bar .sf-ic:nth-of-type(n+6), .sr[data-beat='2'] .sf-ic, .sr[data-beat='3'] .sf-ic { display: none; }
+.sr-size { position: absolute; left: 0; top: 40px; font: 500 34px / 1 -apple-system, 'Inter', system-ui, sans-serif; letter-spacing: -0.03em; color: #5e2413; transition: translate 0.95s cubic-bezier(0.6, 0, 0.2, 1); }
+.sr-size { opacity: 1; transition: translate 0.95s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.3s; }
+.sr-size[data-off] { opacity: 0; }
+.sr-size b { font-weight: 500; }
+.sr .lv-cursor { transition: translate 0.95s cubic-bezier(0.6, 0, 0.2, 1); }
+
+.sd { background: #ffe22e; }
+
+.sk { background: #17181c; }
+.sk-card {
+  position: absolute; left: 44px; top: 148px; width: 552px; height: 380px; transform-origin: 50% 0;
+  transition: translate 0.8s cubic-bezier(0.5, 0, 0.15, 1), scale 0.8s cubic-bezier(0.5, 0, 0.15, 1), opacity 0.35s;
+}
+.sk-card[data-pos='0'] { z-index: 4; }
+.sk-card[data-pos='1'] { z-index: 3; scale: 0.92; translate: 0 -52px; }
+.sk-card[data-pos='2'] { z-index: 2; scale: 0.84; translate: 0 -100px; }
+/* the one just seen drops out of frame, then waits unseen at the back */
+.sk-card[data-pos='3'] { z-index: 5; translate: 0 400px; opacity: 1; }
+
+.sp > .lv-stage > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.sm { background: #f3c78b; }
+
+.so { background: #d4d6db; }
+.so-tab { position: absolute; left: var(--x); top: var(--y); width: 276px; height: 164px; }
+.so-tab p { position: absolute; bottom: -1px; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; font: 500 12px / 1 -apple-system, 'Inter', system-ui, sans-serif; color: #2b2c30; }
+.so-tab p i { width: 9px; height: 9px; border-radius: 3px; }
+.so-tab > div {
+  position: absolute; left: 0; top: 0; width: 276px; height: 142px; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.35);
+  transition: left 0.6s cubic-bezier(0.5, 0, 0.15, 1), top 0.6s cubic-bezier(0.5, 0, 0.15, 1), width 0.6s cubic-bezier(0.5, 0, 0.15, 1), height 0.6s cubic-bezier(0.5, 0, 0.15, 1), border-radius 0.6s;
+}
+.so-tab img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.so-tab[data-last] { z-index: 2; }
+.so-tab[data-open] > div { left: calc(-1 * var(--x)); top: calc(-1 * var(--y)); width: 640px; height: 360px; border-radius: 0; }

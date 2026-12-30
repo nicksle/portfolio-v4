@@ -5,6 +5,7 @@
  * be written. Each entry's projects reuse the showcase's media so a project
  * lives in one place; `featured` marks the one that leads the entry.
  */
+import type { LiveName } from '@/components/showcase/live'
 import shotMise from '@/assets/showcase/mise/still-lineup.webp'
 import miseLineup from '@/assets/showcase/mise/lineup.mp4'
 import miseLineupPoster from '@/assets/showcase/mise/lineup-poster.webp'
@@ -45,6 +46,14 @@ import parasolPhonePoster from '@/assets/showcase/parasol/phone-poster.webp'
 import hrSite from '@/assets/showcase/hardreset/site.mp4'
 import hrHero from '@/assets/showcase/hardreset/hero.webp'
 import hrBoot from '@/assets/showcase/hardreset/boot.webp'
+import javierSpread from '@/assets/showcase/javier/spread-homes-tile.webp'
+import javierWinterSpread from '@/assets/showcase/javier/spread-winter.webp'
+import parasolTile from '@/assets/showcase/parasol/open-tile.webp'
+import parasolTileClip from '@/assets/showcase/parasol/open-tile.mp4'
+import parasolOpen from '@/assets/showcase/parasol/open.mp4'
+import parasolOpenPoster from '@/assets/showcase/parasol/open-poster.webp'
+import hrBootToLogo from '@/assets/showcase/hardreset/boot-to-logo.mp4'
+import hrLogo from '@/assets/showcase/hardreset/boot-to-logo-poster.webp'
 import hrParty from '@/assets/showcase/hardreset/party.webp'
 import hrDjs from '@/assets/showcase/hardreset/djs.webp'
 import hrAbout from '@/assets/showcase/hardreset/about.webp'
@@ -57,6 +66,8 @@ import shotJetfuel from '@/assets/showcase/jetfuel.svg'
 import shotCashapp from '@/assets/showcase/cashapp.svg'
 
 export interface WorkProject {
+  /** A scene drawn live (components/showcase/live) as the thumbnail, over `media` */
+  live?: LiveName
   id: string
   title: string
   tag: string
@@ -124,13 +135,13 @@ export const WORK: WorkEntry[] = [
       { src: summersReveal, poster: summersRevealPoster, caption: 'SUMMERS · The animated logo' },
       { src: summersSite, poster: summersSitePoster, caption: 'SUMMERS · The site, from preloader to pool' },
       { src: javierTour, poster: javierTourPoster, caption: 'HOMES by Javier · The spreads' },
-      { src: javierWinter, caption: 'HOMES by Javier · This month in HOME' },
-      { src: parasolSite, poster: parasolSitePoster, caption: 'Parasol · The parasol preloader' },
-      { src: parasolBloom, poster: parasolBloomPoster, caption: 'Parasol · Bloom on hover' },
+      { src: javierWinterSpread, caption: 'HOMES by Javier · This month in HOME' },
+      { src: parasolOpen, poster: parasolOpenPoster, caption: 'Parasol · The parasol preloader' },
+      { src: hrBootToLogo, poster: hrLogo, caption: 'Hard Reset · Boot to logo' },
     ],
     projects: [
       {
-        id: 'mise', title: 'Mise', tag: 'Restaurant ops · 0→1', media: shotMise, featured: true,
+        id: 'mise', title: 'Mise', tag: 'Restaurant ops · 0→1', media: shotMise, live: 'mise-lineup', featured: true,
         summary: "A floor-management tool for restaurants, built on Square's team and labor APIs: the day's line-up, specials and 86s, menus, events and a staff board on the phone.",
         quick: {
           meta: 'Product design and build · 2026 · React, Cloudflare, Square APIs',
@@ -166,7 +177,7 @@ export const WORK: WorkEntry[] = [
         },
       },
       {
-        id: 'javier', title: 'Homes by Javier', tag: 'Web · Realtor site', media: javierHomes,
+        id: 'javier', title: 'Homes by Javier', tag: 'Web · Realtor site', media: javierSpread,
         quick: {
           meta: 'Brand and web · 2026 · HTML, CSS, JavaScript',
           body: [
@@ -183,7 +194,7 @@ export const WORK: WorkEntry[] = [
         },
       },
       {
-        id: 'parasol-site', title: 'Parasol', tag: 'Web · Restaurant site', media: parasolSitePoster,
+        id: 'parasol-site', title: 'Parasol', tag: 'Web · Restaurant site', media: parasolTile, preview: parasolTileClip,
         quick: {
           meta: 'Web design and build · 2026 · React Router, Vite',
           body: [
@@ -201,7 +212,7 @@ export const WORK: WorkEntry[] = [
         },
       },
       {
-        id: 'hardreset-site', title: 'Hard Reset', tag: 'Web · Party collective site', media: hrHero,
+        id: 'hardreset-site', title: 'Hard Reset', tag: 'Web · Party collective site', media: hrLogo, preview: hrBootToLogo,
         quick: {
           meta: 'Web design and build · 2026 · React Router, TypeScript',
           body: [
