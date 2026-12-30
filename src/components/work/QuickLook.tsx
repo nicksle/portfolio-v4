@@ -1,4 +1,5 @@
 import { InViewVideo } from '../media/InViewVideo'
+import { LIVE } from '../showcase/live'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
@@ -107,7 +108,7 @@ export function WorkCards({ entry, onCase }: { entry: WorkEntry; onCase: (projec
  * The clip loads only when first wanted. Reduced motion keeps the still.
  */
 function Thumb({ p }: { p: WorkProject }) {
-  const clip = p.preview ?? p.quick?.media.find((m) => isVideo(m.src))?.src
+  const clip = p.live ? undefined : p.preview ?? p.quick?.media.find((m) => isVideo(m.src))?.src
   const boxRef = useRef<HTMLSpanElement>(null)
   const vidRef = useRef<HTMLVideoElement>(null)
   const [live, setLive] = useState(false)
@@ -161,6 +162,8 @@ function Thumb({ p }: { p: WorkProject }) {
     }
   }, [clip])
 
+  const Live = p.live && LIVE[p.live]
+  if (Live) return <span className="wc-thumb wc-live"><Live label={`${p.title}, drawn live`} /></span>
   if (!p.media) return <span className="wc-empty">Image TBD</span>
   return (
     <span ref={boxRef} className={`wc-thumb${clip ? ' has-clip' : ''}${live ? ' is-live' : ''}`}>
