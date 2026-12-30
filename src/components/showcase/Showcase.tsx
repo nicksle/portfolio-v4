@@ -220,14 +220,18 @@ function useWheel(colRef: React.RefObject<HTMLDivElement | null>, seconds: numbe
   }, [colRef, seconds, on])
 }
 
-/** The column's motion: the wheel, or ?carousel=arc for the earlier one (a straight scroll bent onto a curve) */
-const CAROUSEL: 'wheel' | 'arc' =
-  new URLSearchParams(window.location.search).get('carousel') === 'arc' ? 'arc' : 'wheel'
+/** The column's motion: a plain straight scroll (up on desktop, sideways
+    on phones). ?carousel=wheel or ?carousel=arc bring back the curved
+    versions for comparison. */
+const CAROUSEL: 'straight' | 'wheel' | 'arc' = (() => {
+  const v = new URLSearchParams(window.location.search).get('carousel')
+  return v === 'wheel' || v === 'arc' ? v : 'straight'
+})()
 
 function Column({ items, seconds }: { items: ShowcaseItem[]; seconds: number }) {
   const colRef = useRef<HTMLDivElement>(null)
   const wheel = CAROUSEL === 'wheel'
-  useArc(colRef, !wheel)
+  useArc(colRef, CAROUSEL === 'arc')
   useWheel(colRef, seconds, wheel)
   return (
     <div ref={colRef} className="sc-col" data-wheel={wheel || undefined} style={{ '--sc-duration': `${seconds}s`, '--arc-max': `${ARC_MAX}px` } as CSSProperties}>
