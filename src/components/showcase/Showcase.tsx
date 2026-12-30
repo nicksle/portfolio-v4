@@ -234,7 +234,7 @@ function Column({ items, seconds }: { items: ShowcaseItem[]; seconds: number }) 
   useArc(colRef, CAROUSEL === 'arc')
   useWheel(colRef, seconds, wheel)
   return (
-    <div ref={colRef} className="sc-col" data-wheel={wheel || undefined} style={{ '--sc-duration': `${seconds}s`, '--arc-max': `${ARC_MAX}px` } as CSSProperties}>
+    <div ref={colRef} className="sc-col" data-wheel={wheel || undefined} data-arc={CAROUSEL === 'arc' || undefined} style={{ '--sc-duration': `${seconds}s`, '--arc-max': `${ARC_MAX}px` } as CSSProperties}>
       <div className="sc-track">
         <div className="sc-set">
           {items.map((item) => <Tile key={item.id} item={item} />)}

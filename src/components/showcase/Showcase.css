@@ -209,8 +209,8 @@
    =============================================================== */
 
 .showcase[data-layout='column'] {
-  --col-w: clamp(320px, 46vw, 640px);   /* the carousel column */
-  --col-gap: clamp(32px, 5vw, 96px);    /* between the headline and the carousel */
+  --col-w: clamp(320px, 47vw, 660px);   /* the carousel column */
+  --col-gap: clamp(32px, 4vw, 56px);    /* between the headline and the carousel */
 }
 
 .sc-col {
@@ -255,6 +255,12 @@
   height: auto;
 }
 .showcase[data-layout='column'] .sc-wide   { aspect-ratio: 16 / 9; }
+
+/* The captures sit on a backdrop with wide margins round the browser or
+   phone; zoom in so the screen fills the tile. The square SUMMERS tiles
+   are already full-bleed. */
+.showcase[data-layout='column'] .sc-wide :is(img, video) { scale: 1.22; }
+.showcase[data-layout='column'] .sc-tall :is(img, video) { scale: 1.14; }
 .showcase[data-layout='column'] .sc-square { aspect-ratio: 16 / 11; }
 .showcase[data-layout='column'] .sc-tall   { aspect-ratio: 4 / 3.4; }
 
@@ -460,7 +466,7 @@ html[data-docked] .showcase[data-layout='column'] .sc-col { top: calc(var(--dock
    --arc-r on each): narrower by the arc's reach, nudged right and tilted
    along the curve as they near the top and bottom. */
 @media (min-width: 761px) {
-  .showcase[data-layout='column'] .sc-col:not([data-wheel]) .sc-tile {
+  .showcase[data-layout='column'] .sc-col[data-arc] .sc-tile {
     width: calc(100% - var(--glass-gap) - var(--arc-max, 72px));
     /* more room between tiles, so the tilted ones near the ends don't
        overlap their neighbours */
