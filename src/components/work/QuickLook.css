@@ -263,3 +263,10 @@
 @media (hover: none) {
   .wc button:has(.wc-thumb.has-clip) { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 }
+
+/* Safari can let a picture's own width push a grid item wider than its
+   column, so the right-hand card runs into the frame's border. Every grid
+   item may shrink to its track, and media never outgrows its box. */
+.wc-grid > *, .wc-card, .wc-tile, .ql-inner > *, .ql-mosaic > * { min-width: 0; }
+.wc-thumb, .wc-thumb > img, .wc-thumb > video, .ql-piece img, .ql-piece video { max-width: 100%; }
+.wc { max-width: 100%; }
