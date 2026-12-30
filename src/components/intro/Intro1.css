@@ -704,6 +704,10 @@
   height: 115px;
 }
 
+.laptop-body {
+  fill: var(--color-base, #0e0e10);
+}
+
 .laptop-screen {
   fill: var(--color-base, #0e0e10);
   transition: fill 0.3s ease;

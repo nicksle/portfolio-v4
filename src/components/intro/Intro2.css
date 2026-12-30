@@ -208,20 +208,17 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    #ed0000 0%,
-    #f23204 20%,
-    #fec10f 40%,
-    #fddb0f 60%,
-    #04dbba 80%,
-    #0059ce 100%,
-    #ed0000 120%
-  );
-  background-size: 200% 100%;
+  /* a mesh: five colour blobs drifting over the yellow */
+  background:
+    radial-gradient(closest-side, #ed0000, #ed000000) 0% 0% / 70% 160% no-repeat,
+    radial-gradient(closest-side, #fec10f, #fec10f00) 100% 0% / 65% 150% no-repeat,
+    radial-gradient(closest-side, #04dbba, #04dbba00) 100% 100% / 60% 170% no-repeat,
+    radial-gradient(closest-side, #0059ce, #0059ce00) 0% 100% / 70% 170% no-repeat,
+    radial-gradient(closest-side, #f23204, #f2320400) 50% 50% / 50% 140% no-repeat,
+    #fddb0f;
   opacity: 0;
   z-index: -1;
-  animation: gradientWave 8s ease-in-out infinite;
+  animation: meshDrift 14s ease-in-out infinite alternate;
   filter: contrast(120%) brightness(110%) url(#grainNoise);
   transition: opacity 0.4s ease;
 }
@@ -235,16 +232,15 @@
   color: var(--color-base);
 }
 
-@keyframes gradientWave {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+@keyframes meshDrift {
+  0%   { background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 50% 50%; }
+  25%  { background-position: 35% 20%, 70% 80%, 85% 30%, 10% 60%, 20% 30%; }
+  50%  { background-position: 90% 30%, 20% 70%, 40% 0%, 60% 100%, 70% 80%; }
+  75%  { background-position: 60% 100%, 0% 20%, 0% 60%, 100% 40%, 40% 10%; }
+  100% { background-position: 100% 100%, 30% 0%, 20% 100%, 90% 0%, 60% 60%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro2-section .text-r2::before { animation: none; }
 }
 
 .intro2-section .text-r2 .char {

@@ -146,6 +146,8 @@ export function Intro1({ onNext, onLogoHover }: Intro1Props) {
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
+          {/* a solid body behind the outline, so the laptop reads as filled */}
+          <path className="laptop-body" d="M0 0H116V108H108V122H8V108H0Z" />
           <defs>
             <clipPath id="intro1-screen-clip">
               <rect x="18" y="20" width="80" height="57" />
