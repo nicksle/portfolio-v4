@@ -1,0 +1,8 @@
+body { margin: 0; background: #dcd8ce; color: #17181c; }
+main { box-sizing: border-box; min-height: 100vh; padding: 28px 24px 48px; }
+section + section { margin-top: 56px; }
+h2 { margin: 0 0 18px; font: 500 26px/1.1 system-ui, sans-serif; letter-spacing: -0.02em; color: #17181c; }
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 28px 24px; align-items: start; }
+.board p { margin: 8px 0 0; font: 14px/1.45 system-ui, sans-serif; color: #17181c; }
+.cell { position: relative; overflow: hidden; margin: 0; }
+.cell > img, .cell > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
