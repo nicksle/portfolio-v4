@@ -238,8 +238,12 @@
 @media (max-width: 760px) {
   .wc-card { grid-template-columns: 1fr; }
   .wc-card-media { border-right: 0; border-bottom: 1px solid var(--ink, #f4f1e8); }
-  .wc-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .wc-tile-title { font-size: 15px; }
+  /* phones: the Quick looks stack in one column, full width, so their
+     text has room (two across squeezed the tags onto two lines) */
+  .wc-grid { grid-template-columns: 1fr; gap: 12px; }
+  .wc-tile-media { aspect-ratio: 16 / 10; }
+  .wc-tile-text { padding: 14px 16px 16px; }
+  .wc-tile-title { font-size: 18px; }
   .ql-inner { grid-template-columns: 1fr; gap: 18px; padding: 16px; }
   .ql-text { position: static; order: -1; }
   .ql-mosaic { gap: 8px; }
