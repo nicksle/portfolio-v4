@@ -255,15 +255,9 @@
   width: calc(100% - var(--glass-gap));
   height: auto;
 }
-.showcase[data-layout='column'] .sc-wide   { aspect-ratio: 16 / 9; }
-
-/* The captures sit on a backdrop with wide margins round the browser or
-   phone; zoom in so the screen fills the tile. The square SUMMERS tiles
-   are already full-bleed. */
-.showcase[data-layout='column'] .sc-wide :is(img, video) { scale: 1.22; }
-.showcase[data-layout='column'] .sc-tall :is(img, video) { scale: 1.14; }
-.showcase[data-layout='column'] .sc-square { aspect-ratio: 16 / 11; }
-.showcase[data-layout='column'] .sc-tall   { aspect-ratio: 4 / 3.4; }
+/* Every tile in the column is the same size: one 4:3 frame, whatever its
+   shape in the two-row layout. The rendered scenes fill it edge to edge. */
+.showcase[data-layout='column'] .sc-tile { aspect-ratio: 4 / 3; }
 
 /* Headline: the left column, bottom-aligned, with room to be bigger and no
    shade, since nothing runs behind it any more */

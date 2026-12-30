@@ -1,15 +1,5 @@
-// Real work only: captures of shipped sites, and Mise drawn live from the working app
+// Real work only, shown in rendered scenes: each site live on a phone or in Safari, on a set in its own colours
 import type { LiveName } from '@/components/showcase/live'
-import summersStacked from '@/assets/showcase/summers/reveal-stacked.mp4'
-import summersStackedPoster from '@/assets/showcase/summers/reveal-stacked-poster.webp'
-import summersPoolSquare from '@/assets/showcase/summers/pool-square.webp'
-import javierBy from '@/assets/showcase/javier/spread-by.webp'
-import parasolOpen from '@/assets/showcase/parasol/open.mp4'
-import parasolOpenPoster from '@/assets/showcase/parasol/open-poster.webp'
-import parasolInstitution from '@/assets/showcase/parasol/institution.webp'
-import hardresetBoot from '@/assets/showcase/hardreset/boot-to-logo.mp4'
-import hardresetBootPoster from '@/assets/showcase/hardreset/boot-to-logo-poster.webp'
-import hardresetDeck from '@/assets/showcase/hardreset/deck.webp'
 
 /**
  * What the two showcase rows scroll through: only real work (no mockups).
@@ -43,18 +33,16 @@ export interface ShowcaseItem {
 }
 
 export const TOP_ROW: ShowcaseItem[] = [
-  { id: 'mise',         title: 'Mise',            tag: 'Restaurant ops · 0→1',     color: '233 116 81',  shape: 'wide',   live: 'mise-lineup', alt: 'Mise: the line-up switching from the morning crew to the evening crew' },
-  { id: 'summers-logo', title: 'SUMMERS',         tag: 'Animated logo',            color: '0 221 255',   shape: 'square', src: summersStacked, kind: 'video', poster: summersStackedPoster, focus: '50% 8%', alt: 'The SUMMERS logo animating in' },
-  { id: 'mise-86',      title: 'Mise',            tag: '86 an item',               color: '29 78 216',   shape: 'wide',   live: 'mise-86', alt: 'Mise: a manager marks the Mimosa Carafe as 86’d' },
-  { id: 'hardreset',    title: 'Hard Reset',      tag: 'Party site',               color: '255 80 120',  shape: 'wide',   src: hardresetBoot, kind: 'video', poster: hardresetBootPoster, alt: 'The Hard Reset site booting from a terminal into its glitching logo' },
-  { id: 'parasol-room', title: 'Parasol',         tag: 'Restaurant site',          color: '214 196 150', shape: 'tall',   src: parasolInstitution, alt: 'Parasol: a Castro institution, revitalized' },
-  { id: 'javier-by',    title: 'HOMES by Javier', tag: 'Realtor site',             color: '180 200 214', shape: 'tall',   src: javierBy, alt: 'HOMES by Javier: the (By) spread' },
+  { id: 'r-summers',   title: 'SUMMERS',         tag: 'DJ site · phone',          color: '0 221 255',   shape: 'tall', live: 'shot-summers',   alt: 'The SUMMERS site on a phone lying on pool tile' },
+  { id: 'r-mise',      title: 'Mise',            tag: 'Restaurant ops · phone',   color: '29 78 216',   shape: 'tall', live: 'shot-mise',      alt: 'Mise on a phone on the kitchen pass, between the tickets' },
+  { id: 'r-parasol',   title: 'Parasol',         tag: 'Restaurant site · phone',  color: '214 196 150', shape: 'tall', live: 'shot-parasol',   alt: 'The Parasol site on a phone on linen, in the fringe’s shadow' },
+  { id: 'r-homes',     title: 'HOMES by Javier', tag: 'Realtor site · phone',     color: '238 214 130', shape: 'tall', live: 'shot-homes',     alt: 'HOMES by Javier on a phone on sunlit plaster' },
+  { id: 'r-hardreset', title: 'Hard Reset',      tag: 'Party site · phone',       color: '255 80 120',  shape: 'tall', live: 'shot-hardreset', alt: 'The Hard Reset site on a phone on a wet club floor' },
 ]
 
 export const BOTTOM_ROW: ShowcaseItem[] = [
-  { id: 'parasol',      title: 'Parasol',         tag: 'Restaurant site',          color: '214 196 150', shape: 'wide',   src: parasolOpen, kind: 'video', poster: parasolOpenPoster, alt: 'A line-drawn parasol opening into the Parasol name' },
-  { id: 'javier',       title: 'HOMES by Javier', tag: 'Realtor site',             color: '238 214 130', shape: 'wide',   live: 'javier-spreads', alt: 'HOMES by Javier: the spreads turning like magazine pages' },
-  { id: 'summers-pool', title: 'SUMMERS',         tag: 'DJ site · the pool',       color: '255 244 95',  shape: 'square', src: summersPoolSquare, alt: 'The pool on the SUMMERS site' },
-  { id: 'mise-sync',    title: 'Mise',            tag: 'Staff board · phone',      color: '243 199 139', shape: 'tall',   live: 'mise-sync', alt: 'Mise: an item 86’d at the desk appears on a server’s phone' },
-  { id: 'hardreset-deck', title: 'Hard Reset',    tag: 'Party site · the flyers',  color: '255 80 120',  shape: 'tall',   src: hardresetDeck, alt: 'The Hard Reset site’s deck of party flyers' },
+  { id: 'p-homes',     title: 'HOMES by Javier', tag: 'Realtor site',             color: '180 200 214', shape: 'wide', live: 'plate-homes',     alt: 'HOMES by Javier in a Safari window on plaster and window light' },
+  { id: 'p-hardreset', title: 'Hard Reset',      tag: 'Party site',               color: '255 80 120',  shape: 'wide', live: 'plate-hardreset', alt: 'The Hard Reset site booting in a Safari window, under neon' },
+  { id: 'p-summers',   title: 'SUMMERS',         tag: 'Animated logo',            color: '255 244 95',  shape: 'wide', live: 'plate-summers',   alt: 'The SUMMERS logo animating in a Safari window on pool tile' },
+  { id: 'p-parasol',   title: 'Parasol',         tag: 'Restaurant site',          color: '214 196 150', shape: 'wide', live: 'plate-parasol',   alt: 'The Parasol site in a Safari window on linen' },
 ]
