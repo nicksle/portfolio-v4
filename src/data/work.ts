@@ -18,14 +18,14 @@ import miseStaff from '@/assets/showcase/mise/staff.mp4'
 import miseStaffPoster from '@/assets/showcase/mise/staff-poster.webp'
 import summersReveal from '@/assets/showcase/summers/reveal.mp4'
 import summersRevealPoster from '@/assets/showcase/summers/reveal-poster.webp'
-import summersWordmark from '@/assets/showcase/summers/wordmark.webp'
-import summersLockups from '@/assets/showcase/summers/lockups.webp'
-import summersColorType from '@/assets/showcase/summers/colortype.webp'
-import summersSocials from '@/assets/showcase/summers/socials.webp'
-import summersTile from '@/assets/showcase/summers/tile.webp'
-import summersRevealTile from '@/assets/showcase/summers/reveal-tile.mp4'
 import summersRevealStacked from '@/assets/showcase/summers/reveal-stacked.mp4'
 import summersRevealStackedPoster from '@/assets/showcase/summers/reveal-stacked-poster.webp'
+import summersSite from '@/assets/showcase/summers/site.mp4'
+import summersSitePoster from '@/assets/showcase/summers/site-poster.webp'
+import summersPhone from '@/assets/showcase/summers/phone.mp4'
+import summersPhonePoster from '@/assets/showcase/summers/phone-poster.webp'
+import summersPool from '@/assets/showcase/summers/pool.webp'
+import summersTile from '@/assets/showcase/summers/tile.webp'
 import javierTour from '@/assets/showcase/javier/tour.mp4'
 import javierTourPoster from '@/assets/showcase/javier/tour-poster.webp'
 import javierPhone from '@/assets/showcase/javier/phone.mp4'
@@ -122,7 +122,7 @@ export const WORK: WorkEntry[] = [
       { src: miseEvents, poster: miseEventsPoster, caption: 'Mise · Private events pipeline' },
       { src: miseStaff, poster: miseStaffPoster, caption: 'Mise · Staff board on the phone' },
       { src: summersReveal, poster: summersRevealPoster, caption: 'SUMMERS · The animated logo' },
-      { src: summersLockups, caption: 'SUMMERS · Lockups' },
+      { src: summersSite, poster: summersSitePoster, caption: 'SUMMERS · The site, from preloader to pool' },
       { src: javierTour, poster: javierTourPoster, caption: 'HOMES by Javier · The spreads' },
       { src: javierWinter, caption: 'HOMES by Javier · This month in HOME' },
       { src: parasolSite, poster: parasolSitePoster, caption: 'Parasol · The parasol preloader' },
@@ -148,20 +148,20 @@ export const WORK: WorkEntry[] = [
         },
       },
       {
-        id: 'summers', title: 'SUMMERS', tag: 'Brand · DJ identity', media: summersTile, preview: summersRevealTile,
+        id: 'summers', title: 'SUMMERS', tag: 'Brand and web · DJ identity', media: summersTile, preview: summersRevealStacked,
         quick: {
-          meta: 'Brand identity · 2026 · Figma, SVG, CSS animation',
+          meta: 'Brand and website · 2026 · Figma, SVG, HTML, WebGL, Web Audio',
           body: [
-            'A brand for the DJ SUMMERS: chunky block letters in sun yellow on pool blue, with a flamingo rising out of the U.',
-            'The kit covers the wordmark, a stacked lockup with a sunset tile, a round short mark, colors and type, and templates for gig posts and mix covers. The logo animates in: one yellow card holding the flamingo stretches into the full block, lines draw in to split the cards and cut the letters, and the flamingo pops up out of the U.',
+            'A brand and website for the DJ SUMMERS: chunky block letters in sun yellow on pool blue, with a flamingo in sunglasses rising out of the U.',
+            'The logo is the site’s preloader. The flamingo hangs inside one yellow card and swings while the page loads, then pulls up as the card stretches into the letters and the lines draw in. He pops back out of the U in shades, nods along when a track plays, and swaps sunglasses when you click him.',
+            'Under the logo, pixel pool water ripples. Scrolling zooms out to the pool itself, with floaties and a springboard on one side and upcoming gigs on the other, and a small sound player opens from the corner.',
           ],
           media: [
+            { src: summersSite, poster: summersSitePoster, caption: 'The site, from preloader to pool' },
             { src: summersReveal, poster: summersRevealPoster, caption: 'The animated logo' },
-            { src: summersRevealStacked, poster: summersRevealStackedPoster, caption: 'The animated logo, stacked' },
-            { src: summersWordmark, caption: 'The wordmark' },
-            { src: summersLockups, caption: 'Stacked lockup and color versions' },
-            { src: summersColorType, caption: 'Colors and type' },
-            { src: summersSocials, caption: 'Gig post and mix cover templates' },
+            { src: summersRevealStacked, poster: summersRevealStackedPoster, caption: 'The stacked logo, for phones' },
+            { src: summersPool, caption: 'The pool and upcoming gigs' },
+            { src: summersPhone, poster: summersPhonePoster, caption: 'On a phone' },
           ],
         },
       },

@@ -21,9 +21,10 @@ import shotHardreset from '@/assets/showcase/hardreset.svg'
  * the tile's glass lights up with on hover.
  * `shape` sets the tile's proportions in the row.
  */
-import summersMix from '@/assets/showcase/summers/mixcover.webp'
-import summersPost from '@/assets/showcase/summers/gigpost.webp'
-import summersMark from '@/assets/showcase/summers/mark.svg'
+import summersStacked from '@/assets/showcase/summers/reveal-stacked.mp4'
+import summersStackedPoster from '@/assets/showcase/summers/reveal-stacked-poster.webp'
+import summersPhoneHero from '@/assets/showcase/summers/phone-hero.webp'
+import summersPoolSquare from '@/assets/showcase/summers/pool-square.webp'
 import javierTour from '@/assets/showcase/javier/tour.mp4'
 import javierTourPoster from '@/assets/showcase/javier/tour-poster.webp'
 import javierPhone from '@/assets/showcase/javier/phone.mp4'
@@ -45,9 +46,9 @@ export const TOP_ROW: ShowcaseItem[] = [
   { id: 'mise',      title: 'Mise',            tag: 'Restaurant ops · 0→1',        color: '233 116 81',  shape: 'wide', src: miseLineup, kind: 'video', poster: miseLineupPoster, alt: 'Mise line-up screen' },
   { id: 'tanda-nux', title: 'TANDA',           tag: 'Fintech onboarding',          color: '0 119 255',   shape: 'tall', src: shotTandaNux },
   { id: 'plug',      title: 'Plug Marketplace', tag: 'Creator marketplace',        color: '255 105 180', shape: 'wide', src: shotPlug },
-  { id: 'summers-mix', title: 'SUMMERS',       tag: 'Mix cover',                   color: '255 95 162',  shape: 'square', src: summersMix },
+  { id: 'summers-logo', title: 'SUMMERS',      tag: 'Animated logo',               color: '0 221 255',   shape: 'square', src: summersStacked, kind: 'video', poster: summersStackedPoster, alt: 'The SUMMERS logo animating in' },
   { id: 'cashapp',   title: 'Cash App',        tag: 'Product design',              color: '0 200 90',    shape: 'wide', src: shotCashapp },
-  { id: 'summers',   title: 'SUMMERS',         tag: 'DJ identity',                 color: '0 221 255',   shape: 'tall', src: summersPost },
+  { id: 'summers',   title: 'SUMMERS',         tag: 'DJ site · phone',             color: '0 221 255',   shape: 'tall', src: summersPhoneHero, alt: 'The SUMMERS site on a phone' },
 ]
 
 export const BOTTOM_ROW: ShowcaseItem[] = [
@@ -55,7 +56,7 @@ export const BOTTOM_ROW: ShowcaseItem[] = [
   { id: 'liftoff',   title: 'Liftoff',         tag: 'Advertiser dashboard',        color: '163 102 255', shape: 'wide', src: shotLiftoff },
   { id: 'javier-phone', title: 'HOMES by Javier', tag: 'Realtor site · phone',     color: '180 200 214', shape: 'tall', src: javierPhone, kind: 'video', poster: javierPhonePoster, alt: 'HOMES by Javier on a phone' },
   { id: 'jetfuel',   title: 'Jetfuel',         tag: 'Creator monetization',        color: '255 196 0',   shape: 'wide', src: shotJetfuel },
-  { id: 'summers-mark', title: 'SUMMERS',      tag: 'Short mark',                  color: '255 244 95',  shape: 'square', src: summersMark },
+  { id: 'summers-pool', title: 'SUMMERS',      tag: 'DJ site · the pool',          color: '255 244 95',  shape: 'square', src: summersPoolSquare, alt: 'The pool on the SUMMERS site' },
   { id: 'javier',    title: 'HOMES by Javier', tag: 'Realtor site',                color: '238 214 130', shape: 'wide', src: javierTour, kind: 'video', poster: javierTourPoster, alt: 'Paging through HOMES by Javier' },
   { id: 'hardreset', title: 'Hard Reset',      tag: 'Party identity',              color: '255 80 120',  shape: 'tall', src: shotHardreset },
 ]
